@@ -6,13 +6,14 @@
 import { Link } from "react-router-dom";
 import SymbolSearch from "./SymbolSearch.jsx";
 import AppNav from "../layout/AppNav.jsx";
+import Logo from "../ui/Logo.jsx";
 
 export default function DashHeader({ onPick, onRiskInfo }) {
   return (
     <header className="app-header header-blur">
       <div className="header-container">
         <Link to="/" className="brand">
-          <img src="/assets/image.png" alt="logo" />
+          <Logo showName={false} />
           <span className="brand-title">RISE</span>
         </Link>
 

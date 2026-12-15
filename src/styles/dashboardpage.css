@@ -205,7 +205,7 @@ button.search-result:focus-visible {
 }
 
 .lesson-title strong {
-    color: #fff;
+    color: var(--text);
 }
 
 .lesson-title span {
@@ -283,7 +283,7 @@ button.search-result:focus-visible {
 .watch-symbol {
     font-weight: 700;
     font-size: 14px;
-    color: #fff;
+    color: var(--text);
 }
 
 .watch-name {
@@ -303,7 +303,7 @@ button.search-result:focus-visible {
 
 .watch-quote strong {
     font-size: 14px;
-    color: #fff;
+    color: var(--text);
 }
 
 /* The remove button sits inside the row and appears on hover or keyboard focus. */
@@ -407,7 +407,7 @@ button.search-result:focus-visible {
 .trade-price {
     font-size: 30px;
     font-weight: 800;
-    color: #fff;
+    color: var(--text);
 }
 
 .price-source {
@@ -420,7 +420,7 @@ button.search-result:focus-visible {
 .trade-card .stock-chart {
     width: 100%;
     height: 380px !important;
-    background: #050505;
+    background: var(--surface2);
 }
 
 .order-strip {
@@ -487,7 +487,7 @@ button.search-result:focus-visible {
     height: 38px;
     line-height: 38px;
     font-size: 18px;
-    color: #fff;
+    color: var(--text);
 }
 
 .buy-sell {
@@ -508,8 +508,8 @@ button.search-result:focus-visible {
     cursor: pointer;
 }
 
-.btn-buy { background: var(--green); color: #04110c; }
-.btn-sell { background: var(--red); color: #1a0308; }
+.btn-buy { background: var(--gain); color: #ffffff; }
+.btn-sell { background: var(--loss); color: #ffffff; }
 
 .btn-buy:hover,
 .btn-sell:hover { opacity: 0.9; }
@@ -589,7 +589,7 @@ button.search-result:focus-visible {
 }
 
 .tab.is-active {
-    color: #fff;
+    color: var(--text);
     border-bottom-color: var(--cyan);
 }
 
@@ -609,7 +609,7 @@ button.search-result:focus-visible {
 
 .stat strong {
     font-size: 22px;
-    color: #fff;
+    color: var(--text);
 }
 
 .stats-row .btn-quiet {
@@ -740,7 +740,7 @@ button.search-result:focus-visible {
     min-height: 480px;
     display: flex;
     flex-direction: column;
-    border: 1px solid rgba(0, 212, 255, 0.25);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
     overflow: hidden;
@@ -763,7 +763,7 @@ button.search-result:focus-visible {
     justify-content: center;
     border-radius: 50%;
     background: var(--cyan);
-    color: #001318;
+    color: #ffffff;
     font-size: 18px;
 }
 
@@ -773,7 +773,7 @@ button.search-result:focus-visible {
 }
 
 .coach-title h2 {
-    color: #fff;
+    color: var(--text);
 }
 
 .coach-title span {
@@ -837,14 +837,14 @@ button.search-result:focus-visible {
     align-self: flex-end;
     border-bottom-right-radius: 4px;
     background: var(--cyan);
-    color: #001318;
+    color: #ffffff;
 }
 
 .chat-message.tip {
     align-self: stretch;
     max-width: none;
-    border: 1px solid rgba(245, 200, 66, 0.35);
-    background: rgba(245, 200, 66, 0.06);
+    border: 1px solid oklch(0.85 0.08 75);
+    background: oklch(0.97 0.03 80);
 }
 
 .tip-label {
@@ -890,7 +890,7 @@ button.search-result:focus-visible {
 
 @keyframes dot-flashing {
     0% { background-color: var(--cyan); }
-    50%, 100% { background-color: rgba(0, 212, 255, 0.2); }
+    50%, 100% { background-color: oklch(0.55 0.17 268 / 0.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -940,7 +940,7 @@ button.search-result:focus-visible {
     border: 0;
     border-radius: var(--radius-sm);
     background: var(--cyan);
-    color: #001318;
+    color: #ffffff;
     font: inherit;
     font-weight: 700;
     cursor: pointer;

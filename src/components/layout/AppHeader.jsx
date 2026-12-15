@@ -6,13 +6,14 @@
 import { Link } from "react-router-dom";
 import AppNav from "./AppNav.jsx";
 import "../../styles/dashboardpage.css";
+import Logo from "../ui/Logo.jsx";
 
 export default function AppHeader({ title }) {
   return (
     <header className="app-header header-blur">
       <div className="header-container">
         <Link to="/" className="brand">
-          <img src="/assets/image.png" alt="RISE home" />
+          <Logo showName={false} />
           <span className="brand-title">RISE</span>
         </Link>
 

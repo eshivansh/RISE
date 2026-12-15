@@ -10,6 +10,7 @@ import "../styles/login.css";
 import AuthInfoPanel from "../components/auth/AuthInfoPanel.jsx";
 import LoginForm from "../components/auth/LoginForm.jsx";
 import SignupForm from "../components/auth/SignupForm.jsx";
+import Logo from "../components/ui/Logo.jsx";
 
 export default function Login() {
   const { user } = useAuth();
@@ -32,7 +33,7 @@ export default function Login() {
     <div className="loginPage">
       <header className="header">
         <Link to="/" className="logo">
-          <img src="/assets/image.png" alt="logo" />
+          <Logo showName={false} />
           <span>RISE</span>
         </Link>
         <Link to="/" className="backLink">Back to Home</Link>

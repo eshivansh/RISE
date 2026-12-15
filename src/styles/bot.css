@@ -1,5 +1,6 @@
-/* Bot page. Panels share one surface colour; cyan marks the bot's own line and main action,
-   green and red only mean buy/sell and profit/loss. All class names start with "bot-". */
+/* Bot page. White panels with a hairline ring on the warm ground. The bot's identity is its
+   orange-magenta OKLCH gradient (its orb and chart line); green and red only mean profit and loss.
+   All class names start with "bot-". */
 
 .bot-main {
     display: grid;
@@ -8,9 +9,33 @@
 
 .bot-panel {
     min-width: 0;
-    padding: 20px;
+    padding: 24px;
     border-radius: var(--radius);
     background: var(--surface);
+    box-shadow: var(--ring);
+}
+
+.bot-page .bot-panel h2 {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.bot-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.bot-hero h2 {
+    font-size: 40px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.bot-hero p {
+    margin-top: 4px;
+    color: var(--muted);
 }
 
 .bot-panel h2 {
@@ -71,11 +96,12 @@
 }
 
 .bot-light.is-on {
-    background: var(--green);
+    background: var(--gain);
+    box-shadow: 0 0 0 4px var(--gain-soft);
 }
 
 .bot-checking {
-    color: var(--cyan);
+    color: var(--bot);
 }
 
 .bot-controls {
@@ -89,23 +115,24 @@
     align-items: center;
     gap: 6px;
     min-height: 38px;
-    padding: 0 16px;
+    padding: 0 18px;
     border: 0;
-    border-radius: var(--radius-sm);
-    background: var(--cyan);
-    color: #001218;
+    border-radius: var(--pill);
+    background: var(--ink);
+    color: #ffffff;
     font: inherit;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 500;
     cursor: pointer;
 }
 
 .bot-btn:hover {
-    background: #4ee2ff;
+    background: #2a2825;
 }
 
 .bot-btn.is-stop {
-    background: var(--surface3);
+    background: var(--surface);
+    box-shadow: var(--ring);
     color: var(--text);
 }
 
@@ -138,8 +165,9 @@
 
 .bot-figures dd {
     margin: 2px 0 0;
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
     color: var(--text);
     font-variant-numeric: tabular-nums;
 }
@@ -179,29 +207,31 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface2);
     cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .bot-strategy:hover {
-    border-color: var(--muted);
+    background: var(--surface3);
 }
 
 .bot-strategy.is-picked {
-    border-color: var(--cyan);
-    background: var(--cyan-dim);
+    background: var(--surface);
+    box-shadow: 0 0 0 1.5px var(--text);
 }
 
 .bot-strategy input {
     margin-top: 3px;
-    accent-color: var(--cyan);
+    accent-color: var(--ink);
 }
 
 .bot-strategy strong {
     display: block;
     font-size: 14px;
+    font-weight: 500;
 }
 
 .bot-strategy span span {
@@ -235,13 +265,13 @@
 }
 
 .bot-limit-head output {
-    color: var(--cyan);
+    color: var(--text);
     font-variant-numeric: tabular-nums;
 }
 
 .bot-limit input {
     width: 100%;
-    accent-color: var(--cyan);
+    accent-color: var(--ink);
 }
 
 .bot-limit-help {
@@ -262,9 +292,10 @@
     min-height: 38px;
     min-width: 110px;
     padding: 0 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--surface2);
+    border: 0;
+    border-radius: var(--pill);
+    box-shadow: var(--ring);
+    background: var(--surface);
     color: var(--text);
     font: inherit;
     font-size: 14px;
@@ -287,7 +318,7 @@
 
 .bot-warning {
     margin: 10px 0 0;
-    color: var(--gold);
+    color: var(--warn);
     font-size: 13px;
 }
 
@@ -335,7 +366,8 @@
 }
 
 .bot-chart-bot {
-    stroke: var(--cyan);
+    stroke: url(#bot-line) var(--bot);
+    stroke-width: 2.5;
 }
 
 .bot-chart-hold {
@@ -374,7 +406,7 @@
 .bot-key-hold {
     width: 16px;
     height: 0;
-    border-top: 2px solid var(--cyan);
+    border-top: 2px solid var(--bot);
 }
 
 .bot-key-hold {

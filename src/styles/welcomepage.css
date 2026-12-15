@@ -13,7 +13,7 @@
 .welcome-title {
     font-size: 32px;
     font-weight: 800;
-    color: #fff;
+    color: var(--text);
     letter-spacing: -0.5px;
 }
 
@@ -48,12 +48,12 @@
 .panel-title {
     font-size: 18px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text);
 }
 
 .btn-open-trading {
     background: var(--cyan);
-    color: #000;
+    color: #ffffff;
     border: none;
     border-radius: var(--radius-sm);
     padding: 8px 16px;
@@ -98,7 +98,7 @@
 
 .mover-sym {
     font-weight: 700;
-    color: #fff;
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -115,7 +115,7 @@
 
 .mover-price {
     font-weight: 600;
-    color: #fff;
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -150,7 +150,7 @@
 
 .watchlist-sym {
     font-weight: 700;
-    color: #fff;
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -166,7 +166,7 @@
 
 .watchlist-price {
     font-weight: 600;
-    color: #fff;
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -214,7 +214,7 @@
 .tip-title {
     font-size: 15px;
     font-weight: 700;
-    color: #fff;
+    color: var(--text);
 }
 
 .tip-text {

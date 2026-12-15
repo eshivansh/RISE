@@ -50,6 +50,12 @@ export default function EquityChart({ equity, trades }) {
         role="img"
         aria-label={"Bot ends at " + money(last.bot) + ", buy and hold ends at " + money(last.hold) + "."}
       >
+        <defs>
+          <linearGradient id="bot-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={WIDTH} y2="0">
+            <stop offset="0" stopColor="oklch(0.8 0.15 75)" />
+            <stop offset="1" stopColor="oklch(0.6 0.22 15)" />
+          </linearGradient>
+        </defs>
         <line className="bot-chart-grid" x1={PAD_LEFT} x2={WIDTH - PAD_RIGHT} y1={y(high)} y2={y(high)} />
         <line className="bot-chart-grid" x1={PAD_LEFT} x2={WIDTH - PAD_RIGHT} y1={y(low)} y2={y(low)} />
 
