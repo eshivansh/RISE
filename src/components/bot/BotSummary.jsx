@@ -22,7 +22,7 @@ export default function BotSummary() {
     }
   }
 
-  let status = "Stopped. Test a strategy below, then start Nova.";
+  let status = "Stopped. Try a style below, then start Nova.";
   if (running) {
     status = "Running " + strategy.name + ". Checks one of your " + watchCount + " watchlist stocks every " + BOT_CHECK_SECONDS + " seconds.";
   }

@@ -236,3 +236,128 @@
     margin-top: 6px;
 }
 
+
+.checklist {
+    list-style: none;
+    display: grid;
+    gap: 4px;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.check-row:hover { background: var(--surface2); }
+.check-row i { color: var(--faint); }
+.check-row.is-done i { color: var(--gain); }
+.check-row.is-done span:first-of-type { color: var(--muted); text-decoration: line-through; }
+
+.check-xp {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.page-stack {
+    display: grid;
+    gap: 20px;
+}
+
+.page-title {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.grid-2,
+.grid-3 {
+    display: grid;
+    align-items: start;
+    gap: 16px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.stat-tile {
+    display: grid;
+    gap: 6px;
+}
+
+.stat-tile > span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-tile strong {
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.stat-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+}
+
+.stat-list dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-list dd {
+    font-size: 20px;
+}
+
+.stock-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.stock-price {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.stock-price strong {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.stock-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.stock-chart-card {
+    padding: 12px;
+}
+
+.stock-chart-card .stock-chart {
+    height: 440px !important;
+}
+
+.trade-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 10px 0;
+}
+
+@media (max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .stock-price { justify-items: start; margin-left: 0; }
+    .stock-chart-card .stock-chart { height: 320px !important; }
+}

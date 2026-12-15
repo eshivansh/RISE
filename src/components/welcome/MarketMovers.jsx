@@ -33,7 +33,7 @@ export default function MarketMovers() {
             subtitle={s.symbol + " · " + s.exchange}
             price={s.price}
             change={s.change}
-            onOpen={(symbol) => navigate("/dashboard", { state: { symbol } })}
+            onOpen={(symbol) => navigate("/stock/" + symbol)}
           />
         ))}
       </ul>

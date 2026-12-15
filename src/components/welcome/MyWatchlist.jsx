@@ -12,7 +12,7 @@ function WatchlistRow({ symbol, onOpen }) {
 export default function MyWatchlist() {
   const symbols = useSelector((state) => state.watchlist.symbols);
   const navigate = useNavigate();
-  const open = (symbol) => navigate("/dashboard", { state: { symbol } });
+  const open = (symbol) => navigate("/stock/" + symbol);
 
   return (
     <Panel title="Watchlist" action={<Link to="/dashboard" className="text-link">Edit</Link>}>

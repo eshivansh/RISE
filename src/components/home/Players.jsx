@@ -9,8 +9,8 @@ const shots = [
   },
   {
     key: "bot",
-    title: "Build and test a trading bot",
-    text: "Choose a strategy and risk limits, replay the last 100 days, then let Nova trade its own $10,000.",
+    title: "Meet Nova, your AI companion",
+    text: "Pick a trading style and safety limits, try it on the last 100 days, then let Nova trade its own $10,000.",
     img: "/assets/screens/bot.png",
     look: "is-ember",
     alt: "The RISE bot page: Nova's wallet, strategy choices and a backtest chart",
@@ -22,12 +22,12 @@ export default function Players() {
     <section className="hm-section" id="players">
       <div className="hm-section-head reveal">
         <p className="hm-eyebrow">How it works</p>
-        <h2 className="hm-h2">Learn by doing, next to a bot and a coach</h2>
+        <h2 className="hm-h2">Learn by doing, next to Nova and a coach</h2>
       </div>
       <div className="hm-shots">
         {shots.map((s) => (
           <article className="hm-shot reveal" key={s.key}>
-            <div className={"hm-shot-stage galaxy " + s.look}>
+            <div className={"hm-shot-stage " + s.look}>
               <img src={s.img} alt={s.alt} loading="lazy" />
             </div>
             <div className="hm-shot-text">

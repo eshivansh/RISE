@@ -11,15 +11,15 @@ export default function TodayMissions() {
 
   return (
     <Panel title="Today's missions" action={<span className="muted-sm">{count} of {missions.length}</span>}>
-      <ul className="wl-missions">
+      <ul className="checklist">
         {missions.map((m) => {
           const isDone = done.includes(m.id);
           return (
             <li key={m.id}>
-              <Link to={where[m.id]} className={isDone ? "wl-mission is-done" : "wl-mission"}>
+              <Link to={where[m.id]} className={isDone ? "check-row is-done" : "check-row"}>
                 <i className={isDone ? "bi bi-check-circle-fill" : "bi bi-circle"} aria-hidden="true"></i>
                 <span>{m.title}</span>
-                <span className="wl-xp">+{m.xp} XP</span>
+                <span className="check-xp">+{m.xp} XP</span>
               </Link>
             </li>
           );

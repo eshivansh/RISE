@@ -278,6 +278,33 @@
     border-radius: 20px;
 }
 
+.hm-shot-stage.is-nebula {
+    background:
+        radial-gradient(ellipse 75% 65% at 10% 10%, oklch(0.62 0.17 258), transparent 70%),
+        radial-gradient(ellipse 80% 70% at 90% 90%, oklch(0.55 0.21 30), transparent 75%),
+        radial-gradient(ellipse 60% 60% at 80% 30%, oklch(0.45 0.18 25), transparent 75%),
+        oklch(0.4 0.15 15);
+}
+
+.hm-shot-stage.is-ember {
+    background:
+        radial-gradient(ellipse 70% 60% at 0% 0%, oklch(0.42 0.14 275), transparent 70%),
+        radial-gradient(ellipse 60% 55% at 100% 100%, oklch(0.8 0.16 70), transparent 70%),
+        radial-gradient(ellipse 80% 70% at 75% 55%, oklch(0.6 0.22 32), transparent 75%),
+        oklch(0.3 0.12 340);
+}
+
+.hm-shot-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+        radial-gradient(ellipse 55% 45% at 100% 100%, rgba(20, 10, 30, 0.45), transparent 70%),
+        linear-gradient(to top, rgba(20, 10, 30, 0.22), transparent 28%);
+    pointer-events: none;
+}
+
 .hm-shot-stage img {
     position: relative;
     z-index: 1;
@@ -540,10 +567,10 @@
 }
 
 .hm-cta {
-    max-width: var(--page-max);
-    margin: 112px auto 0;
-    padding: 112px var(--page-pad);
-    border-radius: 32px;
+    width: min(100% - 2 * var(--page-pad), var(--page-max) - 2 * var(--page-pad));
+    margin: 96px auto 0;
+    padding: 64px 24px;
+    border-radius: 28px;
     text-align: center;
 }
 
@@ -649,7 +676,7 @@
     .hm-about { grid-template-columns: 1fr; gap: 32px; }
     .hm-section { padding-top: 80px; }
     .hm-footer-grid { grid-template-columns: 1fr 1fr; }
-    .hm-cta { margin-inline: 16px; padding: 64px 20px; }
+    .hm-cta { padding: 48px 20px; }
 }
 
 @media (max-width: 520px) {

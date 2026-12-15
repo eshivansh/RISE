@@ -1229,3 +1229,9 @@ button.search-result:focus-visible {
         grid-row: 2;
     }
 }
+
+@media (min-width: 901px) {
+    .dash-tabs [role="tabpanel"] {
+        min-height: 460px;
+    }
+}
