@@ -1,15 +1,6 @@
-/**
- * File: src/utils/arena.js
- * The Arena game, as plain functions with no React or Redux, so they are easy to test.
- * You and Nova each start with the same cash and replay the same past prices one day at a time.
- * Every turn you choose buy, sell or hold; Nova follows its strategy and risk limits; then the next day is shown.
- * reviewArena() compares the two players and turns the differences into lessons.
- * Used by: store/arenaSlice.js, components/arena/*
- */
 import { decide, riskExit, sharesToBuy } from "./strategies.js";
 
 export const ARENA_CASH = 10000;
-// Days of history shown before the first turn, so indicators (30-day average) have data.
 export const WARMUP_DAYS = 31;
 
 function player() {
@@ -20,7 +11,6 @@ export function playerValue(p, price) {
   return p.cash + p.qty * price;
 }
 
-// Returns the first game state. points: [{ date, close }] oldest first.
 export function newArena(symbol, points, settings, isSample) {
   return {
     symbol,
@@ -51,7 +41,6 @@ function sellShares(p, qty, price, date, reason) {
   if (p.qty === 0) p.avg = 0;
 }
 
-// What Nova does today: risk limits first, then the strategy; buys use the position-size limit.
 export function botMove(game) {
   const closes = game.points.map((pt) => pt.close);
   const price = closes[game.day];
@@ -72,8 +61,6 @@ export function botMove(game) {
   return { side: "HOLD", qty: 0, reason: decision.reason };
 }
 
-// Plays one day. yours: { side: "BUY" | "SELL" | "HOLD", qty }. Returns a new game; the old one is not changed.
-// Invalid orders (not enough cash or shares) become a hold with a note, so the game never breaks.
 export function playTurn(game, yours) {
   if (game.finished) return game;
   const next = structuredClone(game);
@@ -120,7 +107,6 @@ export function playTurn(game, yours) {
   return next;
 }
 
-// Hold for n days in a row (or until the end).
 export function skipDays(game, n) {
   let g = game;
   for (let i = 0; i < n && !g.finished; i++) g = playTurn(g, { side: "HOLD", qty: 0 });
@@ -131,7 +117,6 @@ function pct(value) {
   return ((value - ARENA_CASH) / ARENA_CASH) * 100;
 }
 
-// Compares you and Nova and writes lessons from what actually happened in this game.
 export function reviewArena(game) {
   const last = game.turns[game.turns.length - 1];
   const price = last ? last.price : game.points[game.day].close;
@@ -143,7 +128,7 @@ export function reviewArena(game) {
 
   const yourSells = game.you.trades.filter((t) => t.side === "SELL");
   const yourBuys = game.you.trades.filter((t) => t.side === "BUY");
-  const botStops = game.bot.trades.filter((t) => t.side === "SELL" && t.reason.startsWith("Stop-loss"));
+  const botStops = game.bot.trades.filter((t) => t.side === "SELL" && t.reason.startsWith("Safety exit"));
 
   if (yourBuys.length === 0) {
     lessons.push("You never bought. Sitting in cash is safe, but you can not learn how trades feel without taking a small one.");
@@ -152,7 +137,6 @@ export function reviewArena(game) {
     lessons.push("You made " + game.you.trades.length + " trades and Nova made " + game.bot.trades.length + ". Trading often usually means reacting to noise; Nova waits for a clear signal.");
   }
 
-  // Held through a fall bigger than Nova's stop-loss.
   let worstDrop = 0;
   let worstDate = "";
   let held = 0;
@@ -166,13 +150,12 @@ export function reviewArena(game) {
     }
   }
   if (worstDrop <= -game.settings.stopLossPct) {
-    lessons.push("On " + worstDate + " your shares were " + Math.abs(worstDrop).toFixed(1) + "% below what you paid. Nova sells at a " + game.settings.stopLossPct + "% loss (its stop-loss) to keep small losses small.");
+    lessons.push("On " + worstDate + " your shares were " + Math.abs(worstDrop).toFixed(1) + "% below what you paid. Nova sells at a " + game.settings.stopLossPct + "% loss (its safety exit) to keep small losses small.");
   }
   if (botStops.length > 0) {
-    lessons.push("Nova's stop-loss fired " + botStops.length + " time" + (botStops.length > 1 ? "s" : "") + ". A stop-loss feels bad when it happens, but it stops one bad trade from wiping out many good ones.");
+    lessons.push("Nova's safety exit fired " + botStops.length + " time" + (botStops.length > 1 ? "s" : "") + ". Selling at a loss feels bad when it happens, but it stops one bad trade from wiping out many good ones.");
   }
 
-  // Bought right after a big rise (chasing).
   for (const b of yourBuys) {
     const i = game.points.findIndex((p) => p.date === b.date);
     if (i >= 10) {
@@ -214,7 +197,6 @@ export function reviewArena(game) {
   };
 }
 
-// A short note from the coach after each turn, when you and Nova did different things.
 export function turnNote(turn) {
   if (!turn) return "";
   if (turn.you.note) return turn.you.note;

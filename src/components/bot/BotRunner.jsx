@@ -1,8 +1,3 @@
-/**
- * File: src/components/bot/BotRunner.jsx
- * Invisible part that runs Nova's checks on a timer. It sits above the pages, so Nova keeps working while the user moves between pages.
- * Used by: components/layout/ProtectedRoutes.jsx
- */
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { botTick, BOT_CHECK_SECONDS } from "../../store/botSlice.js";

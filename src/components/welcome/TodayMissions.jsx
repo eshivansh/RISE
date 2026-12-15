@@ -1,11 +1,7 @@
-/**
- * File: src/components/welcome/TodayMissions.jsx
- * Today's missions as a short checklist, each linking to the page where it is done.
- * Used by: pages/Welcome.jsx
- */
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { missions } from "../../store/progressSlice.js";
+import Panel from "../ui/Panel.jsx";
 
 const where = { visit: "/welcome", trade: "/dashboard", coach: "/dashboard", backtest: "/bot", arena: "/arena" };
 
@@ -14,11 +10,7 @@ export default function TodayMissions() {
   const count = missions.filter((m) => done.includes(m.id)).length;
 
   return (
-    <section className="wl-panel">
-      <header className="wl-panel-head">
-        <h3>Today's missions</h3>
-        <span className="wl-count">{count} of {missions.length}</span>
-      </header>
+    <Panel title="Today's missions" action={<span className="muted-sm">{count} of {missions.length}</span>}>
       <ul className="wl-missions">
         {missions.map((m) => {
           const isDone = done.includes(m.id);
@@ -33,6 +25,6 @@ export default function TodayMissions() {
           );
         })}
       </ul>
-    </section>
+    </Panel>
   );
 }

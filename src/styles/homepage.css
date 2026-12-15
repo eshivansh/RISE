@@ -1,12 +1,7 @@
-/* Landing page. Clean white sections on the warm ground (Groww-like calm), with colour only in
-   grainy OKLCH gradients: the hero orbs, the player cards and the closing panel (ElevenLabs-like).
-   Class names start with "hm-". */
-
 .hm-page {
     overflow-x: clip;
 }
 
-/* Hairline frame down both sides of the content column, as on editorial product sites. */
 @media (min-width: 1660px) {
     .hm-page {
         background:
@@ -39,9 +34,6 @@
     font-size: 15px;
 }
 
-/* --- Nav --------------------------------------------------------- */
-
-
 .hm-nav-links {
     display: flex;
     gap: 24px;
@@ -57,8 +49,6 @@
     gap: 8px;
     margin-left: auto;
 }
-
-/* --- Hero: split headline, then the stage ---------------------------- */
 
 .hm-hero {
     max-width: var(--page-max);
@@ -231,8 +221,6 @@
     50% { transform: translateY(-12px); }
 }
 
-/* --- Ticker ------------------------------------------------------ */
-
 .hm-ticker {
     overflow: hidden;
     border-block: 1px solid var(--line);
@@ -266,8 +254,6 @@
     to { transform: translateX(-50%); }
 }
 
-/* --- Sections ---------------------------------------------------- */
-
 .hm-section {
     max-width: var(--page-max);
     margin: 0 auto;
@@ -279,7 +265,6 @@
     margin-bottom: 40px;
 }
 
-/* Product shots */
 .hm-shots {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -325,7 +310,6 @@
     line-height: 1.6;
 }
 
-/* Features */
 .hm-features {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -364,7 +348,6 @@
     line-height: 1.6;
 }
 
-/* About */
 .hm-about {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -392,7 +375,6 @@
     box-shadow: var(--ring-strong);
 }
 
-/* Stats */
 .hm-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -420,7 +402,6 @@
     color: var(--muted);
 }
 
-/* Markets */
 .hm-charts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -455,7 +436,6 @@
     height: 180px;
 }
 
-/* Reviews: three per page on desktop, one on phones */
 .hm-reviews-head {
     display: flex;
     align-items: end;
@@ -541,7 +521,6 @@
     width: 40px;
 }
 
-/* The active dot fills up while the page waits to move on. */
 .hm-dot span {
     position: absolute;
     inset: 0;
@@ -560,7 +539,6 @@
     to { transform: scaleX(1); }
 }
 
-/* CTA */
 .hm-cta {
     max-width: var(--page-max);
     margin: 112px auto 0;
@@ -592,7 +570,6 @@
     background: oklch(0.96 0.01 75);
 }
 
-/* Footer */
 .hm-footer {
     max-width: var(--page-max);
     margin: 0 auto;
@@ -638,7 +615,6 @@
     font-size: 13px;
 }
 
-/* Scroll reveal (Home.jsx adds .visible) */
 .reveal {
     opacity: 0;
     transform: translateY(24px);
@@ -649,8 +625,6 @@
     opacity: 1;
     transform: none;
 }
-
-/* --- Small screens ------------------------------------------------ */
 
 @media (max-width: 900px) {
     .hm-nav-links { display: none; }

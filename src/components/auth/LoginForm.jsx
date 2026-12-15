@@ -1,8 +1,3 @@
-/**
- * File: src/components/auth/LoginForm.jsx
- * Sign-in form with validation; logs the user in through the auth context.
- * Used by: pages/Login.jsx
- */
 import { useState, useEffect } from "react";
 import { useAuth } from "../../context/useAuth.js";
 import { validateLogin } from "../../utils/validate.js";

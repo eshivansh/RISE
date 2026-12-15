@@ -1,8 +1,3 @@
-/**
- * File: src/components/layout/AppHeader.jsx
- * Top bar for the full-screen pages (Bot, Missions, Stock page): logo, page title in the middle, page links.
- * Used by: pages/Bot.jsx, pages/Missions.jsx, pages/StockDetail.jsx
- */
 import { Link } from "react-router-dom";
 import AppNav from "./AppNav.jsx";
 import "../../styles/dashboardpage.css";

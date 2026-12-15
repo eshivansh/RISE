@@ -1,8 +1,3 @@
-/**
- * File: src/store/lessonSlice.js
- * Redux state for today's lesson steps.
- * Used by: components/auth/SignupForm.jsx, components/dashboard/CoachPanel.jsx, components/dashboard/LessonBar.jsx, components/dashboard/TermHelp.jsx, components/dashboard/TradeCard.jsx, pages/Dashboard.jsx, store/store.js
- */
 import { createSlice } from "@reduxjs/toolkit";
 
 export const lessonSteps = [

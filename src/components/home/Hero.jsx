@@ -1,16 +1,10 @@
-/**
- * File: src/components/home/Hero.jsx
- * Landing hero: headline and actions, then a "stage" where the three players (you, bot, coach)
- * sit as animated orbs on a carousel. The tabs or arrows bring a player to the centre.
- * Used by: pages/Home.jsx
- */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Orb from "../ui/Orb.jsx";
 
 const players = [
   { key: "you", tab: "You", name: "Trading", text: "Buy and sell with $100,000 of practice money.", to: "/dashboard" },
-  { key: "bot", tab: "Nova", name: "Nova, the trading bot", text: "A rule-based bot trades its own $10,000.", to: "/bot" },
+  { key: "bot", tab: "Nova", name: "Nova, your AI companion", text: "A rule-based bot trades its own $10,000.", to: "/bot" },
   { key: "coach", tab: "Coach", name: "Coach", text: "Explains every trade in plain words.", to: "/dashboard" },
 ];
 
@@ -47,7 +41,7 @@ export default function Hero() {
               className={i === active ? "hm-tab is-active" : "hm-tab"}
               onClick={() => setActive(i)}
             >
-              <Orb kind={p.key} size="12px" />
+              <span className={"dot is-" + p.key} />
               {p.tab}
             </button>
           ))}
@@ -59,7 +53,7 @@ export default function Hero() {
             return (
               <div className={"hm-slide " + spot} key={p.key} aria-hidden={spot !== "is-center"}>
                 <div className="hm-slide-orb" onClick={() => setActive(i)}>
-                  <Orb kind={p.key} live />
+                  <Orb kind={p.key} />
                   {spot === "is-center" && (
                     <Link to={p.to} className="hm-play" aria-label={"Open " + p.name}>
                       <i className="bi bi-arrow-up-right" aria-hidden="true"></i>

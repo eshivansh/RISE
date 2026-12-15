@@ -1,8 +1,3 @@
-/**
- * File: src/components/layout/AppNav.jsx
- * Links between the full-screen app pages (Trade, Bot, Missions, Home). The current page is highlighted.
- * Used by: components/dashboard/DashHeader.jsx, components/layout/AppHeader.jsx
- */
 import { NavLink } from "react-router-dom";
 import "../../styles/appshell.css";
 

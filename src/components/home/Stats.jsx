@@ -1,8 +1,3 @@
-/**
- * File: src/components/home/Stats.jsx
- * Row of headline numbers.
- * Used by: pages/Home.jsx
- */
 const stats = [
   { value: "500K+", label: "Active traders" },
   { value: "₹100 Cr", label: "Volume traded" },

@@ -1,8 +1,3 @@
-/**
- * File: src/components/dashboard/CoachPanel.jsx
- * AI coach chat: question chips, free-text questions, trading plan editor.
- * Used by: pages/Dashboard.jsx
- */
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { askCoachAbout, clearChat } from "../../store/coachSlice.js";
@@ -28,7 +23,6 @@ export default function CoachPanel({ symbol }) {
     dispatch(completeStep("ask"));
   }
 
-  // Keep the newest message in view.
   useEffect(function () {
     if (logRef.current) {
       logRef.current.scrollTop = logRef.current.scrollHeight;

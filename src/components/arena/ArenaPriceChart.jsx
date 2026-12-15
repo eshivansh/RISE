@@ -1,16 +1,9 @@
-/**
- * File: src/components/arena/ArenaPriceChart.jsx
- * SVG line of the closing prices seen so far, with your trades (blue) and Nova's (red) marked.
- * Days after today are hidden, so nobody can see the future.
- * Used by: components/arena/ArenaGame.jsx
- */
 import { memo } from "react";
 
 const W = 640;
 const H = 220;
 const PAD = 8;
 
-// memo: the chart re-draws only when the game changes, not when the order form is typed in.
 function ArenaPriceChart({ game }) {
   const shown = game.points.slice(0, game.day + 1);
   const closes = shown.map((p) => p.close);
@@ -33,7 +26,7 @@ function ArenaPriceChart({ game }) {
   }
 
   return (
-    <figure className="ar-chart">
+    <figure className="card ar-chart">
       <svg viewBox={"0 0 " + W + " " + H} preserveAspectRatio="none" role="img" aria-label={"Closing prices of " + game.symbol + " up to " + shown[shown.length - 1].date}>
         <defs>
           <linearGradient id="ar-fill" x1="0" x2="0" y1="0" y2="1">
@@ -51,9 +44,9 @@ function ArenaPriceChart({ game }) {
         ))}
       </svg>
       <figcaption className="ar-legend">
-        <span><i className="ar-dot is-you"></i>Your trades</span>
-        <span><i className="ar-dot is-bot"></i>Nova's trades</span>
-        <span><i className="ar-dot is-hollow"></i>Hollow = sell</span>
+        <span><i className="dot is-you"></i>Your trades</span>
+        <span><i className="dot is-bot"></i>Nova's trades</span>
+        <span><i className="dot is-hollow"></i>Hollow = sell</span>
       </figcaption>
     </figure>
   );

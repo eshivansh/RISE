@@ -1,10 +1,3 @@
-/**
- * File: src/App.jsx
- * All page routes. Public: Home, Login. Behind login: Welcome, Trade (Dashboard), Bot, Arena, Missions, Stock page.
- * Pages load lazily (React.lazy + Suspense) so the first visit downloads only the page it needs;
- * an ErrorBoundary keeps one broken page from blanking the whole app.
- * Used by: main.jsx
- */
 import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import ProtectedRoutes from "./components/layout/ProtectedRoutes.jsx";
@@ -32,7 +25,6 @@ function PageLoading() {
 export default function App() {
   const location = useLocation();
   return (
-    // key: a new page gets a fresh boundary, so leaving a crashed page clears the error
     <ErrorBoundary key={location.pathname}>
       <Suspense fallback={<PageLoading />}>
         <Routes>

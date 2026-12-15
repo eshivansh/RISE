@@ -1,8 +1,3 @@
-/**
- * File: src/components/dashboard/RiskModal.jsx
- * Risk notice. The first time, the learner must tick the box to continue; after that it opens read-only from "Risk info".
- * Used by: pages/Dashboard.jsx
- */
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { acceptRisk } from "../../store/settingsSlice.js";
@@ -30,7 +25,6 @@ export default function RiskModal({ onClose }) {
     onClose();
   }
 
-  // Escape closes the notice, but the first time only after the box is ticked.
   useEffect(function () {
     function onKey(e) {
       if (e.key !== "Escape" || !agreed) {

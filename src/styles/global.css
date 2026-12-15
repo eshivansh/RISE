@@ -1,10 +1,4 @@
-/* RISE design tokens and base styles.
-   Light, warm-neutral ground with near-black ink. Colour comes from a few OKLCH gradient
-   "orbs" that give each player an identity (You, Bot, Coach) and from the logo.
-   Gains and losses keep their own two colours. Every gradient has a plain colour fallback first. */
-
 :root {
-    /* Ground and surfaces */
     --bg: #fdfcfb;
     --bg: oklch(0.992 0.002 75);
     --surface: #ffffff;
@@ -15,7 +9,6 @@
     --line: #e6e2dd;
     --line: oklch(0.915 0.006 75);
 
-    /* Ink */
     --text: #1b1a18;
     --text: oklch(0.2 0.005 75);
     --muted: #716b63;
@@ -23,8 +16,9 @@
     --faint: #9c968e;
     --faint: oklch(0.66 0.012 70);
     --ink: #0d0c0b;
+    --on-ink: #ffffff;
+    --header-bg: rgba(253, 252, 251, 0.86);
 
-    /* Meaning */
     --gain: #0a8a68;
     --gain: oklch(0.55 0.12 165);
     --gain-soft: oklch(0.95 0.04 165);
@@ -33,33 +27,25 @@
     --loss-soft: oklch(0.95 0.035 33);
     --warn: #a86a00;
     --warn: oklch(0.58 0.13 70);
+    --warn-soft: oklch(0.97 0.03 80);
     --focus: #4c5bd4;
     --focus: oklch(0.55 0.17 268);
+    --focus-soft: oklch(0.55 0.17 268 / 0.08);
 
-    /* Player identities (OKLCH gradients, interpolated in OKLCH) */
     --you: #2f7fd0;
     --you: oklch(0.6 0.15 245);
     --bot: #e0663a;
     --bot: oklch(0.66 0.18 40);
     --coach: #7a5bd6;
     --coach: oklch(0.58 0.18 290);
-    --grad-you: linear-gradient(135deg, #59d3bb, #3a62d8);
-    --grad-you: linear-gradient(135deg in oklch, oklch(0.84 0.12 175), oklch(0.56 0.18 262));
-    --grad-bot: linear-gradient(135deg, #f6c453, #e2365f);
-    --grad-bot: linear-gradient(135deg in oklch, oklch(0.87 0.14 85), oklch(0.62 0.22 15));
     --grad-coach: linear-gradient(135deg, #c3a6f5, #5b4bd8);
     --grad-coach: linear-gradient(135deg in oklch, oklch(0.82 0.1 305), oklch(0.5 0.2 280));
     --grad-rise: linear-gradient(160deg, #ffd166, #f06a3f, #c2307a);
     --grad-rise: linear-gradient(160deg in oklch, oklch(0.88 0.15 85), oklch(0.68 0.2 40), oklch(0.55 0.22 350));
 
-    /* Film grain laid over gradients (SVG fractal noise, no image file) */
     --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-    --noise-coarse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-
-    /* Shape and depth */
     --radius: 16px;
-    /* One page width for the whole app; the side gap grows with the screen. */
     --page-max: 1600px;
     --page-pad: clamp(16px, 3vw, 48px);
     --radius-md: 12px;
@@ -68,31 +54,7 @@
     --ring: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.04);
     --ring-strong: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.06);
 
-    /* Type */
     --font: "Geist", "Inter", system-ui, sans-serif;
-    --font-mono: "Geist Mono", ui-monospace, monospace;
-
-    /* Older names still used by pages that are being moved over */
-    --cyan: var(--focus);
-    --cyan-dim: oklch(0.55 0.17 268 / 0.08);
-    --gold: var(--warn);
-    --green: var(--gain);
-    --red: var(--loss);
-    --blue: var(--you);
-    --accent: var(--focus);
-    --accent-dim: var(--cyan-dim);
-    --page: var(--bg);
-    --panel: var(--surface);
-    --panel-dark: var(--surface);
-    --panel2: var(--surface2);
-    --panel3: var(--surface3);
-    --button: var(--ink);
-    --buttonText: #ffffff;
-    --sidebar-w: 260px;
-    --glass: var(--surface);
-    --glass-blur: none;
-    --glass-border: 1px solid var(--line);
-    --glass-shadow: none;
 }
 
 *,
@@ -108,7 +70,6 @@
     color: var(--ink);
 }
 
-/* Custom scrollbar: a slim warm pill that turns into the brand gradient when grabbed */
 html {
     scrollbar-width: thin;
     scrollbar-color: oklch(0.8 0.02 60) transparent;
@@ -153,7 +114,7 @@ html {
 
 html, body {
     width: 100%;
-    /* clip, not hidden: hidden turns body into a scroll box and breaks the sticky header */
+    /* clip, not hidden: hidden makes body a scroll box and the sticky header stops sticking */
     overflow-x: clip;
     scroll-behavior: smooth;
 }
@@ -191,13 +152,12 @@ h1 { font-size: 44px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.
 h2 { font-size: 22px; }
 h3 { font-size: 17px; }
 
-/* The one top bar every page uses (Home, Login, app pages): same height, width and stickiness. */
 .site-header {
     position: sticky;
     top: 0;
     z-index: 1000;
     background: rgba(253, 252, 251, 0.86);
-    background: oklch(0.992 0.002 75 / 0.86);
+    background: var(--header-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
@@ -218,8 +178,6 @@ h3 { font-size: 17px; }
     margin-left: auto;
 }
 
-/* --- Brand -------------------------------------------------------- */
-
 .logo, .brand, .nav-logo {
     display: flex;
     align-items: center;
@@ -236,7 +194,6 @@ h3 { font-size: 17px; }
     color: var(--text);
 }
 
-/* The RISE logo image (round PNG). */
 .rise-logo {
     display: block;
     flex-shrink: 0;
@@ -251,7 +208,6 @@ h3 { font-size: 17px; }
     height: 64px;
 }
 
-/* Grainy gradient surface: add .grain to any element with a gradient background. */
 .grain {
     position: relative;
     isolation: isolate;
@@ -269,31 +225,11 @@ h3 { font-size: 17px; }
     pointer-events: none;
 }
 
-/* --- Galaxy gradients --------------------------------------------------
-   Big soft fields of colour, like a nebula, under coarse film grain and a few stars.
-   Use .galaxy plus one look: is-ember (indigo, red, amber), is-nebula (blue into red),
-   is-aurora (violet, magenta, ice), is-deep (dark night sky). Text on them is white. */
-
 .galaxy {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     color: #ffffff;
-    background-color: #2a1446;
-}
-
-.galaxy::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.9), transparent),
-        radial-gradient(1px 1px at 68% 12%, rgba(255, 255, 255, 0.7), transparent),
-        radial-gradient(1.5px 1.5px at 84% 64%, rgba(255, 255, 255, 0.8), transparent),
-        radial-gradient(1px 1px at 32% 76%, rgba(255, 255, 255, 0.6), transparent),
-        radial-gradient(1px 1px at 52% 42%, rgba(255, 255, 255, 0.5), transparent);
-    pointer-events: none;
 }
 
 .galaxy::after {
@@ -301,183 +237,53 @@ h3 { font-size: 17px; }
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--noise-coarse);
-    background-size: 180px 180px;
-    opacity: 0.9;
-    filter: contrast(260%) brightness(105%);
-    mix-blend-mode: overlay;
-    pointer-events: none;
-}
-
-.galaxy.is-ember {
-    background:
-        radial-gradient(ellipse 70% 60% at 0% 0%, oklch(0.42 0.14 275), transparent 70%),
-        radial-gradient(ellipse 60% 55% at 100% 100%, oklch(0.8 0.16 70), transparent 70%),
-        radial-gradient(ellipse 80% 70% at 75% 55%, oklch(0.6 0.22 32), transparent 75%),
-        radial-gradient(ellipse 90% 80% at 30% 60%, oklch(0.45 0.19 22), transparent 80%),
-        oklch(0.3 0.12 340);
-}
-
-.galaxy.is-nebula {
-    background:
-        radial-gradient(ellipse 75% 65% at 10% 10%, oklch(0.62 0.17 258), transparent 70%),
-        radial-gradient(ellipse 50% 45% at 25% 35%, oklch(0.72 0.12 245), transparent 70%),
-        radial-gradient(ellipse 80% 70% at 90% 90%, oklch(0.55 0.21 30), transparent 75%),
-        radial-gradient(ellipse 60% 60% at 80% 30%, oklch(0.45 0.18 25), transparent 75%),
-        oklch(0.4 0.15 15);
-}
-
-.galaxy.is-aurora {
-    background:
-        radial-gradient(ellipse 70% 60% at 0% 100%, oklch(0.55 0.2 300), transparent 70%),
-        radial-gradient(ellipse 60% 55% at 100% 0%, oklch(0.82 0.08 230), transparent 70%),
-        radial-gradient(ellipse 70% 60% at 70% 75%, oklch(0.6 0.2 345), transparent 75%),
-        oklch(0.32 0.14 285);
-}
-
-.galaxy.is-deep {
-    background:
-        radial-gradient(ellipse 60% 50% at 80% 20%, oklch(0.45 0.16 300 / 0.9), transparent 70%),
-        radial-gradient(ellipse 70% 60% at 15% 85%, oklch(0.4 0.15 255 / 0.9), transparent 70%),
-        radial-gradient(ellipse 40% 35% at 55% 55%, oklch(0.55 0.18 20 / 0.6), transparent 70%),
-        oklch(0.16 0.04 280);
-}
-
-/* --- Player orbs: You, Bot, Coach -----------------------------------
-   A matte sphere whose colour swirls slowly inside it. Each kind sets four colours;
-   the layers below mix them. Motion stops for people who ask for reduced motion. */
-
-.orb {
-    --c1: oklch(0.85 0.12 175);
-    --c2: oklch(0.62 0.16 230);
-    --c3: oklch(0.48 0.2 265);
-    --c4: oklch(0.95 0.06 160);
-    position: relative;
-    display: inline-grid;
-    place-items: end start;
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--c2);
-    box-shadow: 0 24px 48px -28px oklch(0.3 0.08 40 / 0.55);
-}
-
-.orb.is-you { --c1: oklch(0.8 0.11 230); --c2: oklch(0.55 0.2 262); --c3: oklch(0.28 0.13 275); --c4: oklch(0.94 0.04 240); }
-.orb.is-bot { --c1: oklch(0.82 0.15 70); --c2: oklch(0.6 0.21 32); --c3: oklch(0.3 0.12 330); --c4: oklch(0.93 0.07 80); }
-.orb.is-coach { --c1: oklch(0.82 0.09 300); --c2: oklch(0.55 0.2 290); --c3: oklch(0.27 0.12 285); --c4: oklch(0.93 0.05 320); }
-
-/* Colour swirl: a soft conic wheel, larger than the sphere, turning slowly. */
-.orb::before {
-    content: "";
-    position: absolute;
-    inset: -30%;
-    z-index: -2;
-    background: conic-gradient(from 0deg in oklch, var(--c1), var(--c2), var(--c3), var(--c2), var(--c4), var(--c1));
-    filter: blur(14px);
-    animation: orb-spin 18s linear infinite;
-}
-
-/* Two drifting blobs: a bright one and a deep one, moving against the swirl. */
-.orb > i {
-    position: absolute;
-    z-index: -1;
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.orb > i:nth-child(1) {
-    top: -10%;
-    left: -5%;
-    width: 75%;
-    height: 75%;
-    background: radial-gradient(circle, var(--c4), transparent 65%);
-    filter: blur(8px);
-    animation: orb-drift-a 11s ease-in-out infinite alternate;
-}
-
-.orb > i:nth-child(2) {
-    right: -15%;
-    bottom: -15%;
-    width: 80%;
-    height: 80%;
-    background: radial-gradient(circle, var(--c3), transparent 65%);
-    filter: blur(10px);
-    animation: orb-drift-b 14s ease-in-out infinite alternate;
-}
-
-/* Light from the top left and shade at the bottom right make it read as a sphere. */
-.orb > i:nth-child(3) {
-    inset: 0;
-    z-index: 0;
-    background:
-        radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.55), transparent 38%),
-        radial-gradient(circle at 72% 88%, rgba(0, 0, 0, 0.22), transparent 55%);
-}
-
-/* Film grain over everything. */
-.orb::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
     background: var(--noise);
-    opacity: 0.55;
+    opacity: 0.35;
     mix-blend-mode: soft-light;
     pointer-events: none;
 }
 
-.orb-label {
+.galaxy.is-ember  { background: linear-gradient(135deg in oklch, oklch(0.45 0.17 300), oklch(0.68 0.2 35)); }
+.galaxy.is-nebula { background: linear-gradient(135deg in oklch, oklch(0.55 0.17 258), oklch(0.6 0.2 25)); }
+.galaxy.is-aurora { background: linear-gradient(135deg in oklch, oklch(0.42 0.17 285), oklch(0.68 0.17 340)); }
+.galaxy.is-deep   { background: linear-gradient(135deg in oklch, oklch(0.18 0.04 280), oklch(0.38 0.14 265)); }
+
+.orb {
+    --a: var(--you);
+    --b: #ffffff;
     position: relative;
-    z-index: 2;
-    margin: 0 0 14% 14%;
-    padding: 6px 12px;
-    border-radius: var(--pill);
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(6px);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 500;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, var(--b), var(--a) 72%);
 }
+
+.orb.is-you   { --a: oklch(0.5 0.2 262); --b: oklch(0.85 0.09 230); }
+.orb.is-bot   { --a: oklch(0.55 0.21 32); --b: oklch(0.88 0.12 75); }
+.orb.is-coach { --a: oklch(0.5 0.2 290); --b: oklch(0.88 0.07 310); }
+
+.orb.is-live { background: none; }
 
 .orb-canvas {
     position: absolute;
     inset: -2.7%;
-    z-index: 1;
     width: 105.4%;
     height: 105.4%;
 }
 
-/* When the WebGL orb is drawing, hide the CSS layers under it (the canvas has its own grain and light). */
-.orb.is-live { background: transparent; }
-.orb.is-live::before,
-.orb.is-live::after,
-.orb.is-live > i { display: none; }
-
-.orb.is-sm { width: 18px; height: 18px; }
-.orb.is-lg { width: 48px; height: 48px; }
-
-.orb:hover::before { animation-duration: 6s; }
-
-@keyframes orb-spin {
-    to { transform: rotate(360deg); }
+.dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--you);
 }
 
-@keyframes orb-drift-a {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(25%, 15%) scale(1.15); }
-    100% { transform: translate(10%, 35%) scale(0.9); }
-}
-
-@keyframes orb-drift-b {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-30%, -10%) scale(1.2); }
-    100% { transform: translate(-10%, -30%) scale(0.95); }
-}
-
-/* --- Shared controls ------------------------------------------------ */
+.dot.is-bot { background: var(--bot); }
+.dot.is-coach { background: var(--coach); }
 
 .btn {
     display: inline-flex;
@@ -498,36 +304,13 @@ h3 { font-size: 17px; }
 
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-.btn-primary { background: var(--ink); color: #ffffff; }
-.btn-primary:hover { background: #2a2825; }
+.btn-primary { background: var(--ink); color: var(--on-ink); }
+.btn-primary:hover { opacity: 0.88; }
 .btn-secondary { background: var(--surface); color: var(--text); box-shadow: var(--ring); }
 .btn-secondary:hover { background: var(--surface2); }
-.btn-buy { background: var(--gain); color: #ffffff; border-radius: var(--radius-sm); }
-.btn-sell { background: var(--loss); color: #ffffff; border-radius: var(--radius-sm); }
 
-.text-muted { color: var(--muted); }
 .up, .is-up { color: var(--gain); }
 .dn, .is-down { color: var(--loss); }
-
-.stat-card {
-    padding: 20px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
-}
-
-.stat-card-label {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.stat-card-value {
-    margin-top: 6px;
-    color: var(--text);
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-}
 
 .pagination {
     display: flex;
@@ -592,8 +375,6 @@ h3 { font-size: 17px; }
     }
 }
 
-/* --- Toasts (context/ToastProvider.jsx) ---------------------------------- */
-
 .toasts {
     position: fixed;
     right: 16px;
@@ -611,7 +392,7 @@ h3 { font-size: 17px; }
     padding: 12px 10px 12px 14px;
     border-radius: 14px;
     background: var(--ink);
-    color: #ffffff;
+    color: var(--on-ink);
     font-size: 14px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
     animation: toast-in 0.25s ease-out;
@@ -642,40 +423,3 @@ h3 { font-size: 17px; }
 @media (max-width: 900px) {
     .toasts { bottom: 84px; }
 }
-
-/* --- Segmented tabs and change chips, shared by Welcome, Trade and Arena ----- */
-
-.wl-tabs {
-    display: flex;
-    gap: 2px;
-    padding: 3px;
-    border-radius: var(--pill);
-    background: var(--surface2);
-}
-
-.wl-tab {
-    padding: 5px 12px;
-    border: 0;
-    border-radius: var(--pill);
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.wl-tab.is-active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--ring);
-}
-
-.wl-chip {
-    padding: 1px 8px;
-    border-radius: var(--pill);
-    font-size: 12px;
-}
-
-.wl-chip.is-up { background: var(--gain-soft); color: var(--gain); }
-
-.wl-chip.is-down { background: var(--loss-soft); color: var(--loss); }

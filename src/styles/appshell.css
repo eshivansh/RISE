@@ -1,6 +1,3 @@
-/* Shared frame for the full-screen app pages: page links in the header and the page body width.
-   Class names start with "appnav-" or "appshell-" so they never clash with a page's own CSS. */
-
 .appnav {
     display: flex;
     align-items: center;
@@ -33,7 +30,7 @@
 }
 
 .appnav-link:focus-visible {
-    outline: 2px solid var(--cyan);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
 }
 
@@ -60,7 +57,6 @@
     padding: 24px var(--page-pad) 48px;
 }
 
-/* Honest placeholder while a page is still being built. */
 .appshell-todo {
     max-width: 60ch;
     padding: 24px;
@@ -97,8 +93,6 @@
     }
 }
 
-/* --- Account menu (header avatar + dropdown) --------------------------- */
-
 .acct {
     position: relative;
 }
@@ -111,7 +105,7 @@
     border: 0;
     border-radius: 50%;
     background: var(--ink);
-    color: #ffffff;
+    color: var(--on-ink);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -163,8 +157,6 @@
     background: var(--surface2);
 }
 
-/* --- Whole-page states: loading and crash ------------------------------- */
-
 .page-state {
     display: grid;
     place-content: center;
@@ -202,7 +194,6 @@
     to { transform: rotate(360deg); }
 }
 
-/* Small phones: logo without the name, tighter page links, so the avatar always fits. */
 @media (max-width: 520px) {
     .site-header .brand-title { display: none; }
     .appnav-link { padding: 6px 9px; }

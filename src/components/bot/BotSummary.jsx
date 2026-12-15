@@ -1,8 +1,3 @@
-/**
- * File: src/components/bot/BotSummary.jsx
- * Top of Nova page: start or stop Nova, and Nova wallet next to the user's own account.
- * Used by: pages/Bot.jsx
- */
 import { useDispatch, useSelector } from "react-redux";
 import { setRunning, resetBot, BOT_CHECK_SECONDS, strategies } from "../../store/botSlice.js";
 import { START_CASH } from "../../store/portfolioSlice.js";
@@ -47,7 +42,7 @@ export default function BotSummary() {
             onClick={() => dispatch(setRunning(!running))}
           >
             <i className={running ? "bi bi-pause-fill" : "bi bi-play-fill"} aria-hidden="true"></i>
-            {running ? "Stop bot" : "Start bot"}
+            {running ? "Pause Nova" : "Start Nova"}
           </button>
           <button type="button" className="btn-quiet" onClick={handleReset}>Reset</button>
         </div>

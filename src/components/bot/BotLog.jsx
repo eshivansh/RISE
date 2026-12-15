@@ -1,8 +1,3 @@
-/**
- * File: src/components/bot/BotLog.jsx
- * Every decision Nova made, newest first, with the reason in plain English.
- * Used by: pages/Bot.jsx
- */
 import { useSelector } from "react-redux";
 import { money } from "../../utils/format.js";
 
@@ -15,7 +10,7 @@ export default function BotLog() {
 
   return (
     <section className="bot-panel" aria-labelledby="bot-log-title">
-      <h2 id="bot-log-title">Decision log</h2>
+      <h2 id="bot-log-title">What Nova did and why</h2>
       {log.length === 0 && <p className="bot-empty">Start Nova and its decisions appear here, each with the reason.</p>}
       <ol className="bot-log" aria-live="polite">
         {log.map((entry) => (

@@ -1,9 +1,3 @@
-/**
- * File: src/styles/arena.css
- * Styles for the Arena page (/arena): start screen, round in progress and the review.
- * Used by: pages/Arena.jsx
- */
-
 .ar-page {
     width: 100%;
     max-width: 1280px;
@@ -42,8 +36,6 @@
     font: inherit;
     font-size: 16px;
 }
-
-/* --- Start ---------------------------------------------------------- */
 
 .ar-start {
     display: grid;
@@ -89,9 +81,6 @@
     display: grid;
     gap: 6px;
     padding: 18px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
 }
 
 .ar-steps span:last-child {
@@ -127,8 +116,6 @@
 .ar-error { color: var(--loss); }
 .ar-rounds { color: var(--faint); font-size: 13px; }
 
-/* --- Game ------------------------------------------------------------ */
-
 .ar-game {
     display: grid;
     gap: 16px;
@@ -149,66 +136,14 @@
     color: var(--muted);
 }
 
-.ar-progress {
-    height: 4px;
-    overflow: hidden;
-    border-radius: var(--pill);
-    background: var(--surface2);
-}
-
-.ar-progress span {
-    display: block;
-    height: 100%;
-    background: var(--grad-rise);
-    transition: width 0.3s ease;
-}
-
 .ar-players {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
 }
 
-.ar-player {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 6px 14px;
-    padding: 16px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
-}
-
-.ar-player > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 10px;
-}
-
-.ar-player-name {
-    width: 100%;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.ar-player strong {
-    font-size: 22px;
-    font-weight: 500;
-}
-
-.ar-player-hold {
-    grid-column: 1 / -1;
-    color: var(--muted);
-    font-size: 13px;
-}
-
 .ar-chart {
     padding: 16px 16px 10px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
 }
 
 .ar-chart svg {
@@ -245,18 +180,10 @@
     font-size: 13px;
 }
 
-.ar-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin-right: 6px;
-    border-radius: 50%;
-    vertical-align: -1px;
+.dot.is-hollow {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--muted);
 }
-
-.ar-dot.is-you { background: var(--you); }
-.ar-dot.is-bot { background: var(--bot); }
-.ar-dot.is-hollow { box-shadow: inset 0 0 0 2px var(--muted); }
 
 .ar-order {
     display: flex;
@@ -293,9 +220,6 @@
 }
 
 .ar-log {
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
 }
 
 .ar-log summary {
@@ -329,8 +253,6 @@
     justify-self: start;
 }
 
-/* --- Review ---------------------------------------------------------- */
-
 .ar-review {
     display: grid;
     gap: 20px;
@@ -358,9 +280,6 @@
     display: grid;
     gap: 4px;
     padding: 18px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
 }
 
 .ar-score-cell span,
@@ -381,20 +300,6 @@
     display: grid;
     gap: 14px;
     padding: 22px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
-}
-
-.ar-lessons-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.ar-lessons-head h2 {
-    font-size: 18px;
-    font-weight: 500;
 }
 
 .ar-lessons ul {
@@ -418,8 +323,6 @@
 .ar-coach-reply.is-waiting {
     color: var(--muted);
 }
-
-/* --- Small screens ---------------------------------------------------- */
 
 @media (max-width: 720px) {
     .ar-page { padding: 20px 14px 48px; }

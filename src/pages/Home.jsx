@@ -1,8 +1,3 @@
-/**
- * File: src/pages/Home.jsx
- * Public landing page.
- * Used by: App.jsx
- */
 import { useEffect } from "react";
 import "../styles/homepage.css";
 import HomeNavbar from "../components/home/HomeNavbar.jsx";

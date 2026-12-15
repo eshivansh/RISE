@@ -1,8 +1,3 @@
-/**
- * File: src/components/arena/ArenaStart.jsx
- * The Arena's first screen: rules in three steps, a stock to play on, and Nova's strategy for this round.
- * Used by: pages/Arena.jsx
- */
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { startArena } from "../../store/arenaSlice.js";
@@ -34,9 +29,9 @@ export default function ArenaStart() {
   return (
     <section className="ar-start">
       <div className="ar-versus" aria-hidden="true">
-        <Orb kind="you" size="120px" live />
+        <Orb kind="you" size="120px" />
         <span className="ar-vs">vs</span>
-        <Orb kind="bot" size="120px" live />
+        <Orb kind="bot" size="120px" />
       </div>
 
       <h1>Beat Nova</h1>
@@ -44,7 +39,7 @@ export default function ArenaStart() {
 
       <ol className="ar-steps">
         {STEPS.map((s, i) => (
-          <li key={s.title}>
+          <li key={s.title} className="card">
             <span className="ar-step-num">{i + 1}</span>
             <strong>{s.title}</strong>
             <span>{s.text}</span>

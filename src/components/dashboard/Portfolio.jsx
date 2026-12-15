@@ -1,8 +1,3 @@
-/**
- * File: src/components/dashboard/Portfolio.jsx
- * Holdings table with profit and loss, plus cash and total value.
- * Used by: pages/Dashboard.jsx
- */
 import { money } from "../../utils/format.js";
 import { useDispatch } from "react-redux";
 import usePortfolio from "../../hooks/usePortfolio.js";
@@ -56,10 +51,10 @@ export default function Portfolio({ onPick }) {
           <thead>
             <tr>
               <th>Symbol</th>
-              <th>Qty</th>
+              <th>Shares</th>
               <th>Avg price <TermHelp term="average price" /></th>
               <th>Price</th>
-              <th>P/L</th>
+              <th>Profit</th>
             </tr>
           </thead>
           <tbody>

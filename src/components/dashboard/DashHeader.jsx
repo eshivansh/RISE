@@ -1,8 +1,3 @@
-/**
- * File: src/components/dashboard/DashHeader.jsx
- * Dashboard top bar: logo, stock search, risk info and page links.
- * Used by: pages/Dashboard.jsx
- */
 import { Link } from "react-router-dom";
 import SymbolSearch from "./SymbolSearch.jsx";
 import AppNav from "../layout/AppNav.jsx";

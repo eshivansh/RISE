@@ -1,8 +1,3 @@
-/**
- * File: src/pages/Arena.jsx
- * Route /arena. You against Nova on the same past prices: start screen, round in progress, then the coach's review.
- * Used by: App.jsx
- */
 import { useSelector } from "react-redux";
 import AppHeader from "../components/layout/AppHeader.jsx";
 import ArenaStart from "../components/arena/ArenaStart.jsx";

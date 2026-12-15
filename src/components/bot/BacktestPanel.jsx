@@ -1,8 +1,3 @@
-/**
- * File: src/components/bot/BacktestPanel.jsx
- * Backtest: replays the chosen strategy over the last 100 days of one stock and shows how it would have done.
- * Used by: pages/Bot.jsx
- */
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchDailyHistory } from "../../api/historyApi.js";
@@ -42,7 +37,7 @@ export default function BacktestPanel() {
   return (
     <section className="bot-panel" aria-labelledby="bot-test-title">
       <div className="bot-panel-head">
-        <h2 id="bot-test-title">Backtest</h2>
+        <h2 id="bot-test-title">Try it on past prices</h2>
         <div className="bot-test-form">
           <label className="field">
             <span>Stock</span>
@@ -60,7 +55,7 @@ export default function BacktestPanel() {
 
       {!result && (
         <p className="bot-empty">
-          A backtest replays the last 100 trading days as if Nova had been trading then, starting with{" "}
+          This test replays the last 100 trading days as if Nova had been trading then, starting with{" "}
           {money(BOT_START_CASH)}. It shows what the strategy would have done, not what it will do next.
         </p>
       )}
@@ -79,10 +74,10 @@ export default function BacktestPanel() {
           <dl className="bot-figures is-small">
             <div><dt>Trades</dt><dd>{result.stats.tradeCount}</dd></div>
             <div>
-              <dt>Winning sells</dt>
+              <dt>Trades that made money</dt>
               <dd>{result.stats.winRate === null ? "none yet" : result.stats.winRate.toFixed(0) + "%"}</dd>
             </div>
-            <div><dt>Worst drop</dt><dd>{result.stats.maxDropPct.toFixed(1)}%</dd></div>
+            <div><dt>Biggest dip</dt><dd>{result.stats.maxDropPct.toFixed(1)}%</dd></div>
             <div><dt>Still holding</dt><dd>{result.stats.openShares} shares</dd></div>
           </dl>
 
@@ -90,9 +85,9 @@ export default function BacktestPanel() {
 
           <div className="table-wrap">
             <table className="bot-table">
-              <caption className="visually-hidden">Backtest trades</caption>
+              <caption className="visually-hidden">Trades in the test</caption>
               <thead>
-                <tr><th>Date</th><th>Side</th><th>Qty</th><th>Price</th><th>Profit</th></tr>
+                <tr><th>Date</th><th>Buy or sell</th><th>Shares</th><th>Price</th><th>Profit</th></tr>
               </thead>
               {result.trades.map((t) => (
                 <tbody key={t.date + t.side} className="bot-trade">
@@ -115,7 +110,7 @@ export default function BacktestPanel() {
               <tbody>
                 {result.trades.length === 0 && (
                   <tr className="empty-row">
-                    <td colSpan={5}>No signals in these 100 days. Try another strategy or stock.</td>
+                    <td colSpan={5}>Nova found no good moment to trade in these 100 days. Try another style or stock.</td>
                   </tr>
                 )}
               </tbody>

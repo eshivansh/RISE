@@ -1,9 +1,3 @@
-/**
- * File: src/components/ui/ErrorBoundary.jsx
- * Catches a crash while drawing a page and shows a calm message with a way back, instead of a blank screen.
- * React only supports this as a class component (componentDidCatch / getDerivedStateFromError).
- * Used by: App.jsx
- */
 import { Component } from "react";
 
 export default class ErrorBoundary extends Component {

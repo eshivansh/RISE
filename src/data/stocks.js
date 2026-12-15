@@ -1,9 +1,3 @@
-/**
- * File: src/data/stocks.js
- * Sample stocks with demo prices and categories.
- * Used by: api/historyApi.js, components/StockChart.jsx, components/dashboard/StockTable.jsx, components/welcome/MarketMovers.jsx, hooks/usePortfolio.js, hooks/useStock.js, store/coachSlice.js
- */
-// Demo prices for the practice account, not live market data.
 export const stocks = [
   { symbol: "AAPL", name: "Apple Inc.", price: 189.42, change: 1.24, exchange: "NASDAQ", category: "Tech" },
   { symbol: "GOOGL", name: "Alphabet Inc.", price: 174.15, change: 0.87, exchange: "NASDAQ", category: "Tech" },

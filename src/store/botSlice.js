@@ -1,22 +1,15 @@
-/**
- * File: src/store/botSlice.js
- * Redux state for the trading bot: its own $10,000 wallet, holdings, settings, strategy list and decision log. botTick checks one watchlist stock and trades if the rules say so.
- * Used by: components/auth/SignupForm.jsx, components/bot/BacktestPanel.jsx, components/bot/BotRunner.jsx, components/bot/BotSummary.jsx, components/bot/StrategySettings.jsx, hooks/useBotWallet.js, store/store.js
- */
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchDailyHistory } from "../api/historyApi.js";
 import { decide, riskExit, sharesToBuy } from "../utils/strategies.js";
 
-// Nova trades its own practice wallet, never the user's portfolio.
 export const BOT_START_CASH = 10000;
 
-// Seconds between two checks while Nova is running. Each check looks at one stock.
 export const BOT_CHECK_SECONDS = 20;
 
 export const strategies = [
-  { id: "sma", name: "Moving average cross", short: "Buys when the 10-day average climbs above the 30-day average, sells when it drops below." },
-  { id: "rsi", name: "RSI bounce", short: "Buys when RSI is under 30 (oversold), sells when it is over 70 (overbought)." },
-  { id: "momentum", name: "Momentum", short: "Buys after the price rises 5% in 10 days, sells after it falls 5%." },
+  { id: "sma", name: "Follow the trend", short: "Buys when prices start rising for a while. Sells when they start falling." },
+  { id: "rsi", name: "Buy the dip", short: "Buys after a sharp fall. Sells after a sharp rise." },
+  { id: "momentum", name: "Ride the wave", short: "Buys after a 5% rise in two weeks. Sells after a 5% fall." },
 ];
 
 const startSettings = {
@@ -39,7 +32,6 @@ function startState() {
   };
 }
 
-// Best known price for a stock Nova holds: live quote, else the last price Nova saw.
 export function botPrice(holding, quote) {
   if (quote) {
     return quote.price;
@@ -47,7 +39,6 @@ export function botPrice(holding, quote) {
   return holding.last || holding.avg;
 }
 
-// One check: the next stock on the watchlist, decided with the chosen strategy and the risk limits.
 export const botTick = createAsyncThunk("bot/tick", async function (arg, { getState, dispatch }) {
   const state = getState();
   const symbols = state.watchlist.symbols;
@@ -146,7 +137,6 @@ const botSlice = createSlice({
       state.cash = state.cash + qty * price;
     },
 
-    // Remembers the latest price of a held stock, so its value is up to date.
     seeBotPrice(state, action) {
       const holding = state.holdings[action.payload.symbol];
       if (holding) {
@@ -158,7 +148,6 @@ const botSlice = createSlice({
       state.running = action.payload;
     },
 
-    // payload: any part of settings, e.g. { stopLossPct: 4 }
     updateSettings(state, action) {
       state.settings = { ...state.settings, ...action.payload };
     },
@@ -176,7 +165,6 @@ const botSlice = createSlice({
         state.checking = false;
         state.nextIndex = (state.nextIndex || 0) + 1;
         const entry = action.payload;
-        // Daily prices change once a day, so the same "hold" would repeat every check. Log it once.
         const repeat = state.log.find(
           (old) => old.symbol === entry.symbol && old.day === entry.day && old.reason === entry.reason
         );

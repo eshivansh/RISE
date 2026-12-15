@@ -1,13 +1,3 @@
-/**
- * File: src/lib/grainOrb.js
- * WebGL "grain orb": one fragment shader draws a soft sphere of drifting colour (14 blurred colour
- * blobs mixed in OKLab, domain-warped noise, a sphere lens, slow swirl, film grain and a sheen).
- * createGrainOrb(canvas, { palette }) starts it on a <canvas> and returns { setState, destroy }.
- * palette: six hex colours. States: "idle" (slow breathing) and "thinking" (slow spin, orbiting shimmer).
- * Pauses when off screen or the tab is hidden; draws one still frame for reduced motion.
- * Used by: components/ui/Orb.jsx
- */
-
 export function createGrainOrb(canvas, options) {
   var palette = options.palette;
   var stage = canvas.parentElement || canvas;
@@ -24,7 +14,6 @@ export function createGrainOrb(canvas, options) {
   if (!gl) return null;
 
   var PALETTE = palette;
-  // (x, y, sigma along, sigma across, angle, slot), texture units, y down.
   var LAYOUT = [
     [0.412, 0.162, 0.18, 0.119, -0.14, 3],
     [0.627, 0.099, 0.226, 0.182, -0.5, 1],
@@ -41,8 +30,6 @@ export function createGrainOrb(canvas, options) {
     [0.397, 0.919, 0.213, 0.128, 1.38, 4],
     [0.592, 0.922, 0.221, 0.139, -0.97, 5]
   ];
-  // The app sharpens blobs by 5 and then blurs the image by 0.042 of its side;
-  // without the blur pass a lower sharpness gives the same soft blends.
   var SHARPNESS = 3.4;
 
   function toOklab(hex) {
@@ -69,9 +56,6 @@ export function createGrainOrb(canvas, options) {
       'vec3(' + f(lab[0]) + ',' + f(lab[1]) + ',' + f(lab[2]) + ')'].join(', ') + ');';
   }).join('\n');
 
-  // ---------------------------------------------------------------------------
-  // Shaders
-  // ---------------------------------------------------------------------------
   var highp = (function () {
     var fmt = gl.getShaderPrecisionFormat && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
     return !!(fmt && fmt.precision > 0);
@@ -82,24 +66,24 @@ export function createGrainOrb(canvas, options) {
   var FRAG = [
     highp ? 'precision highp float;' : 'precision mediump float;',
     'uniform vec2 uRes;',
-    'uniform vec4 uClock;',   // warp time, grain seed, opacity, grain cell (px)
-    'uniform vec4 uAudio;',   // level, energy, highlight, history phase (0..1 of a bin)
-    'uniform vec4 uTilt;',    // tilt (x, y), oval (cos, sin)
-    'uniform vec4 uRings;',   // breathing (0,1), (0,2), ring mode (0,5), swirl angle (rad)
-    'uniform vec4 uOnset;',   // age 1 (s), amplitude 1, age 2, amplitude 2
-    'uniform vec4 uSrcA;',    // source 1 xy, source 2 xy (disc units, y down)
-    'uniform vec4 uSrcB;',    // source 3 xy, poke xy
-    'uniform vec4 uSrcPh;',   // phases of sources 1-3, poke age (s)
-    'uniform vec4 uMisc;',    // swirl speed (rad/s), palette offset x, y, poke amplitude
-    'uniform vec4 uState;',   // disc scale, rim pulse, spin angle (rad), sheen gain
-    'uniform vec4 uState2;',  // lean (x, y), shimmer amount, shimmer angle (rad)
-    'uniform float uWaveGain;', // ring waves on/off with the presence of sound
-    'uniform sampler2D uHist;', // r: mid-band drive, a: high-band drive; newest at u = 0
+    'uniform vec4 uClock;',
+    'uniform vec4 uAudio;',
+    'uniform vec4 uTilt;',
+    'uniform vec4 uRings;',
+    'uniform vec4 uOnset;',
+    'uniform vec4 uSrcA;',
+    'uniform vec4 uSrcB;',
+    'uniform vec4 uSrcPh;',
+    'uniform vec4 uMisc;',
+    'uniform vec4 uState;',
+    'uniform vec4 uState2;',
+    'uniform float uWaveGain;',
+    'uniform sampler2D uHist;',
     'uniform float uTime;',
 
-    'const float WAVE_C = 0.75;',   // wave speed, orb radii per second
+    'const float WAVE_C = 0.75;',
     'const float HIST_SPAN = 1.6;',
-    'const float DAMP = 3.0;',      // wave damping per second
+    'const float DAMP = 3.0;',
 
     'vec2 hash2(vec2 p){',
     '  vec3 q = fract(vec3(p.x, p.y, p.x + p.y) * vec3(0.1347, 0.2193, 0.1813));',
@@ -137,7 +121,6 @@ export function createGrainOrb(canvas, options) {
     '}',
     'vec2 mirrored(vec2 uv){ return 1.0 - abs(1.0 - mod(uv, 2.0)); }',
 
-    // The drive that left a source `delay` seconds ago: r = mid band, a = high band.
     'vec2 hist(float delay){',
     '  float u = (delay / HIST_SPAN) + uAudio.w / 64.0;',
     '  if (u >= 1.0) return vec2(0.0);',
@@ -145,8 +128,6 @@ export function createGrainOrb(canvas, options) {
     '  return vec2(h.r, h.a);',
     '}',
 
-    // A ring wave from point s: adds slope (xy) and curvature (z). `band`
-    // picks the drive: (1, 0) mid, (0, 1) high.
     'void ringWave(inout vec3 surf, vec2 p, vec2 s, float amp, float omega, float phase, vec2 band){',
     '  vec2 d = p - s; float dist = length(d) + 1e-4;',
     '  float delay = dist / WAVE_C;',
@@ -178,7 +159,7 @@ export function createGrainOrb(canvas, options) {
     '}',
 
     'void main(){',
-    '  vec2 frag = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);', // y down, as in the app
+    '  vec2 frag = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);',
     '  float halfSide = 0.5 * min(uRes.x, uRes.y);',
     '  float radiusPx = halfSide * 0.95 * uState.x;',
     '  vec2 p = (frag - 0.5 * uRes) / radiusPx;',
@@ -191,12 +172,9 @@ export function createGrainOrb(canvas, options) {
 
     '  float level = uAudio.x; float energy = uAudio.y;',
 
-    // 1. Sphere lens, leaning towards the pointer (the bulge follows it).
     '  float depth = sqrt(max(1.0 - r2, 0.0));',
     '  vec2 q = (p - uState2.xy * 0.22 * depth) * 1.1 / (depth + 1.0);',
-    // 2. Domain-warped fBm.
     '  q += 0.75 * warp(q * 0.7, uClock.x);',
-    // 3. Rigid spin (thinking), then the differential swirl, fastest at mid radius.
     '  float cs0 = cos(uState.z); float sn0 = sin(uState.z);',
     '  q = mat2(cs0, sn0, -sn0, cs0) * q;',
     '  float sw = uRings.w * 4.0 * r * (1.0 - r);',
@@ -204,15 +182,12 @@ export function createGrainOrb(canvas, options) {
     '  q = mat2(cs, sn, -sn, cs) * q;',
     '  float speed = abs(uMisc.x) * 4.0 * r2 * (1.0 - r);',
 
-    // 4. Water surface: slope (xy) and curvature (z).
     '  vec3 surf = vec3(0.0);',
     '  if (uWaveGain > 0.001) {',
-    // fine ripples: the middle (mid band, 2.3 Hz) and three sources (mid, high, mid)
     '    ringWave(surf, p, vec2(0.0), 0.085, 14.45, 0.0, vec2(1.0, 0.0));',
     '    ringWave(surf, p, uSrcA.xy, 0.045, 12.6, uSrcPh.x, vec2(1.0, 0.0));',
     '    ringWave(surf, p, uSrcA.zw, 0.040, 21.0, uSrcPh.y, vec2(0.0, 1.0));',
     '    ringWave(surf, p, uSrcB.xy, 0.035, 10.7, uSrcPh.z, vec2(1.0, 0.0));',
-    // a broad ring raised at 0.32 R by each onset, running outwards
     '    for (int i = 0; i < 2; i++) {',
     '      float age = i == 0 ? uOnset.x : uOnset.z;',
     '      float amp = i == 0 ? uOnset.y : uOnset.w;',
@@ -224,7 +199,6 @@ export function createGrainOrb(canvas, options) {
     '    }',
     '    surf *= uWaveGain;',
     '  }',
-    // a ripple from a click or tap
     '  if (uMisc.w > 0.0) {',
     '    vec2 d = p - uSrcB.zw; float dist = length(d) + 1e-4;',
     '    float age = uSrcPh.w; float front = WAVE_C * age;',
@@ -233,33 +207,26 @@ export function createGrainOrb(canvas, options) {
     '    surf.xy += env * 19.0 * cos(ph) * d / dist;',
     '    surf.z += -env * 361.0 * sin(ph);',
     '  }',
-    // sloshing modes of the dish (broad motion)
     '  surf.xy += uTilt.xy * (1.0 - 0.35 * r2) - 0.7 * dot(uTilt.xy, p) * p;',
     '  surf.xy += 2.0 * vec2(uTilt.z * p.x + uTilt.w * p.y, -uTilt.z * p.y + uTilt.w * p.x);',
     '  vec2 radial = p / (r + 1e-4);',
     '  surf.xy += radial * (-3.14159 * uRings.x * sin(3.14159 * r) - 6.28318 * uRings.y * sin(6.28318 * r));',
     '  surf.xy += radial * (-15.708 * uRings.z * sin(15.708 * r)) * smoothstep(0.2, 0.6, r);',
     '  surf.z += -9.87 * uRings.x * cos(3.14159 * r) - 39.5 * uRings.y * cos(6.28318 * r);',
-    // the middle, which the lens magnifies, is calmer
     '  surf *= mix(0.4, 1.0, smoothstep(0.0, 0.4, r));',
     '  q -= surf.xy * 0.13;',
 
-    // 5. Colour field, mirrored outside the unit square as the app samples its texture.
     '  vec3 col = field(mirrored(q * 0.5 + 0.5 + uMisc.yz));',
 
-    // 6. Static grain (multiply, centred on 1), then grading.
     '  vec3 g = vec3(grain(frag, uClock.w, uClock.y));',
     '  vec3 gc = vec3(grain(frag, uClock.w, uClock.y + 1013.0), grain(frag, uClock.w, uClock.y + 2027.0), grain(frag, uClock.w, uClock.y + 3041.0));',
     '  g = mix(g, gc, 0.6);',
     '  col *= 1.0 + 0.19 * (g - 0.5);',
     '  col = (col - 0.5) * 1.2 + 0.5;',
-    '  col *= 0.9659;',                       // exposure -0.05 stops
-    '  col *= vec3(1.0105, 0.986, 0.965);',   // warmth 0.035
+    '  col *= 0.9659;',
+    '  col *= vec3(1.0105, 0.986, 0.965);',
     '  col *= 1.0 - 0.04 * smoothstep(0.75, 1.0, r);',
 
-    // Light: soft shading of slopes from the upper left, caustics on crests,
-    // the sheen (change in a soft window's reflection on the dome), a pulsing
-    // rim, an orbiting shimmer and a faint fixed rim light.
     '  vec3 tint = vec3(0.98, 0.95, 1.0);',
     '  vec3 n = normalize(vec3(-surf.xy * 0.6, 1.0));',
     '  const vec3 L = vec3(-0.3714, -0.5571, 0.7428);',
@@ -286,7 +253,6 @@ export function createGrainOrb(canvas, options) {
     '  col += clamp(lift, 0.0, 0.6) * vec3(0.30, 0.22, 0.14);',
     '  col = clamp(col, 0.0, 1.0);',
 
-    // 7. Rim and outline (premultiplied).
     '  float a = coverage * uClock.z;',
     '  gl_FragColor = vec4(col * a, a) + vec4(0.0, 0.0, 0.0, outlineA * ring * uClock.z) * (1.0 - a);',
     '}'
@@ -324,7 +290,6 @@ export function createGrainOrb(canvas, options) {
     U[k] = gl.getUniformLocation(prog, k);
   });
 
-  // Drive history: 64 bins of 25 ms (1.6 s), newest first; luminance = mid, alpha = high.
   var HIST_N = 64, HIST_DT = 0.025;
   var histData = new Uint8Array(HIST_N * 2);
   var histTex = gl.createTexture();
@@ -344,9 +309,6 @@ export function createGrainOrb(canvas, options) {
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
   function Osc(hz, zeta) { this.w = 2 * Math.PI * hz; this.z = zeta; this.x = 0; this.v = 0; }
-  // Semi-implicit Euler is only stable for small w*dt: at 20 fps (dt 0.05 s) the
-  // 4.2 Hz ring mode diverged, the orb filled with noise and never recovered.
-  // Sub-steps keep w*h <= 0.5 at any frame rate; a non-finite value resets.
   Osc.prototype.step = function (dt, force) {
     var n = Math.max(1, Math.ceil(dt * this.w / 0.5));
     var h = dt / n;
@@ -357,10 +319,6 @@ export function createGrainOrb(canvas, options) {
     if (!isFinite(this.x) || !isFinite(this.v) || Math.abs(this.x) > 10) { this.x = 0; this.v = 0; }
   };
 
-  // Per-state targets; the live values ease towards them (tau 0.45 s).
-  //  drift: warp speed factor   breath: lens breathing   rim: pulsing rim
-  //  spin: rigid rotation       shimmer: orbiting light  lean: towards pointer
-  //  sheen: sheen gain          ripple: ring waves       zeta: mode damping
   var STATES = {
     idle:      { drift: 1.0,  breath: 1.0, rim: 0.0, spin: 0.0, shimmer: 0.0, lean: 0.0, sheen: 1.0, ripple: 0.0, zeta: 0.5 },
     listening: { drift: 1.15, breath: 0.4, rim: 1.0, spin: 0.0, shimmer: 0.0, lean: 1.0, sheen: 1.0, ripple: 1.0, zeta: 0.6 },
@@ -396,7 +354,7 @@ export function createGrainOrb(canvas, options) {
   }
   placeSource(0); placeSource(1); placeSource(2);
 
-  var source = null;        // fn(dt) -> {level, low, mid, high, onset} while speaking/listening
+  var source = null;
   var pointer = { x: 0, y: 0, vx: 0, vy: 0, inside: false, near: false, lastT: 0, activity: 0 };
 
   function noiseForce(i, t) {
@@ -409,14 +367,13 @@ export function createGrainOrb(canvas, options) {
     m.onsets[1] = m.onsets[0];
     m.onsets[0] = o;
     o.age = 0; o.amp = 0.11 * strength;
-    m.kick = Math.max(m.kick, 0.018 * strength); // a short swell of the lens
+    m.kick = Math.max(m.kick, 0.018 * strength);
     m.breathe.v += 0.16 * strength;
     var dir = rng() < 0.5 ? -1 : 1;
     m.swirl.v += dir * (0.3 + 0.3 * rng()) * strength;
     placeSource((rng() * 3) | 0);
   }
 
-  // Input features for this frame, by state.
   var room = 0;
   function features(dt) {
     if ((stateName === 'speaking' || stateName === 'listening') && source) {
@@ -424,7 +381,6 @@ export function createGrainOrb(canvas, options) {
       if (fx) return fx;
     }
     if (stateName === 'listening') {
-      // No microphone: the room's quiet murmur plus the pointer's activity.
       room += dt;
       var murmur = 0.06 + 0.04 * Math.max(0, Math.sin(room * 1.3) * Math.sin(room * 3.1 + 1));
       var lv = clamp01(murmur + pointer.activity);
@@ -441,7 +397,6 @@ export function createGrainOrb(canvas, options) {
     var t = m.time;
     m.opacity = Math.min(1, m.opacity + dt * 2.5);
 
-    // Cross-fade the state parameters.
     var target = STATES[stateName] || STATES.idle;
     for (var k in target) P[k] = ease(P[k], target[k], dt, 0.45);
 
@@ -454,7 +409,6 @@ export function createGrainOrb(canvas, options) {
     m.high = ease(m.high, fx ? clamp01(fx.high) : 0, dt, 0.05);
     m.energy = ease(m.energy, m.level, dt, m.level > m.energy ? 0.45 : 4.0);
     m.highlight = ease(m.highlight, m.hovering ? 1 : 0, dt, 0.15);
-    // Ring waves follow the presence of sound; in pauses they settle in ~0.25 s.
     m.presence = ease(m.presence, m.level > 0.08 ? 1 : 0, dt, m.level > 0.08 ? 0.03 : 0.1);
     m.waveGain = P.ripple * m.presence;
 
@@ -466,7 +420,6 @@ export function createGrainOrb(canvas, options) {
     var hover = 1 + (HOVER_DRIFT - 1) * m.highlight;
     m.warp += dt * IDLE_DRIFT * P.drift * hover * (1 + AUDIO_DRIFT * m.level);
 
-    // Broad motion: sloshing modes driven by the low band (and the pointer).
     var zeta = P.zeta;
     [m.tiltX, m.tiltY, m.ovalC, m.ovalS, m.breathe, m.breathe2, m.ringMode].forEach(function (o) { o.z = zeta; });
     var lowF = m.low * (speakingNow ? 1.0 : 0.6);
@@ -483,7 +436,6 @@ export function createGrainOrb(canvas, options) {
     pointer.vy *= Math.exp(-dt / 0.08);
     pointer.activity *= Math.exp(-dt / 0.35);
 
-    // State signatures.
     m.kick *= Math.exp(-dt / 0.14);
     m.disc = 1 + P.breath * 0.009 * Math.sin(t * 2 * Math.PI * 0.21) + m.kick;
     m.energy = Math.max(m.energy, P.breath * 0.05 * (0.5 + 0.5 * Math.sin(t * 2 * Math.PI * 0.21 - 0.6)));
@@ -500,7 +452,6 @@ export function createGrainOrb(canvas, options) {
     m.poke.age += dt;
     if (m.poke.age > 3) m.poke.amp = 0;
 
-    // Drive history: push a bin every 25 ms (mid -> luminance, high -> alpha).
     histAcc += dt;
     while (histAcc >= HIST_DT) {
       histAcc -= HIST_DT;
@@ -585,7 +536,6 @@ export function createGrainOrb(canvas, options) {
     }
   }
   function stillFrame() {
-    // A fixed frame: the state's parameters applied at once, no motion.
     var target = STATES[stateName] || STATES.idle;
     for (var k in target) P[k] = target[k];
     m.opacity = 1;
@@ -606,7 +556,6 @@ export function createGrainOrb(canvas, options) {
   document.addEventListener("visibilitychange", update);
   if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener("change", onMotion);
 
-  // Pointer: hover speeds the drift a little; a click sends a ripple.
   function toDisc(e) {
     var r = canvas.getBoundingClientRect();
     var rad = 0.5 * Math.min(r.width, r.height) * 0.95;
@@ -656,7 +605,6 @@ export function createGrainOrb(canvas, options) {
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerleave", onLeave);
       stage.removeEventListener("pointerdown", onDown);
-      // Free GPU objects but keep the context: React may mount again on the same canvas (StrictMode).
       gl.deleteTexture(histTex);
       gl.deleteBuffer(buf);
       gl.deleteProgram(prog);

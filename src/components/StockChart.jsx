@@ -1,12 +1,6 @@
-/**
- * File: src/components/StockChart.jsx
- * TradingView chart for one stock; turns a symbol into the EXCHANGE:SYMBOL form TradingView needs.
- * Used by: components/dashboard/TradeCard.jsx
- */
 import { useEffect, useRef } from "react";
 import { findStock } from "../data/stocks.js";
 
-// TradingView needs "EXCHANGE:SYMBOL", e.g. "NASDAQ:AAPL".
 function chartSymbol(symbol) {
   const stock = findStock(symbol);
   if (stock) {

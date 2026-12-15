@@ -1,8 +1,3 @@
-/**
- * File: src/store/coachSlice.js
- * Redux state for the coach chat and trading plan; askCoachAbout calls Gemini.
- * Used by: components/auth/SignupForm.jsx, components/dashboard/CoachPanel.jsx, components/dashboard/LearningPlan.jsx, components/dashboard/TermHelp.jsx, components/dashboard/TradeCard.jsx, store/progressSlice.js, store/store.js
- */
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { askCoach } from "../api/coachApi.js";
 import { findStock } from "../data/stocks.js";
@@ -15,7 +10,6 @@ const startPlan = {
   stop: "Step out if the idea is invalidated",
 };
 
-// Sends a question to the coach with the learner's plan (and stock, if given) as context.
 export const askCoachAbout = createAsyncThunk("coach/ask", async function (arg, { getState }) {
   const state = getState();
   const plan = state.coach.plan;

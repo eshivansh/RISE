@@ -1,9 +1,3 @@
-/**
- * File: src/components/dashboard/TradeCard.jsx
- * The selected stock: name, price and chart, then an order panel (Buy / Sell, quantity, total).
- * A trade updates the portfolio, records the order with its realised profit, adds a coach tip and shows a toast.
- * Used by: pages/Dashboard.jsx
- */
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import useStock from "../../hooks/useStock.js";
@@ -18,6 +12,7 @@ import { useToast } from "../../context/useToast.js";
 import PriceChange from "../ui/PriceChange.jsx";
 import StockChart from "../StockChart.jsx";
 import TermHelp from "./TermHelp.jsx";
+import { StockLogo } from "../ui/StockRow.jsx";
 
 export default function TradeCard({ symbol }) {
   const dispatch = useDispatch();
@@ -67,7 +62,7 @@ export default function TradeCard({ symbol }) {
     <section className="trade-card">
       <div className="trade-head">
         <div className="trade-id">
-          <span className="trade-logo" aria-hidden="true">{symbol.slice(0, 2)}</span>
+          <StockLogo symbol={symbol} size="lg" />
           <div>
             <h2>{stock.name}</h2>
             <span className="trade-name">{symbol}{stock.exchange ? " · " + stock.exchange : ""}</span>

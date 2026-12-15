@@ -1,8 +1,3 @@
-/**
- * File: src/pages/Dashboard.jsx
- * Trade page: watchlist, trade card, lesson bar and coach; tabs on phones.
- * Used by: App.jsx
- */
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
@@ -17,17 +12,16 @@ import TradeCard from "../components/dashboard/TradeCard.jsx";
 import Portfolio from "../components/dashboard/Portfolio.jsx";
 import StockTable from "../components/dashboard/StockTable.jsx";
 import OrderHistory from "../components/dashboard/OrderHistory.jsx";
+import Tabs from "../components/ui/Tabs.jsx";
 import CoachPanel from "../components/dashboard/CoachPanel.jsx";
 import "../styles/dashboardpage.css";
 
-// Tabs under the trade card.
 const lowerTabs = [
   { id: "portfolio", label: "Portfolio" },
   { id: "orders", label: "Orders" },
   { id: "explore", label: "Explore stocks" },
 ];
 
-// Tabs in Novatom bar on phones.
 const mobileTabs = [
   { id: "trade", label: "Trade", icon: "bi-graph-up-arrow" },
   { id: "coach", label: "Coach", icon: "bi-mortarboard" },
@@ -47,13 +41,9 @@ export default function Dashboard() {
   const [mobileTab, setMobileTab] = useState("trade");
   const [seenMessages, setSeenMessages] = useState(messageCount);
 
-  // Live price for the selected stock now and every minute.
-  // Only one stock is refreshed to stay inside the free API limit.
   useEffect(function () {
     let retryTimer = null;
 
-    // The free API refuses two requests within about a second (e.g. right after a search),
-    // so an empty answer is tried once more shortly after.
     function refresh(canRetry) {
       dispatch(loadQuote(picked)).then(function (result) {
         if (!result.payload && canRetry) {
@@ -90,7 +80,6 @@ export default function Dashboard() {
     }
   }
 
-  // On phones, only the section of the active bottom tab is shown.
   function mobileClass(base, ids) {
     return ids.includes(mobileTab) ? base + " is-mobile-active" : base;
   }
@@ -114,24 +103,12 @@ export default function Dashboard() {
           </div>
 
           <div className={mobileClass("dash-trade", ["trade"])}>
-            {/* key: a new stock gives a fresh card, so quantity and note reset */}
             <TradeCard key={picked} symbol={picked} />
           </div>
 
           <section className={mobileClass("dash-tabs", ["portfolio", "explore"])}>
-            <div className="tab-list" role="tablist" aria-label="Portfolio, orders and stocks">
-              {lowerTabs.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={lowerTab === t.id}
-                  className={lowerTab === t.id ? "tab is-active" : "tab"}
-                  onClick={() => setLowerTab(t.id)}
-                >
-                  {t.label}
-                </button>
-              ))}
+            <div className="dash-tabs-head">
+              <Tabs tabs={lowerTabs} value={lowerTab} onChange={setLowerTab} label="Portfolio, orders and stocks" />
             </div>
             <div role="tabpanel">
               {lowerTab === "portfolio" && <Portfolio onPick={pickStock} />}

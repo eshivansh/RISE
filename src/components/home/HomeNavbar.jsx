@@ -1,8 +1,3 @@
-/**
- * File: src/components/home/HomeNavbar.jsx
- * Sticky top bar of the landing page: logo, section links, log in and get started.
- * Used by: pages/Home.jsx
- */
 import { Link } from "react-router-dom";
 import Logo from "../ui/Logo.jsx";
 

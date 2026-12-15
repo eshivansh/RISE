@@ -1,8 +1,3 @@
-/**
- * File: src/pages/NotFound.jsx
- * Shown for any address that is not a page in the app.
- * Used by: App.jsx
- */
 import { Link } from "react-router-dom";
 import "../styles/appshell.css";
 

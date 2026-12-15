@@ -1,8 +1,3 @@
-/**
- * File: src/pages/Bot.jsx
- * Trading bot page: pick a strategy, backtest it on real daily prices, and let it trade its own $10,000 practice wallet.
- * Used by: App.jsx
- */
 import Orb from "../components/ui/Orb.jsx";
 import AppHeader from "../components/layout/AppHeader.jsx";
 import BotSummary from "../components/bot/BotSummary.jsx";
@@ -18,10 +13,10 @@ export default function Bot() {
       <AppHeader title="Nova" />
       <main className="appshell-main bot-main">
         <header className="bot-hero">
-          <Orb kind="bot" size="64px" live />
+          <Orb kind="bot" size="64px" />
           <div>
-            <h2>Nova, your trading bot</h2>
-            <p>It trades its own $10,000 of practice money with simple rules you choose.</p>
+            <h2>Nova, your AI companion</h2>
+            <p>Nova practises with its own $10,000 and tells you why it buys or sells, so you can learn from it.</p>
           </div>
         </header>
         <BotSummary />

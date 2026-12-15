@@ -1,13 +1,7 @@
-/**
- * File: src/store/progressSlice.js
- * Redux state for missions: XP, day streak and today's completed missions. Trade and coach missions tick themselves.
- * Used by: components/auth/SignupForm.jsx, components/bot/BacktestPanel.jsx, components/layout/ProtectedRoutes.jsx, store/store.js
- */
 import { createSlice } from "@reduxjs/toolkit";
 import { buy, sell } from "./portfolioSlice.js";
 import { askCoachAbout } from "./coachSlice.js";
 
-// Daily missions. Each one is ticked by a real action somewhere in the app.
 export const missions = [
   { id: "visit", title: "Check in today", xp: 10 },
   { id: "trade", title: "Make one practice trade", xp: 30 },
@@ -44,7 +38,6 @@ const progressSlice = createSlice({
   name: "progress",
   initialState: startState(),
   reducers: {
-    // Call once when the app opens: keeps the streak and starts a fresh mission list each day.
     checkIn(state) {
       const today = dayText(new Date());
       if (state.lastDay === today) {
@@ -63,7 +56,6 @@ const progressSlice = createSlice({
       state.xp = state.xp + missions[0].xp;
     },
 
-    // payload: a mission id. XP is given only the first time each day.
     completeMission(state, action) {
       markDone(state, action.payload);
     },
@@ -72,7 +64,6 @@ const progressSlice = createSlice({
       return startState();
     },
   },
-  // Missions tick themselves when the matching action happens anywhere in the app.
   extraReducers(builder) {
     builder
       .addCase(buy, (state) => markDone(state, "trade"))

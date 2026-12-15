@@ -1,8 +1,3 @@
-/**
- * File: src/hooks/usePortfolio.js
- * Hook that returns cash, holdings and total value using live prices.
- * Used by: components/bot/BotSummary.jsx, components/dashboard/Portfolio.jsx, components/dashboard/TradeCard.jsx, components/welcome/WelcomeStats.jsx
- */
 import { useSelector } from "react-redux";
 import { findStock } from "../data/stocks.js";
 import { START_CASH } from "../store/portfolioSlice.js";
@@ -13,7 +8,6 @@ export default function usePortfolio() {
 
   const symbols = Object.keys(holdings);
 
-  // Value each position at the live price if we have one, else the sample or buy price.
   let invested = 0;
   for (const symbol of symbols) {
     let price = holdings[symbol].avg;

@@ -1,13 +1,7 @@
-/**
- * File: src/api/marketApi.js
- * Live quote and symbol search from Alpha Vantage (REST, GET). Never throws: returns null or an error message instead.
- * Used by: components/dashboard/SymbolSearch.jsx, store/marketSlice.js
- */
 import { CONFIG } from "../config.js";
 
 const BASE_URL = "https://www.alphavantage.co/query";
 
-// One GET request. Returns the JSON body, or null if the network or the server failed.
 async function getJson(url) {
   try {
     const res = await fetch(url);
@@ -20,8 +14,6 @@ async function getJson(url) {
   }
 }
 
-// Alpha Vantage answers with a "Note" or "Information" message when the
-// free daily limit is used up, instead of an error status.
 function limitMessage(data) {
   return data.Note || data.Information || "";
 }
@@ -58,7 +50,6 @@ export async function searchSymbols(query) {
     return { results: [], error: "Search limit reached for today. Try again later." };
   }
   const matches = data.bestMatches || [];
-  // Keep US listings only: the chart and prices work for those symbols.
   const usMatches = matches.filter((m) => m["4. region"] === "United States");
   const results = usMatches.map((m) => ({ symbol: m["1. symbol"], name: m["2. name"] }));
   return { results: results, error: "" };

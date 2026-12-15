@@ -1,15 +1,10 @@
-/**
- * File: src/components/bot/StrategySettings.jsx
- * Choose Nova's strategy and its risk limits. Sliders keep every value inside a safe range.
- * Used by: pages/Bot.jsx
- */
 import { useDispatch, useSelector } from "react-redux";
 import { strategies, updateSettings } from "../../store/botSlice.js";
 
 const limits = [
-  { key: "maxPositionPct", label: "Money per trade", min: 5, max: 50, step: 5, unit: "%", help: "Most of the wallet one buy may use." },
-  { key: "stopLossPct", label: "Stop-loss", min: 1, max: 20, step: 1, unit: "%", help: "Sell when a stock falls this much below the buy price." },
-  { key: "takeProfitPct", label: "Take-profit", min: 2, max: 40, step: 1, unit: "%", help: "Sell when a stock rises this much above the buy price." },
+  { key: "maxPositionPct", label: "Money per trade", min: 5, max: 50, step: 5, unit: "%", help: "The most Nova spends on one stock." },
+  { key: "stopLossPct", label: "Safety exit", min: 1, max: 20, step: 1, unit: "%", help: "Sell if a stock drops this much below what Nova paid." },
+  { key: "takeProfitPct", label: "Lock in gains", min: 2, max: 40, step: 1, unit: "%", help: "Sell once a stock is up this much." },
   { key: "maxPositions", label: "Stocks held at once", min: 1, max: 6, step: 1, unit: "", help: "Spreading money over a few stocks lowers the risk of one bad pick." },
 ];
 
@@ -19,10 +14,10 @@ export default function StrategySettings() {
 
   return (
     <section className="bot-panel" aria-labelledby="bot-strategy-title">
-      <h2 id="bot-strategy-title">Strategy</h2>
+      <h2 id="bot-strategy-title">Nova's style</h2>
 
       <fieldset className="bot-strategies">
-        <legend className="visually-hidden">Trading rule</legend>
+        <legend className="visually-hidden">How Nova picks trades</legend>
         {strategies.map((s) => (
           <label key={s.id} className={settings.strategy === s.id ? "bot-strategy is-picked" : "bot-strategy"}>
             <input
@@ -40,7 +35,7 @@ export default function StrategySettings() {
         ))}
       </fieldset>
 
-      <h3 className="bot-subtitle">Risk limits</h3>
+      <h3 className="bot-subtitle">Safety limits</h3>
       <div className="bot-limits">
         {limits.map((limit) => (
           <label key={limit.key} className="bot-limit">

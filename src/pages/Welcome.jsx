@@ -1,9 +1,3 @@
-/**
- * File: src/pages/Welcome.jsx
- * Home screen after login: greeting, a scoreboard of you vs Nova vs your learning progress,
- * today's missions, market movers and your watchlist.
- * Used by: App.jsx
- */
 import "../styles/welcomepage.css";
 import AppHeader from "../components/layout/AppHeader.jsx";
 import WelcomeHero from "../components/welcome/WelcomeHero.jsx";

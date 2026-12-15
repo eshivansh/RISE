@@ -1,8 +1,3 @@
-/**
- * File: src/components/auth/SignupForm.jsx
- * Create-account form with validation; starts the new user with fresh practice data.
- * Used by: pages/Login.jsx
- */
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useAuth } from "../../context/useAuth.js";
@@ -34,7 +29,6 @@ export default function SignupForm({ onSwitchTab }) {
     const found = validateSignup(form);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    // A new account starts with a fresh demo portfolio, watchlist, lesson, coach chat, bot, trade history, missions and risk notice.
     dispatch(reset());
     dispatch(resetWatchlist());
     dispatch(resetLesson());

@@ -1,15 +1,14 @@
-/**
- * File: src/components/dashboard/OrderHistory.jsx
- * Every practice trade, newest first: time, side, shares, price, total and realised profit for sells.
- * Filter by side; clear the history (asks first).
- * Used by: pages/Dashboard.jsx
- */
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { clearOrders } from "../../store/ordersSlice.js";
 import { money } from "../../utils/format.js";
+import Tabs from "../ui/Tabs.jsx";
 
-const FILTERS = ["ALL", "BUY", "SELL"];
+const FILTERS = [
+  { id: "ALL", label: "All" },
+  { id: "BUY", label: "Buys" },
+  { id: "SELL", label: "Sells" },
+];
 
 export default function OrderHistory({ onPick }) {
   const dispatch = useDispatch();
@@ -28,13 +27,7 @@ export default function OrderHistory({ onPick }) {
   return (
     <div className="orders">
       <div className="orders-bar">
-        <div className="wl-tabs" role="tablist" aria-label="Filter orders">
-          {FILTERS.map((f) => (
-            <button key={f} type="button" role="tab" aria-selected={filter === f} className={filter === f ? "wl-tab is-active" : "wl-tab"} onClick={() => setFilter(f)}>
-              {f === "ALL" ? "All" : f === "BUY" ? "Buys" : "Sells"}
-            </button>
-          ))}
-        </div>
+        <Tabs tabs={FILTERS} value={filter} onChange={setFilter} label="Filter orders" />
         <span className="orders-realised">
           Realised profit <strong className={realised < 0 ? "pl-down" : "pl-up"}>{money(realised)}</strong>
         </span>
@@ -47,7 +40,7 @@ export default function OrderHistory({ onPick }) {
             <tr>
               <th>Time</th>
               <th>Stock</th>
-              <th>Side</th>
+              <th>Buy or sell</th>
               <th>Shares</th>
               <th>Price</th>
               <th>Total</th>
@@ -59,7 +52,7 @@ export default function OrderHistory({ onPick }) {
               <tr key={o.time + o.symbol + o.side}>
                 <td>{new Date(o.time).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td>
                 <td><button type="button" className="symbol-link" onClick={() => onPick(o.symbol)}>{o.symbol}</button></td>
-                <td><span className={o.side === "BUY" ? "wl-chip is-up" : "wl-chip is-down"}>{o.side === "BUY" ? "Buy" : "Sell"}</span></td>
+                <td><span className={o.side === "BUY" ? "chip is-up" : "chip is-dn"}>{o.side === "BUY" ? "Buy" : "Sell"}</span></td>
                 <td>{o.qty}</td>
                 <td>{money(o.price)}</td>
                 <td>{money(o.price * o.qty)}</td>

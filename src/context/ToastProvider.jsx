@@ -1,9 +1,3 @@
-/**
- * File: src/context/ToastProvider.jsx
- * Holds the list of toasts, shows them in Novatom corner and removes each after 4 seconds.
- * The list is announced to screen readers through an aria-live region.
- * Used by: main.jsx
- */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ToastContext } from "./ToastContext.js";
 
@@ -14,7 +8,6 @@ export function ToastProvider({ children }) {
   const nextId = useRef(1);
   const timers = useRef([]);
 
-  // useCallback keeps the same function between renders, so components using it do not re-render.
   const showToast = useCallback((text, tone = "info") => {
     const id = nextId.current++;
     setToasts((list) => [...list.slice(-2), { id, text, tone }]);

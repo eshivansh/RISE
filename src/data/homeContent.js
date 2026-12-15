@@ -1,8 +1,3 @@
-/**
- * File: src/data/homeContent.js
- * Static text and lists for the Home page.
- * Used by: components/home/Features.jsx, components/home/MarketCharts.jsx, components/home/Reviews.jsx, components/home/Ticker.jsx
- */
 export const tickers = [
   { sym: "RELIANCE", price: "2,945.60", chg: "+1.24%", up: true },
   { sym: "TCS", price: "4,102.35", chg: "+0.87%", up: true },

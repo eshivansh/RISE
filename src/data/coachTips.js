@@ -1,11 +1,4 @@
-/**
- * File: src/data/coachTips.js
- * Ready-made coach tips shown after a buy or sell (no API call).
- * Used by: components/dashboard/TradeCard.jsx
- */
 import { money } from "../utils/format.js";
-
-// Short lessons the coach shows right after a trade. Written here, so no API call is needed.
 
 export function tipAfterBuy(symbol, qty, price, cashBefore) {
   const cost = qty * price;

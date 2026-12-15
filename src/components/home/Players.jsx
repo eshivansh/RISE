@@ -1,11 +1,3 @@
-/**
- * File: src/components/home/Players.jsx
- * "How it works": real screenshots of the Trade page (you and the coach) and Nova page,
- * each in a soft stage frame with a short caption.
- * Used by: pages/Home.jsx
- */
-import Orb from "../ui/Orb.jsx";
-
 const shots = [
   {
     key: "you",
@@ -39,7 +31,7 @@ export default function Players() {
               <img src={s.img} alt={s.alt} loading="lazy" />
             </div>
             <div className="hm-shot-text">
-              <Orb kind={s.key} size="22px" />
+              <span className={"dot is-" + s.key} />
               <div>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>

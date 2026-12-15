@@ -1,7 +1,3 @@
-/* Dashboard: learn by trading, with the coach always beside you.
-   Panels are separated by space and one background shade, not by borders.
-   Cyan marks the coach and the main action; green and red only mean price moves and Buy/Sell. */
-
 .app-shell {
     min-height: 100vh;
     display: flex;
@@ -22,9 +18,6 @@
     white-space: nowrap;
 }
 
-/* --- Header with stock search ---------------------------------- */
-
-/* Three columns of equal side width keep the search in the page centre */
 .header-container {
     display: grid;
     grid-template-columns: 1fr minmax(0, 640px) 1fr;
@@ -60,7 +53,7 @@
 }
 
 .dash-page .search-wrap:focus-within {
-    border-color: var(--cyan);
+    border-color: var(--focus);
 }
 
 .dash-page .search-wrap i {
@@ -134,7 +127,7 @@ button.search-result:focus-visible {
     padding: 6px 4px;
     border: 0;
     background: none;
-    color: var(--gold);
+    color: var(--warn);
     font: inherit;
     font-size: 13px;
     font-weight: 600;
@@ -142,22 +135,7 @@ button.search-result:focus-visible {
     cursor: pointer;
 }
 
-.header-back {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    white-space: nowrap;
-}
-
 .risk-link:hover,
-.header-back:hover {
-    text-decoration: underline;
-}
-
-/* Every panel on this page sits on a white card with a hairline ring. */
 .watchlist-panel {
     padding: 14px;
     border-radius: var(--radius);
@@ -167,8 +145,6 @@ button.search-result:focus-visible {
 .lesson-bar, .trade-card, .dash-tabs, .coach, .watchlist-panel {
     box-shadow: var(--ring);
 }
-
-/* --- Page grid: watchlist | trade | coach ---------------------- */
 
 .dash-grid {
     flex: 1;
@@ -193,8 +169,6 @@ button.search-result:focus-visible {
     font-size: 13px !important;
     font-weight: 600;
 }
-
-/* --- Lesson bar ------------------------------------------------ */
 
 .lesson-bar {
     display: flex;
@@ -241,10 +215,8 @@ button.search-result:focus-visible {
 }
 
 .lesson-step.is-done i {
-    color: var(--green);
+    color: var(--gain);
 }
-
-/* --- Watchlist ------------------------------------------------- */
 
 .watchlist {
     display: grid;
@@ -314,7 +286,6 @@ button.search-result:focus-visible {
     color: var(--text);
 }
 
-/* The remove button sits inside the row and appears on hover or keyboard focus. */
 .watch-remove {
     position: absolute;
     top: 50%;
@@ -340,11 +311,10 @@ button.search-result:focus-visible {
 }
 
 .watch-remove:hover {
-    color: var(--red);
-    border-color: var(--red);
+    color: var(--loss);
+    border-color: var(--loss);
 }
 
-/* Touch screens have no hover, so keep the button visible there. */
 @media (hover: none) {
     .watch-remove {
         opacity: 1;
@@ -378,8 +348,6 @@ button.search-result:focus-visible {
     border-color: var(--muted);
 }
 
-/* --- Trade card ------------------------------------------------ */
-
 .trade-card {
     padding: 22px;
     border-radius: var(--radius);
@@ -400,18 +368,6 @@ button.search-result:focus-visible {
     align-items: center;
     gap: 12px;
     min-width: 0;
-}
-
-.trade-logo {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--surface2);
-    box-shadow: inset 0 0 0 1px var(--line);
-    font-weight: 600;
 }
 
 .trade-head h2 {
@@ -448,14 +404,12 @@ button.search-result:focus-visible {
 }
 
 .trade-card .stock-chart {
-    /* !important: the TradingView script writes height: 100% inline on this box */
     height: 380px !important;
     overflow: hidden;
     border-radius: var(--radius-md);
     box-shadow: inset 0 0 0 1px var(--line);
 }
 
-/* Order panel: Buy/Sell switch, shares, total, one action button */
 .order-panel {
     display: flex;
     flex-wrap: wrap;
@@ -583,7 +537,6 @@ button.search-result:focus-visible {
     color: var(--loss);
 }
 
-/* Orders tab */
 .orders {
     padding: 18px 20px 8px;
 }
@@ -620,7 +573,7 @@ button.search-result:focus-visible {
     border: 1px solid var(--line);
     border-radius: 50%;
     background: transparent;
-    color: var(--cyan);
+    color: var(--focus);
     font: inherit;
     font-size: 11px;
     font-weight: 700;
@@ -630,39 +583,17 @@ button.search-result:focus-visible {
 
 .term-help:hover,
 .term-help:focus-visible {
-    border-color: var(--cyan);
+    border-color: var(--focus);
 }
 
-/* --- Portfolio and explore tabs -------------------------------- */
+.dash-tabs-head {
+    padding: 14px 20px 0;
+}
 
 .dash-tabs {
     border-radius: var(--radius);
     background: var(--surface);
     overflow: hidden;
-}
-
-.tab-list {
-    display: flex;
-    gap: 4px;
-    padding: 8px 12px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.tab {
-    padding: 10px 12px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.tab.is-active {
-    color: var(--text);
-    border-bottom-color: var(--cyan);
 }
 
 .stats-row {
@@ -716,7 +647,7 @@ button.search-result:focus-visible {
 .dash-page .field select:focus,
 .dash-page .chat-form input:focus {
     outline: none;
-    border-color: var(--cyan);
+    border-color: var(--focus);
 }
 
 .table-wrap {
@@ -762,7 +693,7 @@ button.search-result:focus-visible {
 }
 
 .symbol-link:hover {
-    color: var(--cyan);
+    color: var(--focus);
     text-decoration: underline;
 }
 
@@ -786,13 +717,13 @@ button.search-result:focus-visible {
 }
 
 .watch-add:hover:not(:disabled) {
-    color: var(--cyan);
-    border-color: var(--cyan);
+    color: var(--focus);
+    border-color: var(--focus);
 }
 
 .watch-add:disabled {
     border-color: transparent;
-    color: var(--green);
+    color: var(--gain);
     cursor: default;
 }
 
@@ -802,10 +733,8 @@ button.search-result:focus-visible {
     font-size: 12px;
 }
 
-.pl-up { color: var(--green); }
-.pl-down { color: var(--red); }
-
-/* --- Coach ----------------------------------------------------- */
+.pl-up { color: var(--gain); }
+.pl-down { color: var(--loss); }
 
 .coach {
     height: calc(100vh - 96px);
@@ -834,7 +763,7 @@ button.search-result:focus-visible {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: var(--cyan);
+    background: var(--focus);
     color: #ffffff;
     font-size: 18px;
 }
@@ -908,7 +837,7 @@ button.search-result:focus-visible {
 .chat-message.user {
     align-self: flex-end;
     border-bottom-right-radius: 4px;
-    background: var(--cyan);
+    background: var(--focus);
     color: #ffffff;
 }
 
@@ -916,13 +845,13 @@ button.search-result:focus-visible {
     align-self: stretch;
     max-width: none;
     border: 1px solid oklch(0.85 0.08 75);
-    background: oklch(0.97 0.03 80);
+    background: var(--warn-soft);
 }
 
 .tip-label {
     display: block;
     margin-bottom: 2px;
-    color: var(--gold);
+    color: var(--warn);
     font-size: 12px;
 }
 
@@ -940,7 +869,7 @@ button.search-result:focus-visible {
     height: 4px;
     margin: 0 10px;
     border-radius: 5px;
-    background-color: var(--cyan);
+    background-color: var(--focus);
     animation: dot-flashing 1s infinite linear alternate;
     animation-delay: 0.5s;
 }
@@ -953,7 +882,7 @@ button.search-result:focus-visible {
     width: 4px;
     height: 4px;
     border-radius: 5px;
-    background-color: var(--cyan);
+    background-color: var(--focus);
     animation: dot-flashing 1s infinite linear alternate;
 }
 
@@ -961,7 +890,7 @@ button.search-result:focus-visible {
 .dot-flashing::after { left: 8px; animation-delay: 1s; }
 
 @keyframes dot-flashing {
-    0% { background-color: var(--cyan); }
+    0% { background-color: var(--focus); }
     50%, 100% { background-color: oklch(0.55 0.17 268 / 0.12); }
 }
 
@@ -992,8 +921,8 @@ button.search-result:focus-visible {
 }
 
 .prompt-chips button:hover:not(:disabled) {
-    border-color: var(--cyan);
-    color: var(--cyan);
+    border-color: var(--focus);
+    color: var(--focus);
 }
 
 .chat-form {
@@ -1011,7 +940,7 @@ button.search-result:focus-visible {
     padding: 0 16px;
     border: 0;
     border-radius: var(--radius-sm);
-    background: var(--cyan);
+    background: var(--focus);
     color: #ffffff;
     font: inherit;
     font-weight: 700;
@@ -1058,8 +987,6 @@ button.search-result:focus-visible {
     text-decoration: underline;
 }
 
-/* --- Risk modal ------------------------------------------------ */
-
 .risk-list {
     display: grid;
     gap: 10px;
@@ -1102,8 +1029,8 @@ button.search-result:focus-visible {
     min-height: 44px;
     border: 0;
     border-radius: var(--radius);
-    background: var(--button);
-    color: var(--buttonText);
+    background: var(--ink);
+    color: var(--on-ink);
     font: inherit;
     font-weight: 800;
     cursor: pointer;
@@ -1113,8 +1040,6 @@ button.search-result:focus-visible {
     opacity: 0.35;
     cursor: not-allowed;
 }
-
-/* --- Footer and phone tabs ------------------------------------- */
 
 .app-footer {
     padding: 8px 18px 24px;
@@ -1127,7 +1052,6 @@ button.search-result:focus-visible {
     display: none;
 }
 
-/* Medium screens: watchlist becomes a row of chips above the trade card. */
 @media (max-width: 1200px) {
     .dash-grid {
         grid-template-columns: minmax(0, 1fr) 340px;
@@ -1165,7 +1089,6 @@ button.search-result:focus-visible {
         scrollbar-width: thin;
     }
 
-    /* In chip mode the remove button sits inside the chip, before the symbol. */
     .watch-row {
         padding-left: 36px;
     }
@@ -1179,7 +1102,6 @@ button.search-result:focus-visible {
     }
 }
 
-/* Phones: one section at a time, chosen in the bottom tab bar. */
 @media (max-width: 900px) {
     .dash-grid {
         display: block;
@@ -1287,7 +1209,6 @@ button.search-result:focus-visible {
         font-weight: 500;
     }
 
-    /* Real state: the coach has a message you have not seen yet. */
     .new-dot {
         position: absolute;
         top: 8px;
@@ -1295,7 +1216,7 @@ button.search-result:focus-visible {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: var(--gold);
+        background: var(--warn);
     }
 
     .header-container {

@@ -1,8 +1,3 @@
-/**
- * File: src/components/welcome/WelcomeHero.jsx
- * Greeting with the time of day, today's date, and quick links to trade or check Nova.
- * Used by: pages/Welcome.jsx
- */
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/useAuth.js";
 

@@ -1,8 +1,3 @@
-/**
- * File: src/store/store.js
- * Creates the Redux store, loads saved state from localStorage and saves every change.
- * Used by: main.jsx
- */
 import { configureStore } from "@reduxjs/toolkit";
 import portfolioReducer from "./portfolioSlice.js";
 import watchlistReducer from "./watchlistSlice.js";
@@ -21,11 +16,9 @@ function loadSavedState() {
     return undefined;
   }
   const state = JSON.parse(saved);
-  // A refresh in the middle of a coach answer must not leave it "thinking" forever.
   if (state.coach) {
     state.coach.loading = false;
   }
-  // Nova only runs while someone has the app open and presses Start.
   if (state.bot) {
     state.bot.running = false;
     state.bot.checking = false;
@@ -50,7 +43,6 @@ export const store = configureStore({
   preloadedState: loadSavedState(),
 });
 
-// Save after every change so a page refresh keeps the demo account.
 store.subscribe(function () {
   localStorage.setItem("rise_store", JSON.stringify(store.getState()));
 });

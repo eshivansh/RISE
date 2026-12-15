@@ -1,10 +1,7 @@
-/**
- * File: src/context/AuthProvider.jsx
- * Holds the logged-in user and the login / logout functions; saves them in localStorage.
- * Used by: main.jsx
- */
 import { useState } from "react";
 import { AuthContext } from "./AuthContext.js";
+
+const DEMO_EMAIL = "demo@rise.com";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -14,8 +11,11 @@ export function AuthProvider({ children }) {
     return null;
   });
 
+  const [tourOpen, setTourOpen] = useState(false);
+
   function loginUser(userData) {
     setUser(userData);
+    setTourOpen(userData.email === DEMO_EMAIL);
     localStorage.setItem("rise_user", JSON.stringify(userData));
     localStorage.setItem("rise_loggedIn", "true");
   }
@@ -23,10 +23,11 @@ export function AuthProvider({ children }) {
   function logoutUser() {
     setUser(null);
     localStorage.removeItem("rise_loggedIn");
+    setTourOpen(false);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loginUser, logoutUser }}>
+    <AuthContext.Provider value={{ user, loginUser, logoutUser, tourOpen, closeTour: () => setTourOpen(false) }}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,11 +1,5 @@
-/**
- * File: src/utils/backtest.js
- * Replays a strategy day by day over past prices for one stock, as if Nova had traded then. Compares it with simply buying and holding.
- * Used by: components/bot/BacktestPanel.jsx
- */
 import { decide, riskExit, sharesToBuy } from "./strategies.js";
 
-// points: [{ date, close }] oldest first. Returns Nova's daily value, the buy-and-hold value, trades and stats.
 export function runBacktest(points, settings, startCash) {
   const closes = points.map((p) => p.close);
   let cash = startCash;
@@ -48,7 +42,6 @@ export function runBacktest(points, settings, startCash) {
   const sells = trades.filter((t) => t.side === "SELL");
   const wins = sells.filter((t) => t.profit > 0).length;
 
-  // Largest fall from a previous high, in percent. Shows how painful the worst stretch was.
   let peak = startCash;
   let maxDrop = 0;
   for (const day of equity) {

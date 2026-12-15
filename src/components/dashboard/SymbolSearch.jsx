@@ -1,8 +1,3 @@
-/**
- * File: src/components/dashboard/SymbolSearch.jsx
- * Debounced stock search box; adds the picked stock to the watchlist.
- * Used by: components/dashboard/DashHeader.jsx
- */
 import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import useDebounce from "../../hooks/useDebounce.js";
@@ -19,10 +14,8 @@ export default function SymbolSearch({ onPick }) {
   const [open, setOpen] = useState(false);
   const boxRef = useRef(null);
 
-  // Ask the API only after the user stops typing for 500 ms.
   const query = useDebounce(search.trim(), 500);
 
-  // Still waiting while the text on screen has no answer yet.
   const loading = search.trim() !== "" && search.trim() !== answeredFor;
 
   useEffect(function () {
@@ -52,13 +45,11 @@ export default function SymbolSearch({ onPick }) {
         }
       });
 
-    // A newer search started, so ignore this answer.
     return function () {
       stillWanted = false;
     };
   }, [query]);
 
-  // Close the dropdown when clicking anywhere else on the page.
   useEffect(function () {
     function onClick(e) {
       if (boxRef.current && !boxRef.current.contains(e.target)) {

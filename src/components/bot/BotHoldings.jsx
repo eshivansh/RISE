@@ -1,8 +1,3 @@
-/**
- * File: src/components/bot/BotHoldings.jsx
- * Stocks Nova owns right now, with profit or loss on each.
- * Used by: pages/Bot.jsx
- */
 import useBotWallet from "../../hooks/useBotWallet.js";
 import { money } from "../../utils/format.js";
 
@@ -11,11 +6,11 @@ export default function BotHoldings() {
 
   return (
     <section className="bot-panel" aria-labelledby="bot-holdings-title">
-      <h2 id="bot-holdings-title">Bot holdings</h2>
+      <h2 id="bot-holdings-title">Nova's stocks</h2>
       <div className="table-wrap">
         <table className="bot-table">
           <thead>
-            <tr><th>Stock</th><th>Qty</th><th>Bought at</th><th>Now</th><th>P/L</th></tr>
+            <tr><th>Stock</th><th>Shares</th><th>Bought at</th><th>Now</th><th>Profit</th></tr>
           </thead>
           <tbody>
             {rows.map((row) => (
@@ -29,7 +24,7 @@ export default function BotHoldings() {
             ))}
             {rows.length === 0 && (
               <tr className="empty-row">
-                <td colSpan={5}>Nova owns nothing yet. It buys when its strategy gives a signal.</td>
+                <td colSpan={5}>Nova owns nothing yet. It buys when its style spots a good moment.</td>
               </tr>
             )}
           </tbody>

@@ -1,17 +1,10 @@
-/**
- * File: src/components/dashboard/LearningPlan.jsx
- * Form for the learner's trading plan (risk, horizon, style). The coach reads it.
- * Used by: components/dashboard/CoachPanel.jsx
- */
 import { useDispatch, useSelector } from "react-redux";
 import { setPlan } from "../../store/coachSlice.js";
 
-// The learner's trading plan. The coach reads it with every question.
 export default function LearningPlan({ onDone }) {
   const dispatch = useDispatch();
   const plan = useSelector((state) => state.coach.plan);
 
-  // One handler for every field: the input's name says which key to update.
   function handleChange(e) {
     dispatch(setPlan({ ...plan, [e.target.name]: e.target.value }));
   }

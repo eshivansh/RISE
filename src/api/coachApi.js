@@ -1,8 +1,3 @@
-/**
- * File: src/api/coachApi.js
- * Sends a question to Gemini and returns the coach's plain-text answer.
- * Used by: store/coachSlice.js
- */
 import { CONFIG } from "../config.js";
 
 export async function askCoach(question) {
@@ -28,7 +23,6 @@ export async function askCoach(question) {
   } catch {
     return "The coach is offline. Check your internet connection and try again.";
   }
-  // 429 means too many questions in a short time on the free key.
   if (res.status === 429) {
     return "The coach is getting too many questions right now. Wait a minute and ask again.";
   }

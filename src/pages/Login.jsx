@@ -1,8 +1,3 @@
-/**
- * File: src/pages/Login.jsx
- * Sign in / create account page.
- * Used by: App.jsx
- */
 import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/useAuth.js";
@@ -17,7 +12,6 @@ export default function Login() {
   const location = useLocation();
   const [tab, setTab] = useState("login");
 
-  // Signed in (or just logged in): go to the page the user wanted, or Welcome.
   if (user) {
     return <Navigate to={location.state?.from || "/welcome"} replace />;
   }

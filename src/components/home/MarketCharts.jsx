@@ -1,8 +1,3 @@
-/**
- * File: src/components/home/MarketCharts.jsx
- * Live mini charts (TradingView) for six large US stocks.
- * Used by: pages/Home.jsx
- */
 import TradingViewWidget from "../TradingViewWidget.jsx";
 import { charts } from "../../data/homeContent.js";
 

@@ -1,11 +1,6 @@
-/**
- * File: src/components/welcome/TradingTips.jsx
- * Three short beginner lessons on grainy gradient cards.
- * Used by: pages/Welcome.jsx
- */
 const tips = [
   { title: "Start with focus", text: "Pick one stock and read its chart before you trade.", look: "is-nebula" },
-  { title: "Risk first", text: "Decide how much you can lose before you buy. A stop-loss does this for you.", look: "is-ember" },
+  { title: "Risk first", text: "Decide how much you can lose before you buy. Nova's safety exit does this for you.", look: "is-ember" },
   { title: "Learn from Nova", text: "Nova writes down why it buys and sells. Compare its reasons with yours in the Arena.", look: "is-aurora" },
 ];
 

@@ -1,8 +1,3 @@
-/**
- * File: src/components/home/Features.jsx
- * Grid of platform features from data/homeContent.js.
- * Used by: pages/Home.jsx
- */
 import { features } from "../../data/homeContent.js";
 
 const LOOKS = ["is-nebula", "is-ember", "is-aurora", "is-deep", "is-aurora", "is-nebula"];

@@ -1,13 +1,9 @@
-/* Welcome (home after login). White panels on the warm ground, Groww-style rows with
-   logo chips and green/red change pills, grainy gradient tip cards. Classes start with "wl-". */
-
 .wl-main {
     display: grid;
     gap: 24px;
     max-width: var(--page-max);
 }
 
-/* Greeting */
 .wl-hero {
     display: flex;
     flex-wrap: wrap;
@@ -36,7 +32,6 @@
     gap: 8px;
 }
 
-/* Scoreboard */
 .wl-verdict {
     margin-bottom: 12px;
     color: var(--muted);
@@ -48,75 +43,6 @@
     gap: 16px;
 }
 
-.wl-card {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 22px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.wl-card:hover {
-    box-shadow: var(--ring-strong);
-    transform: translateY(-2px);
-}
-
-.wl-card-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    font-weight: 500;
-}
-
-.wl-card-head .orb { box-shadow: none; }
-
-.wl-pill {
-    margin-left: auto;
-    padding: 3px 10px;
-    border-radius: var(--pill);
-    background: var(--surface2);
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 400;
-}
-
-.wl-pill.is-on {
-    background: var(--gain-soft);
-    color: var(--gain);
-}
-
-.wl-big {
-    font-size: 30px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-}
-
-.wl-meta {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.wl-bar {
-    height: 6px;
-    margin: 6px 0 2px;
-    border-radius: var(--pill);
-    background: var(--surface2);
-    overflow: hidden;
-}
-
-.wl-bar span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--coach);
-    background: var(--grad-coach);
-}
-
-/* Main grid */
 .wl-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -129,122 +55,6 @@
     gap: 16px;
 }
 
-.wl-panel {
-    padding: 20px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
-}
-
-.wl-panel-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 8px;
-}
-
-.wl-panel-head h3 {
-    font-size: 17px;
-}
-
-.wl-count, .wl-note, .wl-empty {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.wl-link {
-    color: var(--focus);
-    font-size: 14px;
-}
-
-
-
-
-
-
-
-/* Rows */
-.wl-rows {
-    list-style: none;
-}
-
-.wl-rows li + li {
-    border-top: 1px solid var(--line);
-}
-
-.wl-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    padding: 12px 6px;
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.wl-row:hover {
-    background: var(--surface2);
-}
-
-.wl-row.is-compact {
-    padding: 9px 6px;
-}
-
-.wl-logo {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: var(--surface2);
-    box-shadow: inset 0 0 0 1px var(--line);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-}
-
-.wl-row-name {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-}
-
-.wl-row-name strong {
-    overflow: hidden;
-    font-weight: 500;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.wl-row-name span {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.wl-row-price {
-    display: grid;
-    justify-items: end;
-    gap: 2px;
-}
-
-.wl-row-price strong {
-    font-weight: 500;
-}
-
-
-
-
-
-
-/* Missions */
 .wl-missions {
     list-style: none;
     display: grid;
@@ -271,7 +81,6 @@
     font-size: 12px;
 }
 
-/* Tips */
 .wl-tips {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

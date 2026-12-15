@@ -1,10 +1,3 @@
-/**
- * File: src/components/home/Reviews.jsx
- * Testimonials carousel: shows 3 quotes at a time (1 on phones), moves to the next 3 every 5 seconds
- * and returns to the first page after the last. Stops while hovered or focused, and for reduced motion.
- * Arrows and dots move it by hand.
- * Used by: pages/Home.jsx
- */
 import { useEffect, useRef, useState } from "react";
 import { reviews } from "../../data/homeContent.js";
 
@@ -17,7 +10,6 @@ export default function Reviews() {
   const [perView, setPerView] = useState(3);
   const [paused, setPaused] = useState(false);
 
-  // How many pages fit: cards per view comes from the card width the CSS gives.
   useEffect(() => {
     function measure() {
       const track = trackRef.current;
@@ -31,14 +23,12 @@ export default function Reviews() {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  // Scroll the track to the current page.
   useEffect(() => {
     const track = trackRef.current;
     const first = track && track.children[page * perView];
     if (first) track.scrollTo({ left: first.offsetLeft - track.firstElementChild.offsetLeft, behavior: "smooth" });
   }, [page, perView]);
 
-  // Auto advance, looping back to the first page.
   useEffect(() => {
     const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (paused || still || pages < 2) return undefined;

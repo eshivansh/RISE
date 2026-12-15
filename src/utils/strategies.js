@@ -1,8 +1,3 @@
-/**
- * File: src/utils/strategies.js
- * Nova's trading rules. decide() looks at the prices up to one day and answers BUY, SELL or HOLD with a plain-English reason.
- * Used by: store/botSlice.js, utils/backtest.js
- */
 import { movingAverage, rsi, percentChange } from "./indicators.js";
 
 function hold(reason) {
@@ -15,50 +10,48 @@ function smaRule(closes, i) {
   const fastBefore = movingAverage(closes, i - 1, 10);
   const slowBefore = movingAverage(closes, i - 1, 30);
   if (fast === null || slow === null || fastBefore === null || slowBefore === null) {
-    return hold("Waiting for 31 days of prices to compare the averages.");
+    return hold("Needs a month of prices before it can spot a trend.");
   }
-  const text = "10-day average $" + fast.toFixed(2) + ", 30-day average $" + slow.toFixed(2) + ".";
-  // A "cross" is the day the fast line moves from one side of the slow line to the other.
+  const text = "Last 2 weeks average $" + fast.toFixed(2) + ", last 6 weeks $" + slow.toFixed(2) + ".";
   if (fastBefore <= slowBefore && fast > slow) {
-    return { action: "BUY", reason: "Short-term trend turned up: " + text };
+    return { action: "BUY", reason: "Prices started rising: " + text };
   }
   if (fastBefore >= slowBefore && fast < slow) {
-    return { action: "SELL", reason: "Short-term trend turned down: " + text };
+    return { action: "SELL", reason: "Prices started falling: " + text };
   }
-  return hold("No cross today. " + text);
+  return hold("No change in direction today. " + text);
 }
 
 function rsiRule(closes, i) {
   const value = rsi(closes, i, 14);
   if (value === null) {
-    return hold("Waiting for 15 days of prices to work out RSI.");
+    return hold("Needs 3 weeks of prices first.");
   }
-  const text = "RSI is " + value.toFixed(0) + ".";
+  const text = "Speed score " + value.toFixed(0) + " of 100.";
   if (value < 30) {
-    return { action: "BUY", reason: text + " Under 30: the price fell fast and may bounce." };
+    return { action: "BUY", reason: text + " The price fell fast and may bounce back." };
   }
   if (value > 70) {
-    return { action: "SELL", reason: text + " Over 70: the price rose fast and may pull back." };
+    return { action: "SELL", reason: text + " The price rose fast and may drop back." };
   }
-  return hold(text + " Between 30 and 70, no signal.");
+  return hold(text + " Nothing unusual, so Nova waits.");
 }
 
 function momentumRule(closes, i) {
   const move = percentChange(closes, i, 10);
   if (move === null) {
-    return hold("Waiting for 11 days of prices to measure momentum.");
+    return hold("Needs 2 weeks of prices first.");
   }
-  const text = "Price moved " + move.toFixed(2) + "% in 10 days.";
+  const text = "Price moved " + move.toFixed(2) + "% in 2 weeks.";
   if (move >= 5) {
-    return { action: "BUY", reason: text + " Strong rise, riding the move." };
+    return { action: "BUY", reason: text + " Strong rise, so Nova joins in." };
   }
   if (move <= -5) {
-    return { action: "SELL", reason: text + " Strong fall, getting out." };
+    return { action: "SELL", reason: text + " Strong fall, so Nova gets out." };
   }
-  return hold(text + " Less than 5% either way, no signal.");
+  return hold(text + " Less than 5% either way, so Nova waits.");
 }
 
-// strategyId: "sma" | "rsi" | "momentum". closes: list of prices, oldest first. i: the day to decide on.
 export function decide(strategyId, closes, i) {
   if (strategyId === "rsi") {
     return rsiRule(closes, i);
@@ -69,20 +62,17 @@ export function decide(strategyId, closes, i) {
   return smaRule(closes, i);
 }
 
-// Stop-loss and take-profit are checked before the strategy: protecting money comes first.
-// Returns a SELL decision, or null when neither limit is hit.
 export function riskExit(price, avgCost, settings) {
   const move = ((price - avgCost) / avgCost) * 100;
   if (move <= -settings.stopLossPct) {
-    return { action: "SELL", reason: "Stop-loss: down " + Math.abs(move).toFixed(1) + "% from the buy price (limit " + settings.stopLossPct + "%)." };
+    return { action: "SELL", reason: "Safety exit: down " + Math.abs(move).toFixed(1) + "% from what Nova paid (limit " + settings.stopLossPct + "%)." };
   }
   if (move >= settings.takeProfitPct) {
-    return { action: "SELL", reason: "Take-profit: up " + move.toFixed(1) + "% from the buy price (target " + settings.takeProfitPct + "%)." };
+    return { action: "SELL", reason: "Locked in gains: up " + move.toFixed(1) + "% from what Nova paid (target " + settings.takeProfitPct + "%)." };
   }
   return null;
 }
 
-// How many shares one buy may use: at most maxPositionPct of the money Nova has.
 export function sharesToBuy(cash, totalValue, price, settings) {
   const budget = Math.min(cash, (totalValue * settings.maxPositionPct) / 100);
   return Math.floor(budget / price);

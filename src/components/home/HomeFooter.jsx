@@ -1,8 +1,3 @@
-/**
- * File: src/components/home/HomeFooter.jsx
- * Landing page footer: logo, short description and link columns.
- * Used by: pages/Home.jsx
- */
 import { Link } from "react-router-dom";
 import Logo from "../ui/Logo.jsx";
 

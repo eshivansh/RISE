@@ -1,7 +1,3 @@
-/* Bot page. White panels with a hairline ring on the warm ground. The bot's identity is its
-   orange-magenta OKLCH gradient (its orb and chart line); green and red only mean profit and loss.
-   All class names start with "bot-". */
-
 .bot-main {
     display: grid;
     gap: 20px;
@@ -66,8 +62,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-/* --- Status and figures ------------------------------------------ */
-
 .bot-status {
     display: flex;
     flex-wrap: wrap;
@@ -119,7 +113,7 @@
     border: 0;
     border-radius: var(--pill);
     background: var(--ink);
-    color: #ffffff;
+    color: var(--on-ink);
     font: inherit;
     font-size: 14px;
     font-weight: 500;
@@ -145,7 +139,7 @@
 .bot-page .btn-quiet:focus-visible,
 .bot-strategy:focus-within,
 .bot-limit input:focus-visible {
-    outline: 2px solid var(--cyan);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
 }
 
@@ -192,8 +186,6 @@
     color: var(--muted);
     font-size: 12px;
 }
-
-/* --- Strategy and limits ----------------------------------------- */
 
 .bot-strategies {
     display: grid;
@@ -280,8 +272,6 @@
     line-height: 1.4;
 }
 
-/* --- Backtest ---------------------------------------------------- */
-
 .bot-test-form {
     display: flex;
     align-items: flex-end;
@@ -353,7 +343,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Keeps the reason readable on phones even when the numbers row scrolls sideways. */
 .bot-why-text {
     max-width: min(70ch, calc(100vw - 80px));
 }
@@ -376,11 +365,11 @@
 }
 
 .bot-chart-buy {
-    fill: var(--green);
+    fill: var(--gain);
 }
 
 .bot-chart-sell {
-    fill: var(--red);
+    fill: var(--loss);
 }
 
 .bot-chart-key {
@@ -418,11 +407,11 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--gain);
 }
 
 .bot-key-sell {
-    background: var(--red);
+    background: var(--loss);
 }
 
 .bot-page .bot-table th,
@@ -431,7 +420,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Each trade is two rows: the numbers, then the reason under them. */
 .bot-page .bot-table td.bot-why {
     padding-top: 0;
     border-top: 0;
@@ -445,8 +433,6 @@
 .bot-log {
     scrollbar-color: var(--line) transparent;
 }
-
-/* --- Decision log ------------------------------------------------ */
 
 .bot-log {
     display: grid;
@@ -478,11 +464,11 @@
 }
 
 .bot-action.is-buy {
-    color: var(--green);
+    color: var(--gain);
 }
 
 .bot-action.is-sell {
-    color: var(--red);
+    color: var(--loss);
 }
 
 .bot-action.is-hold {

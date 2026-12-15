@@ -1,9 +1,3 @@
-/**
- * File: src/components/layout/AccountMenu.jsx
- * Avatar button in the app header that opens a small dropdown: who is signed in, the landing page, sign out.
- * Closes on outside click, Escape, or after choosing an item.
- * Used by: layout/AppHeader.jsx, dashboard/DashHeader.jsx
- */
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth.js";

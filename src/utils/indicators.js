@@ -1,10 +1,3 @@
-/**
- * File: src/utils/indicators.js
- * Price maths Nova strategies use: moving average, RSI and percent change. Each one reads a list of closing prices up to day `i`.
- * Used by: utils/strategies.js
- */
-
-// Average of the last `days` closes ending at day i. Null when there is not enough history yet.
 export function movingAverage(closes, i, days) {
   if (i + 1 < days) {
     return null;
@@ -16,8 +9,6 @@ export function movingAverage(closes, i, days) {
   return sum / days;
 }
 
-// Relative Strength Index over `days` days (0 to 100).
-// Under 30 usually means the price fell fast (oversold), over 70 that it rose fast (overbought).
 export function rsi(closes, i, days = 14) {
   if (i < days) {
     return null;
@@ -39,7 +30,6 @@ export function rsi(closes, i, days = 14) {
   return 100 - 100 / (1 + strength);
 }
 
-// Percent move from `days` days ago to day i.
 export function percentChange(closes, i, days) {
   if (i < days) {
     return null;

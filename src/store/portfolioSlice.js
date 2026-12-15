@@ -1,8 +1,3 @@
-/**
- * File: src/store/portfolioSlice.js
- * Redux state for the practice account: cash, holdings, buy, sell, reset.
- * Used by: components/auth/SignupForm.jsx, components/bot/BotSummary.jsx, components/dashboard/Portfolio.jsx, components/dashboard/TradeCard.jsx, hooks/usePortfolio.js, store/progressSlice.js, store/store.js
- */
 import { createSlice } from "@reduxjs/toolkit";
 
 export const START_CASH = 100000;
@@ -11,7 +6,6 @@ const portfolioSlice = createSlice({
   name: "portfolio",
   initialState: { cash: START_CASH, holdings: {} },
   reducers: {
-    // Redux Toolkit lets us "change" state directly; it makes a new copy for us.
     buy(state, action) {
       const { symbol, qty, price } = action.payload;
       const cost = qty * price;

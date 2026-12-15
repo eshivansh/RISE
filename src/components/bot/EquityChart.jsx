@@ -1,8 +1,3 @@
-/**
- * File: src/components/bot/EquityChart.jsx
- * Line chart drawn with plain SVG: Nova's wallet value each day against buying and holding, with buy and sell points.
- * Used by: components/bot/BacktestPanel.jsx
- */
 import { money } from "../../utils/format.js";
 
 const WIDTH = 640;

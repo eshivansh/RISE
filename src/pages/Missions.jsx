@@ -1,8 +1,3 @@
-/**
- * File: src/pages/Missions.jsx
- * Daily missions page: day streak, XP level and today's missions, each ticked by a real action in the app.
- * Used by: App.jsx
- */
 import AppHeader from "../components/layout/AppHeader.jsx";
 
 export default function Missions() {

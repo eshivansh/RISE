@@ -1,9 +1,3 @@
-/**
- * File: src/store/arenaSlice.js
- * Redux state for the Arena game (utils/arena.js does the rules). The game is saved with the rest
- * of the store, so a round survives a page reload. startArena loads 100 days of prices first.
- * Used by: store/store.js, pages/Arena.jsx, components/arena/*
- */
 import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
 import { fetchDailyHistory } from "../api/historyApi.js";
 import { newArena, playTurn, skipDays, WARMUP_DAYS } from "../utils/arena.js";
@@ -20,14 +14,11 @@ const arenaSlice = createSlice({
   name: "arena",
   initialState: { game: null, loading: false, error: "", rounds: 0 },
   reducers: {
-    // payload: { side, qty }
     turn(state, action) {
       if (!state.game) return;
-      // current(): playTurn copies the game with structuredClone, which needs a plain object, not Immer's draft
       state.game = playTurn(current(state.game), action.payload);
       if (state.game.finished) state.rounds = state.rounds + 1;
     },
-    // payload: number of days to hold
     skip(state, action) {
       if (!state.game) return;
       state.game = skipDays(current(state.game), action.payload);

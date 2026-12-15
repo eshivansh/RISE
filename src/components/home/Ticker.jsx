@@ -1,8 +1,3 @@
-/**
- * File: src/components/home/Ticker.jsx
- * Scrolling strip of sample NSE prices under the hero.
- * Used by: pages/Home.jsx
- */
 import { tickers } from "../../data/homeContent.js";
 
 export default function Ticker() {

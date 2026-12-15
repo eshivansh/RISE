@@ -1,30 +1,16 @@
-/**
- * File: src/components/arena/ArenaGame.jsx
- * One round in progress: today's price and chart, both players' money, your order for today,
- * what happened last turn, and the turn log.
- * Used by: pages/Arena.jsx
- */
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { turn, skip, quitArena } from "../../store/arenaSlice.js";
 import { playerValue, turnNote, WARMUP_DAYS, ARENA_CASH } from "../../utils/arena.js";
 import { money } from "../../utils/format.js";
-import Orb from "../ui/Orb.jsx";
+import PlayerCard from "../ui/PlayerCard.jsx";
+import ProgressBar from "../ui/ProgressBar.jsx";
 import ArenaPriceChart from "./ArenaPriceChart.jsx";
 
-function PlayerCard({ kind, name, p, price }) {
+function Player({ kind, name, p, price }) {
   const value = playerValue(p, price);
-  const pct = ((value - ARENA_CASH) / ARENA_CASH) * 100;
   return (
-    <div className={"ar-player is-" + kind}>
-      <Orb kind={kind} size="36px" />
-      <div>
-        <span className="ar-player-name">{name}</span>
-        <strong>{money(value)}</strong>
-        <span className={pct < 0 ? "pl-down" : "pl-up"}>{(pct >= 0 ? "+" : "") + pct.toFixed(2)}%</span>
-      </div>
-      <span className="ar-player-hold">{p.qty} shares · {money(p.cash)} cash</span>
-    </div>
+    <PlayerCard kind={kind} name={name} value={value} change={((value - ARENA_CASH) / ARENA_CASH) * 100} meta={p.qty + " shares · " + money(p.cash) + " cash"} />
   );
 }
 
@@ -50,14 +36,12 @@ export default function ArenaGame({ game }) {
           <h1 className="ar-price">{money(price)}</h1>
           <span className="ar-date">{point.date}</span>
         </div>
-        <div className="ar-progress" role="progressbar" aria-label="Round progress" aria-valuemin={0} aria-valuemax={totalTurns} aria-valuenow={played}>
-          <span style={{ width: (played / totalTurns) * 100 + "%" }}></span>
-        </div>
+        <ProgressBar value={played} max={totalTurns} label="Round progress" />
       </div>
 
       <div className="ar-players">
-        <PlayerCard kind="you" name="You" p={game.you} price={price} />
-        <PlayerCard kind="bot" name="Nova" p={game.bot} price={price} />
+        <Player kind="you" name="You" p={game.you} price={price} />
+        <Player kind="bot" name="Nova" p={game.bot} price={price} />
       </div>
 
       <ArenaPriceChart game={game} />
@@ -77,12 +61,12 @@ export default function ArenaGame({ game }) {
       </div>
 
       {last && (
-        <p className="ar-note" role="status">
+        <p className="card ar-note" role="status">
           <strong>{last.date}:</strong> {turnNote(last)}
         </p>
       )}
 
-      <details className="ar-log">
+      <details className="card ar-log">
         <summary>Turn log ({game.turns.length})</summary>
         <ol>
           {[...game.turns].reverse().map((t) => (

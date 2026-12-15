@@ -1,8 +1,3 @@
-/**
- * File: src/components/home/CtaBanner.jsx
- * Closing call to action on a grainy brand-gradient panel.
- * Used by: pages/Home.jsx
- */
 import { Link } from "react-router-dom";
 
 export default function CtaBanner() {

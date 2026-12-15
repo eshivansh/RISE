@@ -1,8 +1,3 @@
-/**
- * File: src/pages/StockDetail.jsx
- * One stock in depth: price, chart, your position and a link to trade it. The symbol comes from the URL, e.g. /stock/AAPL.
- * Used by: App.jsx
- */
 import { Link, useParams } from "react-router-dom";
 import AppHeader from "../components/layout/AppHeader.jsx";
 

@@ -1,8 +1,3 @@
-/**
- * File: src/hooks/useBotWallet.js
- * Hook that returns Nova's cash, holdings, total value and profit, valued at the best price known.
- * Used by: components/bot/BotHoldings.jsx, components/bot/BotSummary.jsx
- */
 import { useSelector } from "react-redux";
 import { BOT_START_CASH, botPrice } from "../store/botSlice.js";
 
