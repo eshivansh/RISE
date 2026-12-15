@@ -1,3 +1,8 @@
+/**
+ * File: src/components/welcome/MyWatchlist.jsx
+ * Short watchlist on the Welcome page; click opens the Dashboard.
+ * Used by: pages/Welcome.jsx
+ */
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import useStock from "../../hooks/useStock.js";

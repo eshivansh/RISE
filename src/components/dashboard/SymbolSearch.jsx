@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/SymbolSearch.jsx
+ * Debounced stock search box; adds the picked stock to the watchlist.
+ * Used by: components/dashboard/DashHeader.jsx
+ */
 import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import useDebounce from "../../hooks/useDebounce.js";

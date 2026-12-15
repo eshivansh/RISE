@@ -1,3 +1,8 @@
+/**
+ * File: src/components/ui/StatCard.jsx
+ * Reusable label + value card.
+ * Used by: components/welcome/WelcomeStats.jsx
+ */
 export default function StatCard({ label, value }) {
   return (
     <div className="stat-card">

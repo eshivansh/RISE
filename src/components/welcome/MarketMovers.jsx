@@ -1,3 +1,8 @@
+/**
+ * File: src/components/welcome/MarketMovers.jsx
+ * Top gainers and losers; click opens the stock on the Dashboard.
+ * Used by: pages/Welcome.jsx
+ */
 import { useNavigate } from "react-router-dom";
 import { stocks } from "../../data/stocks.js";
 import { money } from "../../utils/format.js";

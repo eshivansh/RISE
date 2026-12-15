@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/Portfolio.jsx
+ * Holdings table with profit and loss, plus cash and total value.
+ * Used by: pages/Dashboard.jsx
+ */
 import { money } from "../../utils/format.js";
 import { useDispatch } from "react-redux";
 import usePortfolio from "../../hooks/usePortfolio.js";

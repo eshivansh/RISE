@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/MarketCharts.jsx
+ * Home page grid of mini market charts.
+ * Used by: pages/Home.jsx
+ */
 import TradingViewWidget from "../TradingViewWidget.jsx";
 import { charts } from "../../data/homeContent.js";
 

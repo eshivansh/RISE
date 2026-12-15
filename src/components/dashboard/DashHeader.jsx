@@ -1,5 +1,11 @@
+/**
+ * File: src/components/dashboard/DashHeader.jsx
+ * Dashboard top bar: logo, stock search, risk info and page links.
+ * Used by: pages/Dashboard.jsx
+ */
 import { Link } from "react-router-dom";
 import SymbolSearch from "./SymbolSearch.jsx";
+import AppNav from "../layout/AppNav.jsx";
 
 export default function DashHeader({ onPick, onRiskInfo }) {
   return (
@@ -14,11 +20,10 @@ export default function DashHeader({ onPick, onRiskInfo }) {
 
         <div className="header-actions">
           <button type="button" className="risk-link" onClick={onRiskInfo}>
-            <i className="bi bi-exclamation-triangle"></i> Risk info
+            <i className="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            <span className="appnav-label">Risk info</span>
           </button>
-          <Link to="/welcome" className="header-back">
-            <i className="bi bi-grid-1x2"></i> Home
-          </Link>
+          <AppNav />
         </div>
       </div>
     </header>

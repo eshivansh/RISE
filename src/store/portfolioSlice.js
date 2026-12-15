@@ -1,3 +1,8 @@
+/**
+ * File: src/store/portfolioSlice.js
+ * Redux state for the practice account: cash, holdings, buy, sell, reset.
+ * Used by: components/auth/SignupForm.jsx, components/bot/BotSummary.jsx, components/dashboard/Portfolio.jsx, components/dashboard/TradeCard.jsx, hooks/usePortfolio.js, store/progressSlice.js, store/store.js
+ */
 import { createSlice } from "@reduxjs/toolkit";
 
 export const START_CASH = 100000;

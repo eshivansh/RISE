@@ -1,0 +1,93 @@
+/* Shared frame for the full-screen app pages: page links in the header and the page body width.
+   Class names start with "appnav-" or "appshell-" so they never clash with a page's own CSS. */
+
+.appnav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.appnav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.appnav-link:hover {
+    color: var(--text);
+    background: var(--surface2);
+}
+
+.appnav-link.active {
+    color: var(--text);
+    background: var(--surface3);
+}
+
+.appnav-link:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+.appshell-title {
+    justify-self: center;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.appshell-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.appshell-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 18px 48px;
+}
+
+/* Honest placeholder while a page is still being built. */
+.appshell-todo {
+    max-width: 60ch;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.appshell-todo h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--text);
+}
+
+@media (max-width: 900px) {
+    .appnav-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .appnav-link {
+        padding: 8px 10px;
+        font-size: 16px;
+    }
+
+    .appshell-title {
+        display: none;
+    }
+}

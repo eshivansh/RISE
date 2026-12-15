@@ -1,3 +1,8 @@
+/**
+ * File: src/components/ui/FormField.jsx
+ * Reusable labelled input with icon, error text and show-password toggle.
+ * Used by: components/auth/LoginForm.jsx, components/auth/SignupForm.jsx
+ */
 import { useState } from "react";
 
 export default function FormField({ label, icon, name, type, value, onChange, error, placeholder }) {

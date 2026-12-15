@@ -1,3 +1,8 @@
+/**
+ * File: src/context/AuthProvider.jsx
+ * Holds the logged-in user and the login / logout functions; saves them in localStorage.
+ * Used by: main.jsx
+ */
 import { useState } from "react";
 import { AuthContext } from "./AuthContext.js";
 

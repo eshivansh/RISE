@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/TermHelp.jsx
+ * Small ? button that asks the coach to explain a trading word.
+ * Used by: components/dashboard/Portfolio.jsx, components/dashboard/TradeCard.jsx
+ */
 import { useDispatch } from "react-redux";
 import { askCoachAbout } from "../../store/coachSlice.js";
 import { completeStep } from "../../store/lessonSlice.js";

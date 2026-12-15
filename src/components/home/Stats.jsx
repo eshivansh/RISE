@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/Stats.jsx
+ * Home page numbers strip.
+ * Used by: pages/Home.jsx
+ */
 export default function Stats() {
   return (
     <div className="numbers-section reveal">

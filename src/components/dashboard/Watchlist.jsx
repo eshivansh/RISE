@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/Watchlist.jsx
+ * Watched stocks with live price and change; click to open, x to remove.
+ * Used by: pages/Dashboard.jsx
+ */
 import { useDispatch, useSelector } from "react-redux";
 import useStock from "../../hooks/useStock.js";
 import { money } from "../../utils/format.js";

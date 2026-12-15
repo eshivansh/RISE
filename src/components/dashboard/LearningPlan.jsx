@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/LearningPlan.jsx
+ * Form for the learner's trading plan (risk, horizon, style). The coach reads it.
+ * Used by: components/dashboard/CoachPanel.jsx
+ */
 import { useDispatch, useSelector } from "react-redux";
 import { setPlan } from "../../store/coachSlice.js";
 

@@ -1,3 +1,8 @@
+/**
+ * File: src/components/welcome/WelcomeStats.jsx
+ * Cash, total value and positions summary.
+ * Used by: pages/Welcome.jsx
+ */
 import usePortfolio from "../../hooks/usePortfolio.js";
 import StatCard from "../ui/StatCard.jsx";
 import { money } from "../../utils/format.js";

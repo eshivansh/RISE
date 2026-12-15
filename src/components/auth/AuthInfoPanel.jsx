@@ -1,3 +1,8 @@
+/**
+ * File: src/components/auth/AuthInfoPanel.jsx
+ * Left panel of the Login page: what RISE offers.
+ * Used by: pages/Login.jsx
+ */
 const features = [
   { icon: "bi-bar-chart-line", title: "Live Market Data", text: "Real-time prices, charts and portfolio tracking" },
   { icon: "bi-robot", title: "AI Trading Coach", text: "Ask questions about any stock and your plan" },

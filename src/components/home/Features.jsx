@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/Features.jsx
+ * Home page feature cards.
+ * Used by: pages/Home.jsx
+ */
 import { features } from "../../data/homeContent.js";
 
 export default function Features() {

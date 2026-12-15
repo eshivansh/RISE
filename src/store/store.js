@@ -1,9 +1,18 @@
+/**
+ * File: src/store/store.js
+ * Creates the Redux store, loads saved state from localStorage and saves every change.
+ * Used by: main.jsx
+ */
 import { configureStore } from "@reduxjs/toolkit";
 import portfolioReducer from "./portfolioSlice.js";
 import watchlistReducer from "./watchlistSlice.js";
 import marketReducer from "./marketSlice.js";
 import lessonReducer from "./lessonSlice.js";
 import coachReducer from "./coachSlice.js";
+import botReducer from "./botSlice.js";
+import ordersReducer from "./ordersSlice.js";
+import progressReducer from "./progressSlice.js";
+import settingsReducer from "./settingsSlice.js";
 
 function loadSavedState() {
   const saved = localStorage.getItem("rise_store");
@@ -15,6 +24,11 @@ function loadSavedState() {
   if (state.coach) {
     state.coach.loading = false;
   }
+  // The bot only runs while someone has the app open and presses Start.
+  if (state.bot) {
+    state.bot.running = false;
+    state.bot.checking = false;
+  }
   return state;
 }
 
@@ -25,6 +39,10 @@ export const store = configureStore({
     market: marketReducer,
     lesson: lessonReducer,
     coach: coachReducer,
+    bot: botReducer,
+    orders: ordersReducer,
+    progress: progressReducer,
+    settings: settingsReducer,
   },
   preloadedState: loadSavedState(),
 });

@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/LessonBar.jsx
+ * Today's lesson steps with a tick for each one done.
+ * Used by: pages/Dashboard.jsx
+ */
 import { useDispatch, useSelector } from "react-redux";
 import { lessonSteps, resetLesson } from "../../store/lessonSlice.js";
 

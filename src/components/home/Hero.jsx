@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/Hero.jsx
+ * Home page hero with background video.
+ * Used by: pages/Home.jsx
+ */
 import { Link } from "react-router-dom";
 
 export default function Hero() {

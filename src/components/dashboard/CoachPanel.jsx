@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/CoachPanel.jsx
+ * AI coach chat: question chips, free-text questions, trading plan editor.
+ * Used by: pages/Dashboard.jsx
+ */
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { askCoachAbout, clearChat } from "../../store/coachSlice.js";

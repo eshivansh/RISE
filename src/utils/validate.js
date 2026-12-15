@@ -1,3 +1,8 @@
+/**
+ * File: src/utils/validate.js
+ * Login and signup form checks (no regex).
+ * Used by: components/auth/LoginForm.jsx, components/auth/SignupForm.jsx
+ */
 export function validateLogin(form) {
   const errors = {};
   if (!form.email.trim()) errors.email = "Email is required";

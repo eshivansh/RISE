@@ -1,3 +1,8 @@
+/**
+ * File: src/hooks/usePortfolio.js
+ * Hook that returns cash, holdings and total value using live prices.
+ * Used by: components/bot/BotSummary.jsx, components/dashboard/Portfolio.jsx, components/dashboard/TradeCard.jsx, components/welcome/WelcomeStats.jsx
+ */
 import { useSelector } from "react-redux";
 import { findStock } from "../data/stocks.js";
 import { START_CASH } from "../store/portfolioSlice.js";

@@ -1,3 +1,8 @@
+/**
+ * File: src/hooks/useStock.js
+ * Hook that returns one stock's name, price and change (live if fetched, else sample).
+ * Used by: components/dashboard/Portfolio.jsx, components/dashboard/TradeCard.jsx, components/dashboard/Watchlist.jsx, components/welcome/MyWatchlist.jsx
+ */
 import { useSelector } from "react-redux";
 import { findStock } from "../data/stocks.js";
 

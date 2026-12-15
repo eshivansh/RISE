@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/HomeFooter.jsx
+ * Home page footer with links.
+ * Used by: pages/Home.jsx
+ */
 import { Link } from "react-router-dom";
 
 export default function HomeFooter() {

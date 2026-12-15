@@ -1,9 +1,13 @@
+/**
+ * File: src/pages/Dashboard.jsx
+ * Trade page: watchlist, trade card, lesson bar and coach; tabs on phones.
+ * Used by: App.jsx
+ */
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { CONFIG } from "../config.js";
-import { fetchQuote } from "../api/marketApi.js";
-import { setQuote } from "../store/marketSlice.js";
+import { loadQuote } from "../store/marketSlice.js";
 import { completeStep } from "../store/lessonSlice.js";
 import RiskModal from "../components/dashboard/RiskModal.jsx";
 import DashHeader from "../components/dashboard/DashHeader.jsx";
@@ -29,7 +33,8 @@ export default function Dashboard() {
   const messageCount = useSelector((state) => state.coach.messages.length);
 
   const [picked, setPicked] = useState(location.state?.symbol || "AAPL");
-  const [showRisk, setShowRisk] = useState(localStorage.getItem("rise_risk_accepted") !== "true");
+  const riskAccepted = useSelector((state) => state.settings.riskAcceptedOn !== "");
+  const [showRisk, setShowRisk] = useState(!riskAccepted);
   const [lowerTab, setLowerTab] = useState("portfolio");
   const [mobileTab, setMobileTab] = useState("trade");
   const [seenMessages, setSeenMessages] = useState(messageCount);
@@ -42,15 +47,11 @@ export default function Dashboard() {
     // The free API refuses two requests within about a second (e.g. right after a search),
     // so an empty answer is tried once more shortly after.
     function refresh(canRetry) {
-      fetchQuote(picked)
-        .then(function (quote) {
-          if (quote) {
-            dispatch(setQuote({ symbol: picked, price: quote.price, change: quote.change }));
-          } else if (canRetry) {
-            retryTimer = setTimeout(() => refresh(false), 1500);
-          }
-        })
-        .catch(function () {});
+      dispatch(loadQuote(picked)).then(function (result) {
+        if (!result.payload && canRetry) {
+          retryTimer = setTimeout(() => refresh(false), 1500);
+        }
+      });
     }
 
     refresh(true);
@@ -87,7 +88,7 @@ export default function Dashboard() {
 
   return (
     <div className="app-shell dash-page">
-      {showRisk && <RiskModal onAccept={() => setShowRisk(false)} />}
+      {showRisk && <RiskModal onClose={() => setShowRisk(false)} />}
 
       <DashHeader onPick={pickStock} onRiskInfo={() => setShowRisk(true)} />
 

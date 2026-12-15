@@ -1,3 +1,8 @@
+/**
+ * File: src/components/auth/LoginForm.jsx
+ * Sign-in form with validation; logs the user in through the auth context.
+ * Used by: pages/Login.jsx
+ */
 import { useState, useEffect } from "react";
 import { useAuth } from "../../context/useAuth.js";
 import { validateLogin } from "../../utils/validate.js";
@@ -86,7 +91,7 @@ export default function LoginForm({ onSwitchTab }) {
       </form>
 
       <div className="demo">
-        Demo login → <strong>demo@rise.com</strong> / <strong>demo1234</strong>
+        Demo login: <strong>demo@rise.com</strong> / <strong>demo1234</strong>
       </div>
 
       <SocialButtons />

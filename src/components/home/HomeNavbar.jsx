@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/HomeNavbar.jsx
+ * Home page top navigation.
+ * Used by: pages/Home.jsx
+ */
 import { Link } from "react-router-dom";
 
 export default function HomeNavbar() {

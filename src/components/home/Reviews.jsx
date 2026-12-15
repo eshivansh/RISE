@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/Reviews.jsx
+ * Home page quotes section.
+ * Used by: pages/Home.jsx
+ */
 import { reviews } from "../../data/homeContent.js";
 
 export default function Reviews() {

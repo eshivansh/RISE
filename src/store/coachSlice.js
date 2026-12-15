@@ -1,3 +1,8 @@
+/**
+ * File: src/store/coachSlice.js
+ * Redux state for the coach chat and trading plan; askCoachAbout calls Gemini.
+ * Used by: components/auth/SignupForm.jsx, components/dashboard/CoachPanel.jsx, components/dashboard/LearningPlan.jsx, components/dashboard/TermHelp.jsx, components/dashboard/TradeCard.jsx, store/progressSlice.js, store/store.js
+ */
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { askCoach } from "../api/coachApi.js";
 import { findStock } from "../data/stocks.js";
@@ -48,7 +53,6 @@ const coachSlice = createSlice({
   name: "coach",
   initialState: { messages: [], loading: false, plan: startPlan },
   reducers: {
-    // Messages written by the app itself, e.g. a tip after a trade.
     addTip(state, action) {
       state.messages.push({ role: "tip", text: action.payload });
     },

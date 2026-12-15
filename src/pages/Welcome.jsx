@@ -1,3 +1,8 @@
+/**
+ * File: src/pages/Welcome.jsx
+ * Home screen after login with stats, movers, watchlist and tips.
+ * Used by: App.jsx
+ */
 import "../styles/welcomepage.css";
 import WelcomeHero from "../components/welcome/WelcomeHero.jsx";
 import WelcomeStats from "../components/welcome/WelcomeStats.jsx";

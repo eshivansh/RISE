@@ -1,4 +1,8 @@
-
+/**
+ * File: src/components/layout/Sidebar.jsx
+ * Sidebar navigation with user name and sign out.
+ * Used by: components/layout/Layout.jsx
+ */
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth.js";
 import "./sidebar.css";
@@ -40,6 +44,16 @@ export default function Sidebar() {
         <NavLink to="/dashboard">
           <i className="bi bi-graph-up-arrow"></i>
           <span>Trade</span>
+        </NavLink>
+
+        <NavLink to="/bot">
+          <i className="bi bi-cpu"></i>
+          <span>Bot</span>
+        </NavLink>
+
+        <NavLink to="/missions">
+          <i className="bi bi-flag"></i>
+          <span>Missions</span>
         </NavLink>
 
         <NavLink to="/" end>

@@ -1,3 +1,8 @@
+/**
+ * File: src/components/welcome/TradingTips.jsx
+ * Beginner trading tips cards.
+ * Used by: pages/Welcome.jsx
+ */
 const tips = [
   {
     title: "Start with focus.",

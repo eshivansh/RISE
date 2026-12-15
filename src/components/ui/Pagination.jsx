@@ -1,3 +1,8 @@
+/**
+ * File: src/components/ui/Pagination.jsx
+ * Reusable previous / page x of y / next control.
+ * Used by: components/dashboard/StockTable.jsx
+ */
 export default function Pagination({ page, totalPages, onChange }) {
   return (
     <div className="pagination">

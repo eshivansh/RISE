@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/TradeCard.jsx
+ * Chart plus buy/sell order form for the selected stock.
+ * Used by: pages/Dashboard.jsx
+ */
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import useStock from "../../hooks/useStock.js";

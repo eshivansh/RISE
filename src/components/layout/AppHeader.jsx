@@ -1,0 +1,27 @@
+/**
+ * File: src/components/layout/AppHeader.jsx
+ * Top bar for the full-screen pages (Bot, Missions, Stock page): logo, page title in the middle, page links.
+ * Used by: pages/Bot.jsx, pages/Missions.jsx, pages/StockDetail.jsx
+ */
+import { Link } from "react-router-dom";
+import AppNav from "./AppNav.jsx";
+import "../../styles/dashboardpage.css";
+
+export default function AppHeader({ title }) {
+  return (
+    <header className="app-header header-blur">
+      <div className="header-container">
+        <Link to="/" className="brand">
+          <img src="/assets/image.png" alt="RISE home" />
+          <span className="brand-title">RISE</span>
+        </Link>
+
+        <h1 className="appshell-title">{title}</h1>
+
+        <div className="header-actions">
+          <AppNav />
+        </div>
+      </div>
+    </header>
+  );
+}

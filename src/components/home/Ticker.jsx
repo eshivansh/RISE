@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/Ticker.jsx
+ * Home page scrolling price ticker.
+ * Used by: pages/Home.jsx
+ */
 import { tickers } from "../../data/homeContent.js";
 
 export default function Ticker() {

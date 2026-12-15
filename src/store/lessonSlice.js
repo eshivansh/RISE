@@ -1,6 +1,10 @@
+/**
+ * File: src/store/lessonSlice.js
+ * Redux state for today's lesson steps.
+ * Used by: components/auth/SignupForm.jsx, components/dashboard/CoachPanel.jsx, components/dashboard/LessonBar.jsx, components/dashboard/TermHelp.jsx, components/dashboard/TradeCard.jsx, pages/Dashboard.jsx, store/store.js
+ */
 import { createSlice } from "@reduxjs/toolkit";
 
-// The four steps of today's lesson. Each one ticks when the learner really does it.
 export const lessonSteps = [
   { id: "pick", label: "Pick a stock" },
   { id: "term", label: "Learn a term" },

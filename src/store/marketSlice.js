@@ -1,6 +1,16 @@
-import { createSlice } from "@reduxjs/toolkit";
+/**
+ * File: src/store/marketSlice.js
+ * Redux state for live quotes and names of searched stocks. loadQuote fetches a quote through the REST API.
+ * Used by: components/dashboard/SymbolSearch.jsx, pages/Dashboard.jsx, store/store.js
+ */
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { fetchQuote } from "../api/marketApi.js";
 
-// Live prices fetched from the market API, and names of stocks found by search.
+// Fetches one live quote. Resolves to the quote, or null when the API gave none.
+export const loadQuote = createAsyncThunk("market/loadQuote", async function (symbol) {
+  return fetchQuote(symbol);
+});
+
 const marketSlice = createSlice({
   name: "market",
   initialState: { quotes: {}, names: {} },
@@ -14,6 +24,13 @@ const marketSlice = createSlice({
       const { symbol, name } = action.payload;
       state.names[symbol] = name;
     },
+  },
+  extraReducers(builder) {
+    builder.addCase(loadQuote.fulfilled, function (state, action) {
+      if (action.payload) {
+        state.quotes[action.meta.arg] = action.payload;
+      }
+    });
   },
 });
 

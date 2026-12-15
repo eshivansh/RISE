@@ -1,3 +1,8 @@
+/**
+ * File: src/components/dashboard/StockTable.jsx
+ * Explore tab: stock list with category filter, sorting and pagination.
+ * Used by: pages/Dashboard.jsx
+ */
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { stocks, categories } from "../../data/stocks.js";
@@ -113,7 +118,7 @@ export default function StockTable({ onPick }) {
                     aria-label={"Add " + s.symbol + " to watchlist"}
                     onClick={() => dispatch(addToWatchlist(s.symbol))}
                   >
-                    {watched.includes(s.symbol) ? "✓" : "+"}
+                    <i className={watched.includes(s.symbol) ? "bi bi-check2" : "bi bi-plus"} aria-hidden="true"></i>
                   </button>
                 </td>
               </tr>

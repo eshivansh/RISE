@@ -1,3 +1,8 @@
+/**
+ * File: src/components/home/CtaBanner.jsx
+ * Home page call-to-action banner.
+ * Used by: pages/Home.jsx
+ */
 import { Link } from "react-router-dom";
 
 export default function CtaBanner() {

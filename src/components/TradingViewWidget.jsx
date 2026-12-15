@@ -1,3 +1,8 @@
+/**
+ * File: src/components/TradingViewWidget.jsx
+ * Small TradingView mini-chart embed for the Home page.
+ * Used by: components/home/MarketCharts.jsx
+ */
 import { useEffect, useRef } from "react";
 
 export default function TradingViewWidget({ symbol }) {
