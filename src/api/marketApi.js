@@ -1,6 +1,4 @@
-import { CONFIG } from "../config.js";
-
-const BASE_URL = "https://www.alphavantage.co/query";
+export const MARKET_URL = "/api/market";
 
 async function getJson(url) {
   try {
@@ -19,10 +17,7 @@ function limitMessage(data) {
 }
 
 export async function fetchQuote(symbol) {
-  if (!CONFIG.marketApiKey) {
-    return null;
-  }
-  const url = BASE_URL + "?function=GLOBAL_QUOTE&symbol=" + encodeURIComponent(symbol) + "&apikey=" + CONFIG.marketApiKey;
+  const url = MARKET_URL + "?function=GLOBAL_QUOTE&symbol=" + encodeURIComponent(symbol);
   const data = await getJson(url);
   if (!data) {
     return null;
@@ -38,13 +33,10 @@ export async function fetchQuote(symbol) {
 }
 
 export async function searchSymbols(query) {
-  if (!CONFIG.marketApiKey) {
-    return { results: [], error: "Add VITE_MARKET_API_KEY to .env to search stocks." };
-  }
-  const url = BASE_URL + "?function=SYMBOL_SEARCH&keywords=" + encodeURIComponent(query) + "&apikey=" + CONFIG.marketApiKey;
+  const url = MARKET_URL + "?function=SYMBOL_SEARCH&keywords=" + encodeURIComponent(query);
   const data = await getJson(url);
   if (!data) {
-    return { results: [], error: "Search failed. Check your internet connection." };
+    return { results: [], error: "Search is offline right now. Pick a stock from the list instead." };
   }
   if (limitMessage(data)) {
     return { results: [], error: "Search limit reached for today. Try again later." };
