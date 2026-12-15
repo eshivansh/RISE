@@ -1,6 +1,6 @@
 /**
  * File: src/components/bot/EquityChart.jsx
- * Line chart drawn with plain SVG: the bot's wallet value each day against buying and holding, with buy and sell points.
+ * Line chart drawn with plain SVG: Nova's wallet value each day against buying and holding, with buy and sell points.
  * Used by: components/bot/BacktestPanel.jsx
  */
 import { money } from "../../utils/format.js";
@@ -48,7 +48,7 @@ export default function EquityChart({ equity, trades }) {
       <svg
         viewBox={"0 0 " + WIDTH + " " + HEIGHT}
         role="img"
-        aria-label={"Bot ends at " + money(last.bot) + ", buy and hold ends at " + money(last.hold) + "."}
+        aria-label={"Nova ends at " + money(last.bot) + ", buy and hold ends at " + money(last.hold) + "."}
       >
         <defs>
           <linearGradient id="bot-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={WIDTH} y2="0">
@@ -69,7 +69,7 @@ export default function EquityChart({ equity, trades }) {
         ))}
       </svg>
       <figcaption className="bot-chart-key">
-        <span><i className="bot-key-bot" aria-hidden="true"></i>Bot</span>
+        <span><i className="bot-key-bot" aria-hidden="true"></i>Nova</span>
         <span><i className="bot-key-hold" aria-hidden="true"></i>Buy and hold</span>
         <span><i className="bot-key-buy" aria-hidden="true"></i>Buy</span>
         <span><i className="bot-key-sell" aria-hidden="true"></i>Sell</span>

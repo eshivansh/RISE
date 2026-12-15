@@ -57,7 +57,7 @@ export default function ArenaGame({ game }) {
 
       <div className="ar-players">
         <PlayerCard kind="you" name="You" p={game.you} price={price} />
-        <PlayerCard kind="bot" name="Bot" p={game.bot} price={price} />
+        <PlayerCard kind="bot" name="Nova" p={game.bot} price={price} />
       </div>
 
       <ArenaPriceChart game={game} />

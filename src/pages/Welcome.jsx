@@ -1,6 +1,6 @@
 /**
  * File: src/pages/Welcome.jsx
- * Home screen after login: greeting, a scoreboard of you vs the bot vs your learning progress,
+ * Home screen after login: greeting, a scoreboard of you vs Nova vs your learning progress,
  * today's missions, market movers and your watchlist.
  * Used by: App.jsx
  */

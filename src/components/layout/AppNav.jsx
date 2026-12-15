@@ -9,7 +9,7 @@ import "../../styles/appshell.css";
 const links = [
   { to: "/welcome", label: "Home", icon: "bi-grid-1x2" },
   { to: "/dashboard", label: "Trade", icon: "bi-graph-up-arrow" },
-  { to: "/bot", label: "Bot", icon: "bi-cpu" },
+  { to: "/bot", label: "Nova", icon: "bi-cpu" },
   { to: "/arena", label: "Arena", icon: "bi-trophy" },
   { to: "/missions", label: "Missions", icon: "bi-flag" },
 ];

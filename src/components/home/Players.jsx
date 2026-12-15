@@ -1,6 +1,6 @@
 /**
  * File: src/components/home/Players.jsx
- * "How it works": real screenshots of the Trade page (you and the coach) and the Bot page,
+ * "How it works": real screenshots of the Trade page (you and the coach) and Nova page,
  * each in a soft stage frame with a short caption.
  * Used by: pages/Home.jsx
  */
@@ -18,10 +18,10 @@ const shots = [
   {
     key: "bot",
     title: "Build and test a trading bot",
-    text: "Choose a strategy and risk limits, replay the last 100 days, then let the bot trade its own $10,000.",
+    text: "Choose a strategy and risk limits, replay the last 100 days, then let Nova trade its own $10,000.",
     img: "/assets/screens/bot.png",
     look: "is-ember",
-    alt: "The RISE Bot page: bot wallet, strategy choices and a backtest chart",
+    alt: "The RISE bot page: Nova's wallet, strategy choices and a backtest chart",
   },
 ];
 

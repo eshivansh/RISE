@@ -1,6 +1,6 @@
 /**
  * File: src/utils/indicators.js
- * Price maths the bot strategies use: moving average, RSI and percent change. Each one reads a list of closing prices up to day `i`.
+ * Price maths Nova strategies use: moving average, RSI and percent change. Each one reads a list of closing prices up to day `i`.
  * Used by: utils/strategies.js
  */
 

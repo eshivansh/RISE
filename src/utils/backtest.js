@@ -1,11 +1,11 @@
 /**
  * File: src/utils/backtest.js
- * Replays a strategy day by day over past prices for one stock, as if the bot had traded then. Compares it with simply buying and holding.
+ * Replays a strategy day by day over past prices for one stock, as if Nova had traded then. Compares it with simply buying and holding.
  * Used by: components/bot/BacktestPanel.jsx
  */
 import { decide, riskExit, sharesToBuy } from "./strategies.js";
 
-// points: [{ date, close }] oldest first. Returns the bot's daily value, the buy-and-hold value, trades and stats.
+// points: [{ date, close }] oldest first. Returns Nova's daily value, the buy-and-hold value, trades and stats.
 export function runBacktest(points, settings, startCash) {
   const closes = points.map((p) => p.close);
   let cash = startCash;

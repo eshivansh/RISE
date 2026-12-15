@@ -1,6 +1,6 @@
 /**
  * File: src/components/arena/ArenaStart.jsx
- * The Arena's first screen: rules in three steps, a stock to play on, and the bot's strategy for this round.
+ * The Arena's first screen: rules in three steps, a stock to play on, and Nova's strategy for this round.
  * Used by: pages/Arena.jsx
  */
 import { useState } from "react";
@@ -12,9 +12,9 @@ import { money } from "../../utils/format.js";
 import Orb from "../ui/Orb.jsx";
 
 const STEPS = [
-  { title: "Same start", text: "You and the bot each get " + money(ARENA_CASH) + " and the same stock." },
-  { title: "One day at a time", text: "Each turn shows one past trading day. Buy, sell or hold, then the bot moves." },
-  { title: "Coach review", text: "At the end the coach compares both of you and shows what to copy from the bot." },
+  { title: "Same start", text: "You and Nova each get " + money(ARENA_CASH) + " and the same stock." },
+  { title: "One day at a time", text: "Each turn shows one past trading day. Buy, sell or hold, then Nova moves." },
+  { title: "Coach review", text: "At the end the coach compares both of you and shows what to copy from Nova." },
 ];
 
 export default function ArenaStart() {
@@ -39,7 +39,7 @@ export default function ArenaStart() {
         <Orb kind="bot" size="120px" live />
       </div>
 
-      <h1>Beat the bot</h1>
+      <h1>Beat Nova</h1>
       <p className="ar-lead">Trade the same past prices as your bot, day by day. Then see where your choices and its rules differed.</p>
 
       <ol className="ar-steps">
@@ -60,7 +60,7 @@ export default function ArenaStart() {
           </select>
         </label>
         <p className="ar-strategy">
-          The bot plays its <strong>{botStrategy ? botStrategy.name : strategy}</strong> strategy. Change it on the Bot page.
+          Nova plays its <strong>{botStrategy ? botStrategy.name : strategy}</strong> strategy. Change it on Nova page.
         </p>
         <button type="submit" className="btn btn-primary" disabled={loading}>
           {loading ? "Loading prices…" : "Start round"}

@@ -60,7 +60,7 @@ export default function BacktestPanel() {
 
       {!result && (
         <p className="bot-empty">
-          A backtest replays the last 100 trading days as if the bot had been trading then, starting with{" "}
+          A backtest replays the last 100 trading days as if Nova had been trading then, starting with{" "}
           {money(BOT_START_CASH)}. It shows what the strategy would have done, not what it will do next.
         </p>
       )}
@@ -70,7 +70,7 @@ export default function BacktestPanel() {
           {outdated && <p className="bot-warning">You changed the settings or stock. Run the test again to see the new result.</p>}
 
           <p className="bot-verdict">
-            From {result.from} to {result.to}, the bot turned {money(BOT_START_CASH)} into{" "}
+            From {result.from} to {result.to}, Nova turned {money(BOT_START_CASH)} into{" "}
             <strong>{money(result.stats.finalValue)}</strong> ({percent(result.stats.returnPct)}). Buying {result.symbol} on day one
             and holding it gave {percent(result.stats.holdReturnPct)}.
           </p>

@@ -1,6 +1,6 @@
 /**
  * File: src/components/bot/BotHoldings.jsx
- * Stocks the bot owns right now, with profit or loss on each.
+ * Stocks Nova owns right now, with profit or loss on each.
  * Used by: pages/Bot.jsx
  */
 import useBotWallet from "../../hooks/useBotWallet.js";
@@ -29,7 +29,7 @@ export default function BotHoldings() {
             ))}
             {rows.length === 0 && (
               <tr className="empty-row">
-                <td colSpan={5}>The bot owns nothing yet. It buys when its strategy gives a signal.</td>
+                <td colSpan={5}>Nova owns nothing yet. It buys when its strategy gives a signal.</td>
               </tr>
             )}
           </tbody>

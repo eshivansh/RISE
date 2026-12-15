@@ -7,10 +7,10 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { fetchDailyHistory } from "../api/historyApi.js";
 import { decide, riskExit, sharesToBuy } from "../utils/strategies.js";
 
-// The bot trades its own practice wallet, never the user's portfolio.
+// Nova trades its own practice wallet, never the user's portfolio.
 export const BOT_START_CASH = 10000;
 
-// Seconds between two checks while the bot is running. Each check looks at one stock.
+// Seconds between two checks while Nova is running. Each check looks at one stock.
 export const BOT_CHECK_SECONDS = 20;
 
 export const strategies = [
@@ -39,7 +39,7 @@ function startState() {
   };
 }
 
-// Best known price for a stock the bot holds: live quote, else the last price the bot saw.
+// Best known price for a stock Nova holds: live quote, else the last price Nova saw.
 export function botPrice(holding, quote) {
   if (quote) {
     return quote.price;
@@ -52,7 +52,7 @@ export const botTick = createAsyncThunk("bot/tick", async function (arg, { getSt
   const state = getState();
   const symbols = state.watchlist.symbols;
   if (symbols.length === 0) {
-    return { symbol: "", action: "HOLD", reason: "Your watchlist is empty. Add stocks for the bot to check." };
+    return { symbol: "", action: "HOLD", reason: "Your watchlist is empty. Add stocks for Nova to check." };
   }
   const bot = state.bot;
   const symbol = symbols[(bot.nextIndex || 0) % symbols.length];
@@ -86,10 +86,10 @@ export const botTick = createAsyncThunk("bot/tick", async function (arg, { getSt
     qty = sharesToBuy(bot.cash, totalValue, price, settings);
     if (holding) {
       action = "HOLD";
-      reason = "Buy signal, but the bot already owns " + holding.qty + " " + symbol + ". " + reason;
+      reason = "Buy signal, but Nova already owns " + holding.qty + " " + symbol + ". " + reason;
     } else if (Object.keys(bot.holdings).length >= settings.maxPositions) {
       action = "HOLD";
-      reason = "Buy signal, but the bot already holds " + settings.maxPositions + " stocks (your limit). " + reason;
+      reason = "Buy signal, but Nova already holds " + settings.maxPositions + " stocks (your limit). " + reason;
     } else if (qty === 0) {
       action = "HOLD";
       reason = "Buy signal, but " + settings.maxPositionPct + "% of the wallet is not enough for one share. " + reason;
@@ -102,7 +102,7 @@ export const botTick = createAsyncThunk("bot/tick", async function (arg, { getSt
       dispatch(botSell({ symbol: symbol, qty: qty, price: price }));
     } else {
       action = "HOLD";
-      reason = "Sell signal, but the bot owns no " + symbol + ". " + reason;
+      reason = "Sell signal, but Nova owns no " + symbol + ". " + reason;
     }
   } else if (holding) {
     dispatch(seeBotPrice({ symbol: symbol, price: price }));

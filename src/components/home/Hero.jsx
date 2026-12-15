@@ -10,7 +10,7 @@ import Orb from "../ui/Orb.jsx";
 
 const players = [
   { key: "you", tab: "You", name: "Trading", text: "Buy and sell with $100,000 of practice money.", to: "/dashboard" },
-  { key: "bot", tab: "Bot", name: "Trading bot", text: "A rule-based bot trades its own $10,000.", to: "/bot" },
+  { key: "bot", tab: "Nova", name: "Nova, the trading bot", text: "A rule-based bot trades its own $10,000.", to: "/bot" },
   { key: "coach", tab: "Coach", name: "Coach", text: "Explains every trade in plain words.", to: "/dashboard" },
 ];
 

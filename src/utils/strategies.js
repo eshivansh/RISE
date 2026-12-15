@@ -1,6 +1,6 @@
 /**
  * File: src/utils/strategies.js
- * The bot's trading rules. decide() looks at the prices up to one day and answers BUY, SELL or HOLD with a plain-English reason.
+ * Nova's trading rules. decide() looks at the prices up to one day and answers BUY, SELL or HOLD with a plain-English reason.
  * Used by: store/botSlice.js, utils/backtest.js
  */
 import { movingAverage, rsi, percentChange } from "./indicators.js";
@@ -82,7 +82,7 @@ export function riskExit(price, avgCost, settings) {
   return null;
 }
 
-// How many shares one buy may use: at most maxPositionPct of the money the bot has.
+// How many shares one buy may use: at most maxPositionPct of the money Nova has.
 export function sharesToBuy(cash, totalValue, price, settings) {
   const budget = Math.min(cash, (totalValue * settings.maxPositionPct) / 100);
   return Math.floor(budget / price);

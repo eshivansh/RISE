@@ -1,7 +1,7 @@
 /**
  * File: src/components/welcome/Scoreboard.jsx
- * Three cards side by side: your account, the bot's wallet, and your learning level,
- * with a line saying who is ahead (you or the bot) by return since the start.
+ * Three cards side by side: your account, Nova's wallet, and your learning level,
+ * with a line saying who is ahead (you or Nova) by return since the start.
  * Used by: pages/Welcome.jsx
  */
 import { Link } from "react-router-dom";
@@ -21,9 +21,9 @@ export default function Scoreboard() {
 
   const youPct = (you.profit / START_CASH) * 100;
   const gap = youPct - bot.returnPct;
-  let verdict = "You and the bot are level.";
+  let verdict = "You and Nova are level.";
   if (Math.abs(gap) >= 0.01) {
-    verdict = gap > 0 ? "You are ahead of the bot by " + gap.toFixed(2) + " points." : "The bot is ahead of you by " + (-gap).toFixed(2) + " points.";
+    verdict = gap > 0 ? "You are ahead of Nova by " + gap.toFixed(2) + " points." : "Nova is ahead of you by " + (-gap).toFixed(2) + " points.";
   }
 
   const level = Math.floor(xp / XP_PER_LEVEL) + 1;
@@ -42,7 +42,7 @@ export default function Scoreboard() {
         <Link to="/bot" className="wl-card">
           <div className="wl-card-head">
             <Orb kind="bot" size="36px" />
-            <span>Bot</span>
+            <span>Nova</span>
             <span className={running ? "wl-pill is-on" : "wl-pill"}>{running ? "Running" : "Stopped"}</span>
           </div>
           <p className="wl-big">{money(bot.total)}</p>

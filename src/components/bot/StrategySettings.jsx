@@ -1,6 +1,6 @@
 /**
  * File: src/components/bot/StrategySettings.jsx
- * Choose the bot's strategy and its risk limits. Sliders keep every value inside a safe range.
+ * Choose Nova's strategy and its risk limits. Sliders keep every value inside a safe range.
  * Used by: pages/Bot.jsx
  */
 import { useDispatch, useSelector } from "react-redux";

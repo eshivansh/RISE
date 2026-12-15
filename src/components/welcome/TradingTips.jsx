@@ -6,7 +6,7 @@
 const tips = [
   { title: "Start with focus", text: "Pick one stock and read its chart before you trade.", look: "is-nebula" },
   { title: "Risk first", text: "Decide how much you can lose before you buy. A stop-loss does this for you.", look: "is-ember" },
-  { title: "Learn from the bot", text: "The bot writes down why it buys and sells. Compare its reasons with yours in the Arena.", look: "is-aurora" },
+  { title: "Learn from Nova", text: "Nova writes down why it buys and sells. Compare its reasons with yours in the Arena.", look: "is-aurora" },
 ];
 
 export default function TradingTips() {

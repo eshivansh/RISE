@@ -1,6 +1,6 @@
 /**
  * File: src/components/bot/BotLog.jsx
- * Every decision the bot made, newest first, with the reason in plain English.
+ * Every decision Nova made, newest first, with the reason in plain English.
  * Used by: pages/Bot.jsx
  */
 import { useSelector } from "react-redux";
@@ -16,7 +16,7 @@ export default function BotLog() {
   return (
     <section className="bot-panel" aria-labelledby="bot-log-title">
       <h2 id="bot-log-title">Decision log</h2>
-      {log.length === 0 && <p className="bot-empty">Start the bot and its decisions appear here, each with the reason.</p>}
+      {log.length === 0 && <p className="bot-empty">Start Nova and its decisions appear here, each with the reason.</p>}
       <ol className="bot-log" aria-live="polite">
         {log.map((entry) => (
           <li key={entry.time + entry.symbol}>

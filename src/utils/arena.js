@@ -1,8 +1,8 @@
 /**
  * File: src/utils/arena.js
  * The Arena game, as plain functions with no React or Redux, so they are easy to test.
- * You and the bot each start with the same cash and replay the same past prices one day at a time.
- * Every turn you choose buy, sell or hold; the bot follows its strategy and risk limits; then the next day is shown.
+ * You and Nova each start with the same cash and replay the same past prices one day at a time.
+ * Every turn you choose buy, sell or hold; Nova follows its strategy and risk limits; then the next day is shown.
  * reviewArena() compares the two players and turns the differences into lessons.
  * Used by: store/arenaSlice.js, components/arena/*
  */
@@ -51,7 +51,7 @@ function sellShares(p, qty, price, date, reason) {
   if (p.qty === 0) p.avg = 0;
 }
 
-// What the bot does today: risk limits first, then the strategy; buys use the position-size limit.
+// What Nova does today: risk limits first, then the strategy; buys use the position-size limit.
 export function botMove(game) {
   const closes = game.points.map((pt) => pt.close);
   const price = closes[game.day];
@@ -131,7 +131,7 @@ function pct(value) {
   return ((value - ARENA_CASH) / ARENA_CASH) * 100;
 }
 
-// Compares you and the bot and writes lessons from what actually happened in this game.
+// Compares you and Nova and writes lessons from what actually happened in this game.
 export function reviewArena(game) {
   const last = game.turns[game.turns.length - 1];
   const price = last ? last.price : game.points[game.day].close;
@@ -149,10 +149,10 @@ export function reviewArena(game) {
     lessons.push("You never bought. Sitting in cash is safe, but you can not learn how trades feel without taking a small one.");
   }
   if (game.you.trades.length > game.bot.trades.length * 2 + 4) {
-    lessons.push("You made " + game.you.trades.length + " trades and the bot made " + game.bot.trades.length + ". Trading often usually means reacting to noise; the bot waits for a clear signal.");
+    lessons.push("You made " + game.you.trades.length + " trades and Nova made " + game.bot.trades.length + ". Trading often usually means reacting to noise; Nova waits for a clear signal.");
   }
 
-  // Held through a fall bigger than the bot's stop-loss.
+  // Held through a fall bigger than Nova's stop-loss.
   let worstDrop = 0;
   let worstDate = "";
   let held = 0;
@@ -166,10 +166,10 @@ export function reviewArena(game) {
     }
   }
   if (worstDrop <= -game.settings.stopLossPct) {
-    lessons.push("On " + worstDate + " your shares were " + Math.abs(worstDrop).toFixed(1) + "% below what you paid. The bot sells at a " + game.settings.stopLossPct + "% loss (its stop-loss) to keep small losses small.");
+    lessons.push("On " + worstDate + " your shares were " + Math.abs(worstDrop).toFixed(1) + "% below what you paid. Nova sells at a " + game.settings.stopLossPct + "% loss (its stop-loss) to keep small losses small.");
   }
   if (botStops.length > 0) {
-    lessons.push("The bot's stop-loss fired " + botStops.length + " time" + (botStops.length > 1 ? "s" : "") + ". A stop-loss feels bad when it happens, but it stops one bad trade from wiping out many good ones.");
+    lessons.push("Nova's stop-loss fired " + botStops.length + " time" + (botStops.length > 1 ? "s" : "") + ". A stop-loss feels bad when it happens, but it stops one bad trade from wiping out many good ones.");
   }
 
   // Bought right after a big rise (chasing).
@@ -195,9 +195,9 @@ export function reviewArena(game) {
   }
 
   if (youPct > botPct) {
-    lessons.push("You beat the bot this round. Check whether that came from a plan you can repeat, or from luck on one trade.");
+    lessons.push("You beat Nova this round. Check whether that came from a plan you can repeat, or from luck on one trade.");
   } else if (botPct > youPct) {
-    lessons.push("The bot finished ahead. Read its reasons in the turn log: it only acts on a signal and always applies its risk limits.");
+    lessons.push("Nova finished ahead. Read its reasons in the turn log: it only acts on a signal and always applies its risk limits.");
   }
   if (holdPct > Math.max(youPct, botPct)) {
     lessons.push("Simply buying on day one and holding would have returned " + holdPct.toFixed(2) + "%, more than both of you. In a steady rise, fewer trades often win.");
@@ -214,14 +214,14 @@ export function reviewArena(game) {
   };
 }
 
-// A short note from the coach after each turn, when you and the bot did different things.
+// A short note from the coach after each turn, when you and Nova did different things.
 export function turnNote(turn) {
   if (!turn) return "";
   if (turn.you.note) return turn.you.note;
   if (turn.you.side === turn.bot.side) {
-    return turn.you.side === "HOLD" ? "You both held." : "You and the bot both chose to " + turn.you.side.toLowerCase() + ".";
+    return turn.you.side === "HOLD" ? "You both held." : "You and Nova both chose to " + turn.you.side.toLowerCase() + ".";
   }
   const yours = turn.you.side === "HOLD" ? "held" : turn.you.side === "BUY" ? "bought" : "sold";
   const bots = turn.bot.side === "HOLD" ? "held" : turn.bot.side === "BUY" ? "bought" : "sold";
-  return "You " + yours + ", the bot " + bots + ". Bot's reason: " + turn.bot.reason;
+  return "You " + yours + ", Nova " + bots + ". Nova's reason: " + turn.bot.reason;
 }

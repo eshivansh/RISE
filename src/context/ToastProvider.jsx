@@ -1,6 +1,6 @@
 /**
  * File: src/context/ToastProvider.jsx
- * Holds the list of toasts, shows them in the bottom corner and removes each after 4 seconds.
+ * Holds the list of toasts, shows them in Novatom corner and removes each after 4 seconds.
  * The list is announced to screen readers through an aria-live region.
  * Used by: main.jsx
  */

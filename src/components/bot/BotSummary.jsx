@@ -1,6 +1,6 @@
 /**
  * File: src/components/bot/BotSummary.jsx
- * Top of the Bot page: start or stop the bot, and the bot wallet next to the user's own account.
+ * Top of Nova page: start or stop Nova, and Nova wallet next to the user's own account.
  * Used by: pages/Bot.jsx
  */
 import { useDispatch, useSelector } from "react-redux";
@@ -22,22 +22,22 @@ export default function BotSummary() {
   const strategy = strategies.find((s) => s.id === strategyId);
 
   function handleReset() {
-    if (window.confirm("Reset the bot? Its wallet goes back to $10,000 and the log is cleared.")) {
+    if (window.confirm("Reset Nova? Its wallet goes back to $10,000 and the log is cleared.")) {
       dispatch(resetBot());
     }
   }
 
-  let status = "Stopped. Test a strategy below, then start the bot.";
+  let status = "Stopped. Test a strategy below, then start Nova.";
   if (running) {
     status = "Running " + strategy.name + ". Checks one of your " + watchCount + " watchlist stocks every " + BOT_CHECK_SECONDS + " seconds.";
   }
 
   return (
-    <section className="bot-panel bot-summary" aria-label="Bot status">
+    <section className="bot-panel bot-summary" aria-label="Nova status">
       <div className="bot-status">
         <span className={running ? "bot-light is-on" : "bot-light"} aria-hidden="true"></span>
         <p>
-          <strong>{running ? "Bot on" : "Bot off"}</strong> {status}
+          <strong>{running ? "Nova on" : "Nova off"}</strong> {status}
           {checking && <span className="bot-checking"> Checking now…</span>}
         </p>
         <div className="bot-controls">
@@ -55,17 +55,17 @@ export default function BotSummary() {
 
       <dl className="bot-figures">
         <div>
-          <dt>Bot wallet</dt>
+          <dt>Nova's wallet</dt>
           <dd>{money(wallet.total)}</dd>
         </div>
         <div>
-          <dt>Bot profit</dt>
+          <dt>Nova's profit</dt>
           <dd className={wallet.profit < 0 ? "pl-down" : "pl-up"}>
             {money(wallet.profit)} <small>{percent(wallet.returnPct)}</small>
           </dd>
         </div>
         <div>
-          <dt>Bot cash</dt>
+          <dt>Nova's cash</dt>
           <dd>{money(wallet.cash)}</dd>
         </div>
         <div>
@@ -73,7 +73,7 @@ export default function BotSummary() {
           <dd className={yourReturn < 0 ? "pl-down" : "pl-up"}>{percent(yourReturn)}</dd>
         </div>
       </dl>
-      <p className="bot-note">Practice money only. The bot has its own {money(10000)} and never trades your portfolio.</p>
+      <p className="bot-note">Practice money only. Nova has its own {money(10000)} and never trades your portfolio.</p>
     </section>
   );
 }

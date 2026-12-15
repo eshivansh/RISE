@@ -25,7 +25,7 @@ function loadSavedState() {
   if (state.coach) {
     state.coach.loading = false;
   }
-  // The bot only runs while someone has the app open and presses Start.
+  // Nova only runs while someone has the app open and presses Start.
   if (state.bot) {
     state.bot.running = false;
     state.bot.checking = false;

@@ -1,6 +1,6 @@
 /**
  * File: src/components/layout/ProtectedRoutes.jsx
- * Sends logged-out users to Login and remembers where they were going. Logs today's visit for the streak and keeps the bot running.
+ * Sends logged-out users to Login and remembers where they were going. Logs today's visit for the streak and keeps Nova running.
  * Used by: App.jsx
  */
 import { useEffect } from "react";
@@ -26,7 +26,7 @@ export default function ProtectedRoutes() {
     return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
 
-  // BotRunner sits here, above every logged-in page, so the bot keeps running between pages.
+  // BotRunner sits here, above every logged-in page, so Nova keeps running between pages.
   return (
     <>
       <BotRunner />

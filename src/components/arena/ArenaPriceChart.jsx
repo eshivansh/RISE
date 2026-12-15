@@ -1,6 +1,6 @@
 /**
  * File: src/components/arena/ArenaPriceChart.jsx
- * SVG line of the closing prices seen so far, with your trades (blue) and the bot's (red) marked.
+ * SVG line of the closing prices seen so far, with your trades (blue) and Nova's (red) marked.
  * Days after today are hidden, so nobody can see the future.
  * Used by: components/arena/ArenaGame.jsx
  */
@@ -46,13 +46,13 @@ function ArenaPriceChart({ game }) {
         <path d={line} className="ar-line" vectorEffect="non-scaling-stroke" />
         {marks.map((m) => (
           <circle key={m.key} cx={x(m.i)} cy={y(m.price)} r="5" className={"ar-mark is-" + m.who + (m.side === "SELL" ? " is-sell" : "")} vectorEffect="non-scaling-stroke">
-            <title>{(m.who === "you" ? "You " : "Bot ") + (m.side === "BUY" ? "bought" : "sold") + " at $" + m.price.toFixed(2)}</title>
+            <title>{(m.who === "you" ? "You " : "Nova ") + (m.side === "BUY" ? "bought" : "sold") + " at $" + m.price.toFixed(2)}</title>
           </circle>
         ))}
       </svg>
       <figcaption className="ar-legend">
         <span><i className="ar-dot is-you"></i>Your trades</span>
-        <span><i className="ar-dot is-bot"></i>Bot trades</span>
+        <span><i className="ar-dot is-bot"></i>Nova's trades</span>
         <span><i className="ar-dot is-hollow"></i>Hollow = sell</span>
       </figcaption>
     </figure>

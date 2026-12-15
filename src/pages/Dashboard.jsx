@@ -27,7 +27,7 @@ const lowerTabs = [
   { id: "explore", label: "Explore stocks" },
 ];
 
-// Tabs in the bottom bar on phones.
+// Tabs in Novatom bar on phones.
 const mobileTabs = [
   { id: "trade", label: "Trade", icon: "bi-graph-up-arrow" },
   { id: "coach", label: "Coach", icon: "bi-mortarboard" },

@@ -15,12 +15,12 @@ import "../styles/bot.css";
 export default function Bot() {
   return (
     <div className="appshell-page dash-page bot-page">
-      <AppHeader title="Trading bot" />
+      <AppHeader title="Nova" />
       <main className="appshell-main bot-main">
         <header className="bot-hero">
           <Orb kind="bot" size="64px" live />
           <div>
-            <h2>Your trading bot</h2>
+            <h2>Nova, your trading bot</h2>
             <p>It trades its own $10,000 of practice money with simple rules you choose.</p>
           </div>
         </header>

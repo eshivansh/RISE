@@ -33,13 +33,13 @@ export default function ArenaReview({ game }) {
     const question =
       "I just played a practice round against a trading bot on " + game.symbol + ". " +
       "My return was " + pctText(review.youPct) + " with " + review.yourTrades + " trades. " +
-      "The bot returned " + pctText(review.botPct) + " with " + review.botTrades + " trades. " +
-      "Buy and hold returned " + pctText(review.holdPct) + ". What is the one habit I should copy from the bot?";
+      "Nova returned " + pctText(review.botPct) + " with " + review.botTrades + " trades. " +
+      "Buy and hold returned " + pctText(review.holdPct) + ". What is the one habit I should copy from Nova?";
     setAskedAt(coach.messages.length);
     dispatch(askCoachAbout({ question, symbol: game.symbol }));
   }
 
-  const headline = review.winner === "you" ? "You beat the bot" : review.winner === "bot" ? "The bot won this round" : "It's a tie";
+  const headline = review.winner === "you" ? "You beat Nova" : review.winner === "bot" ? "Nova won this round" : "It's a tie";
 
   return (
     <section className="ar-review">
@@ -53,7 +53,7 @@ export default function ArenaReview({ game }) {
 
       <div className="ar-score">
         <div className="ar-score-cell is-you"><span>You</span><strong>{pctText(review.youPct)}</strong><small>{review.yourTrades} trades</small></div>
-        <div className="ar-score-cell is-bot"><span>Bot</span><strong>{pctText(review.botPct)}</strong><small>{review.botTrades} trades</small></div>
+        <div className="ar-score-cell is-bot"><span>Nova</span><strong>{pctText(review.botPct)}</strong><small>{review.botTrades} trades</small></div>
         <div className="ar-score-cell"><span>Buy and hold</span><strong>{pctText(review.holdPct)}</strong><small>1 trade</small></div>
       </div>
 
