@@ -572,3 +572,91 @@ h3 { font-size: 17px; }
         scroll-behavior: auto !important;
     }
 }
+
+/* --- Toasts (context/ToastProvider.jsx) ---------------------------------- */
+
+.toasts {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 3000;
+    display: grid;
+    gap: 8px;
+    width: min(360px, calc(100vw - 32px));
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px 12px 14px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    animation: toast-in 0.25s ease-out;
+}
+
+.toast.is-gain i:first-child { color: oklch(0.8 0.14 160); }
+.toast.is-loss i:first-child { color: oklch(0.75 0.15 30); }
+
+.toast-close {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+
+.toast-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (max-width: 900px) {
+    .toasts { bottom: 84px; }
+}
+
+/* --- Segmented tabs and change chips, shared by Welcome, Trade and Arena ----- */
+
+.wl-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--pill);
+    background: var(--surface2);
+}
+
+.wl-tab {
+    padding: 5px 12px;
+    border: 0;
+    border-radius: var(--pill);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.wl-tab.is-active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--ring);
+}
+
+.wl-chip {
+    padding: 1px 8px;
+    border-radius: var(--pill);
+    font-size: 12px;
+}
+
+.wl-chip.is-up { background: var(--gain-soft); color: var(--gain); }
+
+.wl-chip.is-down { background: var(--loss-soft); color: var(--loss); }

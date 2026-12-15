@@ -1,6 +1,7 @@
 /**
  * File: src/components/dashboard/TradeCard.jsx
- * Chart plus buy/sell order form for the selected stock.
+ * The selected stock: name, price and chart, then an order panel (Buy / Sell, quantity, total).
+ * A trade updates the portfolio, records the order with its realised profit, adds a coach tip and shows a toast.
  * Used by: pages/Dashboard.jsx
  */
 import { useState } from "react";
@@ -9,102 +10,109 @@ import useStock from "../../hooks/useStock.js";
 import usePortfolio from "../../hooks/usePortfolio.js";
 import { money } from "../../utils/format.js";
 import { buy, sell } from "../../store/portfolioSlice.js";
+import { addOrder } from "../../store/ordersSlice.js";
 import { addTip } from "../../store/coachSlice.js";
 import { completeStep } from "../../store/lessonSlice.js";
 import { tipAfterBuy, tipAfterSell } from "../../data/coachTips.js";
+import { useToast } from "../../context/useToast.js";
 import PriceChange from "../ui/PriceChange.jsx";
 import StockChart from "../StockChart.jsx";
 import TermHelp from "./TermHelp.jsx";
 
-// Chart and order form in one card, for the selected stock.
 export default function TradeCard({ symbol }) {
   const dispatch = useDispatch();
+  const showToast = useToast();
   const stock = useStock(symbol);
   const { cash, holdings } = usePortfolio();
+  const [side, setSide] = useState("BUY");
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
 
-  const cost = stock.price * qty;
-  let owned = 0;
-  if (holdings[symbol]) {
-    owned = holdings[symbol].qty;
-  }
+  const owned = holdings[symbol] ? holdings[symbol].qty : 0;
+  const total = stock.price * qty;
+  const maxBuy = Math.floor(cash / stock.price);
 
   function handleQty(e) {
-    const value = Number(e.target.value);
-    if (value >= 1) {
-      setQty(value);
-    }
+    const value = Math.floor(Number(e.target.value));
+    if (value >= 1) setQty(value);
   }
 
-  function lessQty() {
-    if (qty > 1) {
-      setQty(qty - 1);
+  function placeOrder() {
+    if (side === "BUY") {
+      if (total > cash) {
+        setNote("Not enough cash. You can buy up to " + maxBuy + " shares.");
+        return;
+      }
+      dispatch(buy({ symbol, qty, price: stock.price }));
+      dispatch(addOrder({ symbol, side: "BUY", qty, price: stock.price }));
+      dispatch(addTip(tipAfterBuy(symbol, qty, stock.price, cash)));
+      showToast("Bought " + qty + " " + symbol + " at " + money(stock.price), "gain");
+    } else {
+      if (qty > owned) {
+        setNote(owned === 0 ? "You do not own any " + symbol + " yet." : "You only own " + owned + " " + symbol + ".");
+        return;
+      }
+      const avg = holdings[symbol].avg;
+      const profit = (stock.price - avg) * qty;
+      dispatch(sell({ symbol, qty, price: stock.price }));
+      dispatch(addOrder({ symbol, side: "SELL", qty, price: stock.price, profit }));
+      dispatch(addTip(tipAfterSell(symbol, qty, stock.price, avg)));
+      showToast("Sold " + qty + " " + symbol + " · " + (profit >= 0 ? "profit " : "loss ") + money(Math.abs(profit)), profit >= 0 ? "gain" : "loss");
     }
-  }
-
-  function handleBuy() {
-    if (cost > cash) {
-      setNote("Not enough cash for this order.");
-      return;
-    }
-    dispatch(buy({ symbol: symbol, qty: qty, price: stock.price }));
-    dispatch(addTip(tipAfterBuy(symbol, qty, stock.price, cash)));
     dispatch(completeStep("trade"));
-    setNote("Bought " + qty + " " + symbol + " at " + money(stock.price) + ".");
-  }
-
-  function handleSell() {
-    if (qty > owned) {
-      setNote("You only own " + owned + " " + symbol + ".");
-      return;
-    }
-    const avg = holdings[symbol].avg;
-    dispatch(sell({ symbol: symbol, qty: qty, price: stock.price }));
-    dispatch(addTip(tipAfterSell(symbol, qty, stock.price, avg)));
-    dispatch(completeStep("trade"));
-    setNote("Sold " + qty + " " + symbol + " at " + money(stock.price) + ".");
+    setNote("");
   }
 
   return (
     <section className="trade-card">
       <div className="trade-head">
-        <div>
-          <h2>{symbol}</h2>
-          <span className="trade-name">{stock.name}</span>
+        <div className="trade-id">
+          <span className="trade-logo" aria-hidden="true">{symbol.slice(0, 2)}</span>
+          <div>
+            <h2>{stock.name}</h2>
+            <span className="trade-name">{symbol}{stock.exchange ? " · " + stock.exchange : ""}</span>
+          </div>
         </div>
         <div className="trade-quote">
           <span className="trade-price">{money(stock.price)}</span>
-          <PriceChange value={stock.change} />
-          <span className="price-source">{stock.isLive ? "Market price" : "Sample price"}</span>
+          <span className="trade-change">
+            <PriceChange value={stock.change} />
+            <span className="price-source">{stock.isLive ? "Market price" : "Sample price"}</span>
+          </span>
         </div>
       </div>
 
       <StockChart symbol={symbol} />
 
-      <div className="order-strip">
+      <div className="order-panel">
+        <div className="side-switch" role="radiogroup" aria-label="Order side">
+          <button type="button" role="radio" aria-checked={side === "BUY"} className={side === "BUY" ? "is-buy is-active" : "is-buy"} onClick={() => setSide("BUY")}>Buy</button>
+          <button type="button" role="radio" aria-checked={side === "SELL"} className={side === "SELL" ? "is-sell is-active" : "is-sell"} onClick={() => setSide("SELL")}>Sell</button>
+        </div>
+
         <div className="qty-stepper">
-          <span className="order-label" id="qty-label">Quantity</span>
-          <button type="button" aria-label="One less" onClick={lessQty}>−</button>
-          <input type="number" min="1" aria-labelledby="qty-label" value={qty} onChange={handleQty} />
-          <button type="button" aria-label="One more" onClick={() => setQty(qty + 1)}>+</button>
+          <span className="order-label" id="qty-label">Shares</span>
+          <div className="qty-box">
+            <button type="button" aria-label="One less" onClick={() => qty > 1 && setQty(qty - 1)}>−</button>
+            <input type="number" min="1" inputMode="numeric" aria-labelledby="qty-label" value={qty} onChange={handleQty} />
+            <button type="button" aria-label="One more" onClick={() => setQty(qty + 1)}>+</button>
+          </div>
         </div>
 
         <div className="order-cost">
-          <span className="order-label">Cost</span>
-          <strong>{money(cost)}</strong>
+          <span className="order-label">{side === "BUY" ? "You pay" : "You get"}</span>
+          <strong>{money(total)}</strong>
         </div>
 
-        <div className="buy-sell">
-          <button type="button" className="btn-buy" onClick={handleBuy}>Buy</button>
-          <button type="button" className="btn-sell" onClick={handleSell}>Sell</button>
-        </div>
+        <button type="button" className={side === "BUY" ? "btn-order is-buy" : "btn-order is-sell"} onClick={placeOrder}>
+          {side === "BUY" ? "Buy" : "Sell"} {qty} {symbol}
+        </button>
       </div>
 
       <p className="order-meta">
         You own <strong>{owned}</strong> {symbol} · Cash <strong>{money(cash)}</strong>
         <TermHelp term="buying power" />
-        {note && <span className="order-note" role="status">{note}</span>}
+        {note && <span className="order-note" role="alert">{note}</span>}
       </p>
     </section>
   );

@@ -16,8 +16,16 @@ import Watchlist from "../components/dashboard/Watchlist.jsx";
 import TradeCard from "../components/dashboard/TradeCard.jsx";
 import Portfolio from "../components/dashboard/Portfolio.jsx";
 import StockTable from "../components/dashboard/StockTable.jsx";
+import OrderHistory from "../components/dashboard/OrderHistory.jsx";
 import CoachPanel from "../components/dashboard/CoachPanel.jsx";
 import "../styles/dashboardpage.css";
+
+// Tabs under the trade card.
+const lowerTabs = [
+  { id: "portfolio", label: "Portfolio" },
+  { id: "orders", label: "Orders" },
+  { id: "explore", label: "Explore stocks" },
+];
 
 // Tabs in the bottom bar on phones.
 const mobileTabs = [
@@ -71,8 +79,11 @@ export default function Dashboard() {
 
   function openMobileTab(id) {
     setMobileTab(id);
-    if (id === "portfolio" || id === "explore") {
-      setLowerTab(id);
+    if (id === "portfolio") {
+      setLowerTab(lowerTab === "orders" ? "orders" : "portfolio");
+    }
+    if (id === "explore") {
+      setLowerTab("explore");
     }
     if (id === "coach") {
       setSeenMessages(messageCount);
@@ -108,28 +119,24 @@ export default function Dashboard() {
           </div>
 
           <section className={mobileClass("dash-tabs", ["portfolio", "explore"])}>
-            <div className="tab-list" role="tablist" aria-label="Portfolio and stocks">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={lowerTab === "portfolio"}
-                className={lowerTab === "portfolio" ? "tab is-active" : "tab"}
-                onClick={() => setLowerTab("portfolio")}
-              >
-                Your portfolio
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={lowerTab === "explore"}
-                className={lowerTab === "explore" ? "tab is-active" : "tab"}
-                onClick={() => setLowerTab("explore")}
-              >
-                Explore stocks
-              </button>
+            <div className="tab-list" role="tablist" aria-label="Portfolio, orders and stocks">
+              {lowerTabs.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={lowerTab === t.id}
+                  className={lowerTab === t.id ? "tab is-active" : "tab"}
+                  onClick={() => setLowerTab(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
             </div>
             <div role="tabpanel">
-              {lowerTab === "portfolio" ? <Portfolio onPick={pickStock} /> : <StockTable onPick={pickStock} />}
+              {lowerTab === "portfolio" && <Portfolio onPick={pickStock} />}
+              {lowerTab === "orders" && <OrderHistory onPick={pickStock} />}
+              {lowerTab === "explore" && <StockTable onPick={pickStock} />}
             </div>
           </section>
         </div>

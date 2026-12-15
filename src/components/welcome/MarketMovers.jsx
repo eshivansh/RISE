@@ -1,48 +1,60 @@
 /**
  * File: src/components/welcome/MarketMovers.jsx
- * Top gainers and losers; click opens the stock on the Dashboard.
+ * Sample stocks sorted into tabs (top gainers, top losers, all). A row opens that stock on the Trade page.
  * Used by: pages/Welcome.jsx
  */
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { stocks } from "../../data/stocks.js";
-import { money } from "../../utils/format.js";
-import PriceChange from "../ui/PriceChange.jsx";
+import { money, percent } from "../../utils/format.js";
+
+const TABS = [
+  { id: "gainers", label: "Top gainers" },
+  { id: "losers", label: "Top losers" },
+  { id: "all", label: "All" },
+];
 
 export default function MarketMovers() {
   const navigate = useNavigate();
+  const [tab, setTab] = useState("gainers");
 
-  // Router state tells the Dashboard which stock to open.
-  function openStock(symbol) {
-    navigate("/dashboard", { state: { symbol: symbol } });
-  }
+  // Sorting only when the tab changes, not on every render.
+  const rows = useMemo(() => {
+    if (tab === "gainers") return stocks.filter((s) => s.change >= 0).sort((a, b) => b.change - a.change).slice(0, 6);
+    if (tab === "losers") return stocks.filter((s) => s.change < 0).sort((a, b) => a.change - b.change).slice(0, 6);
+    return stocks;
+  }, [tab]);
 
   return (
-    <div className="welcome-panel">
-      <div className="panel-header">
-        <h2 className="panel-title">Market Movers</h2>
-        <button type="button" className="btn-open-trading" onClick={() => navigate("/dashboard")}>
-          Open Trading
-        </button>
-      </div>
-      <div className="movers-list">
-        {stocks.map((s) => (
-          <button
-            type="button"
-            className="mover-row"
-            key={s.symbol}
-            onClick={() => openStock(s.symbol)}
-          >
-            <div className="mover-info">
-              <span className="mover-sym">{s.symbol}</span>
-              <span className="mover-name">{s.name}</span>
-            </div>
-            <div className="mover-prices">
-              <span className="mover-price">{money(s.price)}</span>
-              <PriceChange value={s.change} />
-            </div>
-          </button>
+    <section className="wl-panel wl-movers">
+      <header className="wl-panel-head">
+        <h3>Market movers</h3>
+        <div className="wl-tabs" role="tablist" aria-label="Market movers">
+          {TABS.map((t) => (
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={tab === t.id ? "wl-tab is-active" : "wl-tab"} onClick={() => setTab(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </header>
+      <p className="wl-note">Sample prices for practice, not live quotes.</p>
+      <ul className="wl-rows">
+        {rows.map((s) => (
+          <li key={s.symbol}>
+            <button type="button" className="wl-row" onClick={() => navigate("/dashboard", { state: { symbol: s.symbol } })}>
+              <span className="wl-logo" aria-hidden="true">{s.symbol.slice(0, 2)}</span>
+              <span className="wl-row-name">
+                <strong>{s.name}</strong>
+                <span>{s.symbol} · {s.exchange}</span>
+              </span>
+              <span className="wl-row-price">
+                <strong>{money(s.price)}</strong>
+                <span className={s.change < 0 ? "wl-chip is-down" : "wl-chip is-up"}>{percent(s.change)}</span>
+              </span>
+            </button>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

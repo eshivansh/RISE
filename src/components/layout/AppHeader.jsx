@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import AppNav from "./AppNav.jsx";
 import "../../styles/dashboardpage.css";
 import Logo from "../ui/Logo.jsx";
+import AccountMenu from "./AccountMenu.jsx";
 
 export default function AppHeader({ title }) {
   return (
@@ -21,6 +22,7 @@ export default function AppHeader({ title }) {
 
         <div className="header-actions">
           <AppNav />
+          <AccountMenu />
         </div>
       </div>
     </header>

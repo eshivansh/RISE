@@ -1,25 +1,26 @@
 /**
  * File: src/components/welcome/MyWatchlist.jsx
- * Short watchlist on the Welcome page; click opens the Dashboard.
+ * Your watchlist with prices; a row opens the stock on the Trade page.
  * Used by: pages/Welcome.jsx
  */
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useStock from "../../hooks/useStock.js";
 import { money } from "../../utils/format.js";
 
 function WatchlistRow({ symbol, onOpen }) {
   const stock = useStock(symbol);
   return (
-    <button type="button" className="watchlist-row" onClick={() => onOpen(symbol)}>
-      <div className="watchlist-info">
-        <span className="watchlist-sym">{stock.symbol}</span>
-        <span className="watchlist-name">{stock.name}</span>
-      </div>
-      <div className="watchlist-prices">
-        <span className="watchlist-price">{money(stock.price)}</span>
-      </div>
-    </button>
+    <li>
+      <button type="button" className="wl-row is-compact" onClick={() => onOpen(symbol)}>
+        <span className="wl-logo" aria-hidden="true">{stock.symbol.slice(0, 2)}</span>
+        <span className="wl-row-name">
+          <strong>{stock.symbol}</strong>
+          <span>{stock.name}</span>
+        </span>
+        <span className="wl-row-price"><strong>{money(stock.price)}</strong></span>
+      </button>
+    </li>
   );
 }
 
@@ -28,23 +29,24 @@ export default function MyWatchlist() {
   const navigate = useNavigate();
 
   function openStock(symbol) {
-    navigate("/dashboard", { state: { symbol: symbol } });
+    navigate("/dashboard", { state: { symbol } });
   }
 
   return (
-    <div className="welcome-panel">
-      <div className="panel-header">
-        <h2 className="panel-title">My Watchlist</h2>
-      </div>
+    <section className="wl-panel">
+      <header className="wl-panel-head">
+        <h3>Watchlist</h3>
+        <Link to="/dashboard" className="wl-link">Edit</Link>
+      </header>
       {symbols.length === 0 ? (
-        <p className="empty-message">Your watchlist is empty. Add stocks on the Dashboard.</p>
+        <p className="wl-empty">No stocks yet. Add some from the Trade page.</p>
       ) : (
-        <div className="watchlist-list">
+        <ul className="wl-rows">
           {symbols.map((sym) => (
             <WatchlistRow key={sym} symbol={sym} onOpen={openStock} />
           ))}
-        </div>
+        </ul>
       )}
-    </div>
+    </section>
   );
 }

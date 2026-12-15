@@ -47,7 +47,7 @@
     justify-self: end;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 10px;
 }
 
 .dash-page .search-wrap {
@@ -158,6 +158,17 @@ button.search-result:focus-visible {
 .risk-link:hover,
 .header-back:hover {
     text-decoration: underline;
+}
+
+/* Every panel on this page sits on a white card with a hairline ring. */
+.watchlist-panel {
+    padding: 14px;
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.lesson-bar, .trade-card, .dash-tabs, .coach, .watchlist-panel {
+    box-shadow: var(--ring);
 }
 
 /* --- Page grid: watchlist | trade | coach ---------------------- */
@@ -373,22 +384,42 @@ button.search-result:focus-visible {
 /* --- Trade card ------------------------------------------------ */
 
 .trade-card {
+    padding: 22px;
     border-radius: var(--radius);
     background: var(--surface);
-    overflow: hidden;
 }
 
 .trade-head {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 16px;
+}
+
+.trade-id {
+    display: flex;
+    align-items: center;
     gap: 12px;
-    padding: 18px 20px 14px;
+    min-width: 0;
+}
+
+.trade-logo {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--surface2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 600;
 }
 
 .trade-head h2 {
-    font-size: 26px !important;
+    font-size: 20px !important;
+    font-weight: 500;
 }
 
 .trade-name {
@@ -397,39 +428,70 @@ button.search-result:focus-visible {
 }
 
 .trade-quote {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-weight: 700;
+    display: grid;
+    justify-items: end;
 }
 
 .trade-price {
-    font-size: 30px;
-    font-weight: 800;
-    color: var(--text);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.trade-change {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
 }
 
 .price-source {
     color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 12px;
 }
 
-/* The TradingView script injects its own style with a small height, so ours must win. */
 .trade-card .stock-chart {
-    width: 100%;
+    /* !important: the TradingView script writes height: 100% inline on this box */
     height: 380px !important;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Order panel: Buy/Sell switch, shares, total, one action button */
+.order-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px 24px;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: var(--radius-md);
     background: var(--surface2);
 }
 
-.order-strip {
+.side-switch {
     display: flex;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 16px 24px;
-    padding: 16px 20px 6px;
+    padding: 3px;
+    border-radius: var(--pill);
+    background: var(--surface);
+    box-shadow: var(--ring);
 }
+
+.side-switch button {
+    min-width: 72px;
+    min-height: 38px;
+    border: 0;
+    border-radius: var(--pill);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.side-switch .is-buy.is-active { background: var(--gain); color: #ffffff; }
+.side-switch .is-sell.is-active { background: var(--loss); color: #ffffff; }
 
 .order-label {
     display: block;
@@ -438,93 +500,81 @@ button.search-result:focus-visible {
     font-size: 12px;
 }
 
-.qty-stepper {
-    display: grid;
-    grid-template-columns: 36px 64px 36px;
-    grid-template-rows: auto 38px;
+.qty-box {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: var(--ring);
 }
 
-.qty-stepper .order-label {
-    grid-column: 1 / -1;
-}
-
-.qty-stepper button,
-.qty-stepper input {
-    height: 38px;
-    border: 1px solid var(--line);
-    background: var(--surface2);
+.qty-box button {
+    width: 38px;
+    height: 40px;
+    border: 0;
+    background: transparent;
     color: var(--text);
-    font: inherit;
-    text-align: center;
-}
-
-.qty-stepper button {
     font-size: 18px;
     cursor: pointer;
 }
 
-.qty-stepper button:first-of-type {
-    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-}
+.qty-box button:hover { background: var(--surface2); }
 
-.qty-stepper button:last-of-type {
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.qty-stepper input {
-    border-left: 0;
-    border-right: 0;
+.qty-box input {
+    width: 64px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    text-align: center;
     -moz-appearance: textfield;
 }
 
-.qty-stepper input::-webkit-inner-spin-button,
-.qty-stepper input::-webkit-outer-spin-button {
+.qty-box input::-webkit-outer-spin-button,
+.qty-box input::-webkit-inner-spin-button {
     -webkit-appearance: none;
+    margin: 0;
+}
+
+.order-cost {
+    flex: 1;
+    min-width: 110px;
 }
 
 .order-cost strong {
-    display: block;
-    height: 38px;
-    line-height: 38px;
-    font-size: 18px;
-    color: var(--text);
+    font-size: 22px;
+    font-weight: 500;
 }
 
-.buy-sell {
-    margin-left: auto;
-    display: flex;
-    gap: 10px;
-}
-
-.btn-buy,
-.btn-sell {
-    min-width: 96px;
-    height: 42px;
+.btn-order {
+    min-width: 160px;
+    min-height: 44px;
+    padding: 0 22px;
     border: 0;
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
+    color: #ffffff;
     font: inherit;
-    font-weight: 800;
-    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease;
 }
 
-.btn-buy { background: var(--gain); color: #ffffff; }
-.btn-sell { background: var(--loss); color: #ffffff; }
-
-.btn-buy:hover,
-.btn-sell:hover { opacity: 0.9; }
-
-.btn-buy:active,
-.btn-sell:active { transform: translateY(1px); }
+.btn-order.is-buy { background: var(--gain); }
+.btn-order.is-sell { background: var(--loss); }
+.btn-order:hover { filter: brightness(1.06); }
+.btn-order:active { transform: translateY(1px); }
 
 .order-meta {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
-    padding: 6px 20px 18px;
+    margin-top: 12px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .order-meta strong {
@@ -533,10 +583,35 @@ button.search-result:focus-visible {
 
 .order-note {
     flex-basis: 100%;
-    color: var(--text);
+    color: var(--loss);
 }
 
-/* --- Term help "?" -------------------------------------------- */
+/* Orders tab */
+.orders {
+    padding: 18px 20px 8px;
+}
+
+.orders-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-bottom: 12px;
+}
+
+.orders-realised {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.orders-realised strong {
+    margin-left: 6px;
+    font-weight: 500;
+}
+
+.orders-bar .btn-quiet {
+    margin-left: auto;
+}
 
 .term-help {
     width: 18px;
@@ -1151,14 +1226,20 @@ button.search-result:focus-visible {
         height: 280px !important;
     }
 
-    .buy-sell {
-        margin-left: 0;
+    .side-switch {
         width: 100%;
     }
 
-    .btn-buy,
-    .btn-sell {
+    .side-switch button {
         flex: 1;
+    }
+
+    .btn-order {
+        width: 100%;
+    }
+
+    .trade-quote {
+        justify-items: start;
     }
 
     .table-filters {
@@ -1205,7 +1286,8 @@ button.search-result:focus-visible {
     }
 
     .mobile-tab.is-active {
-        color: var(--cyan);
+        color: var(--text);
+        font-weight: 500;
     }
 
     /* Real state: the coach has a message you have not seen yet. */

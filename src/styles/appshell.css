@@ -96,3 +96,116 @@
         display: none;
     }
 }
+
+/* --- Account menu (header avatar + dropdown) --------------------------- */
+
+.acct {
+    position: relative;
+}
+
+.acct-button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.acct-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1100;
+    width: 240px;
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--ring-strong);
+}
+
+.acct-who {
+    display: grid;
+    padding: 10px 10px 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
+}
+
+.acct-who span {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 13px;
+    text-overflow: ellipsis;
+}
+
+.acct-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.acct-item:hover {
+    background: var(--surface2);
+}
+
+/* --- Whole-page states: loading and crash ------------------------------- */
+
+.page-state {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    min-height: 60vh;
+    padding: 24px;
+    text-align: center;
+}
+
+.page-state h1 {
+    font-size: 28px;
+}
+
+.page-state p {
+    max-width: 44ch;
+    color: var(--muted);
+}
+
+.page-state-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.page-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--surface3);
+    border-top-color: var(--text);
+    border-radius: 50%;
+    animation: page-spin 0.8s linear infinite;
+}
+
+@keyframes page-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Small phones: logo without the name, tighter page links, so the avatar always fits. */
+@media (max-width: 520px) {
+    .app-header .brand-title { display: none; }
+    .appnav-link { padding: 6px 9px; }
+    .app-header .header-actions { gap: 6px; }
+    .acct-button { width: 32px; height: 32px; }
+}

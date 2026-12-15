@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import SymbolSearch from "./SymbolSearch.jsx";
 import AppNav from "../layout/AppNav.jsx";
 import Logo from "../ui/Logo.jsx";
+import AccountMenu from "../layout/AccountMenu.jsx";
 
 export default function DashHeader({ onPick, onRiskInfo }) {
   return (
@@ -25,6 +26,7 @@ export default function DashHeader({ onPick, onRiskInfo }) {
             <span className="appnav-label">Risk info</span>
           </button>
           <AppNav />
+          <AccountMenu />
         </div>
       </div>
     </header>

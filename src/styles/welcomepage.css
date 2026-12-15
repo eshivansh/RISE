@@ -1,239 +1,304 @@
-.welcome-page {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+/* Welcome (home after login). White panels on the warm ground, Groww-style rows with
+   logo chips and green/red change pills, grainy gradient tip cards. Classes start with "wl-". */
+
+.wl-main {
+    display: grid;
+    gap: 24px;
+    max-width: 1200px;
 }
 
-.welcome-hero {
+/* Greeting */
+.wl-hero {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+}
+
+.wl-date {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.wl-title {
+    margin-top: 4px;
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.wl-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
-.welcome-title {
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.5px;
-}
-
-.welcome-subtitle {
+/* Scoreboard */
+.wl-verdict {
+    margin-bottom: 12px;
     color: var(--muted);
-    font-size: 15px;
 }
 
-.welcome-stats {
+.wl-score-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
 }
 
-.welcome-panel {
+.wl-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px;
+    border-radius: var(--radius);
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    box-shadow: var(--ring);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.panel-header {
+.wl-card:hover {
+    box-shadow: var(--ring-strong);
+    transform: translateY(-2px);
+}
+
+.wl-card-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.panel-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.btn-open-trading {
-    background: var(--cyan);
-    color: #ffffff;
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.btn-open-trading:hover {
-    opacity: 0.9;
-}
-
-.movers-list {
-    display: flex;
-    flex-direction: column;
     gap: 10px;
+    margin-bottom: 10px;
+    font-weight: 500;
 }
 
-.mover-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+.wl-card-head .orb { box-shadow: none; }
+
+.wl-pill {
+    margin-left: auto;
+    padding: 3px 10px;
+    border-radius: var(--pill);
     background: var(--surface2);
-    cursor: pointer;
-    transition: 0.2s ease;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
 }
 
-.mover-row:hover {
-    background: var(--surface3);
-    border-color: var(--muted);
+.wl-pill.is-on {
+    background: var(--gain-soft);
+    color: var(--gain);
 }
 
-.mover-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.wl-big {
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
 }
 
-.mover-sym {
-    font-weight: 700;
-    color: var(--text);
-    font-size: 14px;
-}
-
-.mover-name {
+.wl-meta {
     color: var(--muted);
     font-size: 13px;
 }
 
-.mover-prices {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.mover-price {
-    font-weight: 600;
-    color: var(--text);
-    font-size: 14px;
-}
-
-.watchlist-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.watchlist-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+.wl-bar {
+    height: 6px;
+    margin: 6px 0 2px;
+    border-radius: var(--pill);
     background: var(--surface2);
-    cursor: pointer;
-    transition: 0.2s ease;
+    overflow: hidden;
 }
 
-.watchlist-row:hover {
-    background: var(--surface3);
-    border-color: var(--muted);
+.wl-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--coach);
+    background: var(--grad-coach);
 }
 
-.watchlist-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.watchlist-sym {
-    font-weight: 700;
-    color: var(--text);
-    font-size: 14px;
-}
-
-.watchlist-name {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.watchlist-prices {
-    display: flex;
-    align-items: center;
-}
-
-.watchlist-price {
-    font-weight: 600;
-    color: var(--text);
-    font-size: 14px;
-}
-
-.empty-message {
-    color: var(--muted);
-    font-size: 14px;
-    padding: 16px 0;
-}
-
-.welcome-grid {
+/* Main grid */
+.wl-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     align-items: start;
+    gap: 16px;
 }
 
-.tips-list {
+.wl-side {
+    display: grid;
+    gap: 16px;
+}
+
+.wl-panel {
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--ring);
+}
+
+.wl-panel-head {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
 }
 
-.tip-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--surface2);
+.wl-panel-head h3 {
+    font-size: 17px;
 }
 
-.tip-card i {
-    font-size: 20px;
-    color: var(--cyan);
-    margin-top: 2px;
-}
-
-.tip-content {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.tip-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.tip-text {
-    font-size: 13px;
+.wl-count, .wl-note, .wl-empty {
     color: var(--muted);
-    line-height: 1.4;
+    font-size: 13px;
 }
 
-.welcome-column {
+.wl-link {
+    color: var(--focus);
+    font-size: 14px;
+}
+
+
+
+
+
+
+
+/* Rows */
+.wl-rows {
+    list-style: none;
+}
+
+.wl-rows li + li {
+    border-top: 1px solid var(--line);
+}
+
+.wl-row {
     display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-/* Rows are buttons so they work with the keyboard too */
-.mover-row,
-.watchlist-row {
+    align-items: center;
+    gap: 12px;
     width: 100%;
+    padding: 12px 6px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
     color: inherit;
     font: inherit;
     text-align: left;
+    cursor: pointer;
+}
+
+.wl-row:hover {
+    background: var(--surface2);
+}
+
+.wl-row.is-compact {
+    padding: 9px 6px;
+}
+
+.wl-logo {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--surface2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.wl-row-name {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.wl-row-name strong {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wl-row-name span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.wl-row-price {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+}
+
+.wl-row-price strong {
+    font-weight: 500;
+}
+
+
+
+
+
+
+/* Missions */
+.wl-missions {
+    list-style: none;
+    display: grid;
+    gap: 4px;
+}
+
+.wl-mission {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.wl-mission:hover { background: var(--surface2); }
+.wl-mission i { color: var(--faint); }
+.wl-mission.is-done i { color: var(--gain); }
+.wl-mission.is-done span:first-of-type { color: var(--muted); text-decoration: line-through; }
+
+.wl-xp {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Tips */
+.wl-tips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.wl-tip {
+    min-height: 180px;
+    padding: 24px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+}
+
+.wl-tip h3 {
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.wl-tip p {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+    .wl-score-grid, .wl-tips { grid-template-columns: 1fr; }
+    .wl-grid { grid-template-columns: 1fr; }
 }
