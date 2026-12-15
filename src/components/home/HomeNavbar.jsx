@@ -8,10 +8,11 @@ import Logo from "../ui/Logo.jsx";
 
 export default function HomeNavbar() {
   return (
-    <header className="hm-nav">
-      <div className="hm-nav-inner">
+    <header className="site-header">
+      <div className="site-header-inner">
         <Link to="/" className="brand">
-          <Logo />
+          <Logo showName={false} />
+          <span className="brand-title">RISE</span>
         </Link>
         <nav className="hm-nav-links" aria-label="Page sections">
           <a href="#features">Features</a>

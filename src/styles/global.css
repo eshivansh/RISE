@@ -59,6 +59,9 @@
 
     /* Shape and depth */
     --radius: 16px;
+    /* One page width for the whole app; the side gap grows with the screen. */
+    --page-max: 1600px;
+    --page-pad: clamp(16px, 3vw, 48px);
     --radius-md: 12px;
     --radius-sm: 8px;
     --pill: 9999px;
@@ -150,7 +153,8 @@ html {
 
 html, body {
     width: 100%;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden turns body into a scroll box and breaks the sticky header */
+    overflow-x: clip;
     scroll-behavior: smooth;
 }
 
@@ -187,7 +191,8 @@ h1 { font-size: 44px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.
 h2 { font-size: 22px; }
 h3 { font-size: 17px; }
 
-.header-blur {
+/* The one top bar every page uses (Home, Login, app pages): same height, width and stickiness. */
+.site-header {
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -196,7 +201,21 @@ h3 { font-size: 17px; }
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
-    padding: 4px 24px;
+}
+
+.site-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: var(--page-max);
+    min-height: 64px;
+    margin: 0 auto;
+    padding: 0 var(--page-pad);
+}
+
+.site-header-end {
+    margin-left: auto;
 }
 
 /* --- Brand -------------------------------------------------------- */

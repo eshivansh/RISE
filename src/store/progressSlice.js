@@ -13,6 +13,7 @@ export const missions = [
   { id: "trade", title: "Make one practice trade", xp: 30 },
   { id: "coach", title: "Ask the coach a question", xp: 20 },
   { id: "backtest", title: "Run a bot backtest", xp: 30 },
+  { id: "arena", title: "Finish a round in the Arena", xp: 40 },
 ];
 
 export const XP_PER_LEVEL = 100;

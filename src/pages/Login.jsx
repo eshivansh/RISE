@@ -31,12 +31,14 @@ export default function Login() {
 
   return (
     <div className="loginPage">
-      <header className="header">
-        <Link to="/" className="logo">
-          <Logo showName={false} />
-          <span>RISE</span>
-        </Link>
-        <Link to="/" className="backLink">Back to Home</Link>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link to="/" className="brand">
+            <Logo showName={false} />
+            <span className="brand-title">RISE</span>
+          </Link>
+          <Link to="/" className="btn btn-secondary site-header-end">Back to home</Link>
+        </div>
       </header>
 
       <main>

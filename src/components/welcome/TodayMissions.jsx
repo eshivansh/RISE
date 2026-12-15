@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { missions } from "../../store/progressSlice.js";
 
-const where = { visit: "/welcome", trade: "/dashboard", coach: "/dashboard", backtest: "/bot" };
+const where = { visit: "/welcome", trade: "/dashboard", coach: "/dashboard", backtest: "/bot", arena: "/arena" };
 
 export default function TodayMissions() {
   const done = useSelector((state) => state.progress.today.done);

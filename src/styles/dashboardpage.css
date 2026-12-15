@@ -26,9 +26,6 @@
 
 /* Three columns of equal side width keep the search in the page centre */
 .header-container {
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 8px 18px;
     display: grid;
     grid-template-columns: 1fr minmax(0, 640px) 1fr;
     align-items: center;
@@ -176,9 +173,9 @@ button.search-result:focus-visible {
 .dash-grid {
     flex: 1;
     width: 100%;
-    max-width: 1500px;
+    max-width: var(--page-max);
     margin: 0 auto;
-    padding: 20px 18px;
+    padding: 20px var(--page-pad);
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr) 380px;
     grid-template-areas: "watch center coach";

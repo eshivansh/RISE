@@ -11,8 +11,8 @@ import AccountMenu from "./AccountMenu.jsx";
 
 export default function AppHeader({ title }) {
   return (
-    <header className="app-header header-blur">
-      <div className="header-container">
+    <header className="site-header">
+      <div className="site-header-inner header-container">
         <Link to="/" className="brand">
           <Logo showName={false} />
           <span className="brand-title">RISE</span>

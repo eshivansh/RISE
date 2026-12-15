@@ -1,20 +1,26 @@
 /**
  * File: src/pages/Arena.jsx
- * Arena: you and the bot side by side on the same stocks, with the coach reviewing both. (Being built.)
+ * Route /arena. You against the bot on the same past prices: start screen, round in progress, then the coach's review.
  * Used by: App.jsx
  */
+import { useSelector } from "react-redux";
 import AppHeader from "../components/layout/AppHeader.jsx";
+import ArenaStart from "../components/arena/ArenaStart.jsx";
+import ArenaGame from "../components/arena/ArenaGame.jsx";
+import ArenaReview from "../components/arena/ArenaReview.jsx";
+import "../styles/arena.css";
 
 export default function Arena() {
+  const game = useSelector((state) => state.arena.game);
+
+  let body = <ArenaStart />;
+  if (game && game.finished) body = <ArenaReview game={game} />;
+  else if (game) body = <ArenaGame game={game} />;
+
   return (
-    <div className="appshell-page">
+    <div className="app-shell">
       <AppHeader title="Arena" />
-      <main className="appshell-main">
-        <section className="appshell-todo">
-          <h2>Arena is being built</h2>
-          <p>You and the bot will trade side by side here, and the coach will review both.</p>
-        </section>
-      </main>
+      <main className="ar-page">{body}</main>
     </div>
   );
 }

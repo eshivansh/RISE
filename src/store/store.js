@@ -13,6 +13,7 @@ import botReducer from "./botSlice.js";
 import ordersReducer from "./ordersSlice.js";
 import progressReducer from "./progressSlice.js";
 import settingsReducer from "./settingsSlice.js";
+import arenaReducer from "./arenaSlice.js";
 
 function loadSavedState() {
   const saved = localStorage.getItem("rise_store");
@@ -28,6 +29,7 @@ function loadSavedState() {
   if (state.bot) {
     state.bot.running = false;
     state.bot.checking = false;
+    if (state.arena) state.arena.loading = false;
   }
   return state;
 }
@@ -43,6 +45,7 @@ export const store = configureStore({
     orders: ordersReducer,
     progress: progressReducer,
     settings: settingsReducer,
+    arena: arenaReducer,
   },
   preloadedState: loadSavedState(),
 });
