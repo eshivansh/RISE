@@ -40,3 +40,22 @@ describe("runBacktest", () => {
     expect(result.trades.some((t) => t.reason.startsWith("Safety exit"))).toBe(true);
   });
 });
+
+describe("Kronos style", () => {
+  const kronos = { ...settings, strategy: "kronos", stopLossPct: 50, takeProfitPct: 50 };
+
+  it("buys on a forecast rise and sells on a forecast fall", () => {
+    const points = [
+      { date: "d0", close: 100, forecast: 0.5 },
+      { date: "d1", close: 101, forecast: 3 },
+      { date: "d2", close: 104, forecast: 1 },
+      { date: "d3", close: 106, forecast: -2.5 },
+    ];
+    const sides = runBacktest(points, kronos, 10000).trades.map((t) => t.side + "@" + t.date);
+    expect(sides).toEqual(["BUY@d1", "SELL@d3"]);
+  });
+
+  it("waits when a day has no forecast", () => {
+    expect(runBacktest(wave(40), kronos, 10000).trades).toHaveLength(0);
+  });
+});

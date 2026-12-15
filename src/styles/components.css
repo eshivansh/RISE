@@ -361,3 +361,21 @@
     .stock-price { justify-items: start; margin-left: 0; }
     .stock-chart-card .stock-chart { height: 320px !important; }
 }
+
+.kronos-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kronos-days li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}

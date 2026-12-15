@@ -52,7 +52,24 @@ function momentumRule(closes, i) {
   return hold(text + " Less than 5% either way, so Nova waits.");
 }
 
-export function decide(strategyId, closes, i) {
+function kronosRule(forecast) {
+  if (forecast === null || forecast === undefined) {
+    return hold("Kronos has no forecast for this stock today, so Nova waits.");
+  }
+  const text = "Kronos expects " + (forecast >= 0 ? "+" : "") + forecast.toFixed(1) + "% over the next week.";
+  if (forecast >= 2) {
+    return { action: "BUY", reason: text + " A clear rise, so Nova buys." };
+  }
+  if (forecast <= -2) {
+    return { action: "SELL", reason: text + " A clear fall, so Nova sells." };
+  }
+  return hold(text + " Less than 2% either way, so Nova waits.");
+}
+
+export function decide(strategyId, closes, i, forecast) {
+  if (strategyId === "kronos") {
+    return kronosRule(forecast);
+  }
   if (strategyId === "rsi") {
     return rsiRule(closes, i);
   }

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import AppHeader from "../components/layout/AppHeader.jsx";
 import StockChart from "../components/StockChart.jsx";
+import KronosForecast from "../components/stock/KronosForecast.jsx";
 import Panel from "../components/ui/Panel.jsx";
 import PriceChange from "../components/ui/PriceChange.jsx";
 import { StockLogo } from "../components/ui/StockRow.jsx";
@@ -63,6 +64,8 @@ export default function StockDetail() {
         <div className="card stock-chart-card">
           <StockChart symbol={symbol} />
         </div>
+
+        <KronosForecast symbol={symbol} />
 
         <div className="grid-2">
           <Panel title="Your position">

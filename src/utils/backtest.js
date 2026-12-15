@@ -16,7 +16,7 @@ export function runBacktest(points, settings, startCash) {
       decision = riskExit(price, avg, settings);
     }
     if (!decision) {
-      decision = decide(settings.strategy, closes, i);
+      decision = decide(settings.strategy, closes, i, points[i].forecast);
     }
 
     if (decision.action === "BUY" && qty === 0) {

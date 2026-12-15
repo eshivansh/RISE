@@ -37,7 +37,23 @@ export function sampleHistory(symbol, days = 100) {
   return points;
 }
 
+let kronos = null;
+
+export async function fetchKronos() {
+  if (!kronos) {
+    kronos = fetch("/kronos.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+  }
+  return kronos;
+}
+
 export async function fetchDailyHistory(symbol) {
+  const snapshot = await fetchKronos();
+  if (snapshot && snapshot.symbols[symbol]) {
+    return { points: snapshot.symbols[symbol].points, isSample: false, error: "", kronosOn: snapshot.madeOn };
+  }
+
   const cached = readCache(symbol);
   if (cached) {
     return { points: cached, isSample: false, error: "" };

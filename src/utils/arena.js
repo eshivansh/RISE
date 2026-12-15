@@ -46,7 +46,7 @@ export function botMove(game) {
   const price = closes[game.day];
   const bot = game.bot;
   let decision = bot.qty > 0 ? riskExit(price, bot.avg, game.settings) : null;
-  if (!decision) decision = decide(game.settings.strategy, closes, game.day);
+  if (!decision) decision = decide(game.settings.strategy, closes, game.day, game.points[game.day].forecast);
 
   if (decision.action === "BUY") {
     if (bot.qty > 0) return { side: "HOLD", qty: 0, reason: "Already holding. " + decision.reason };
