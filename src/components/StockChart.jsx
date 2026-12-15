@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { findStock } from "../data/stocks.js";
 
-// TradingView needs "EXCHANGE:SYMBOL", e.g. "NASDAQ:AAPL".
 function chartSymbol(symbol) {
   const stock = findStock(symbol);
   if (stock) {
@@ -29,7 +28,9 @@ export default function StockChart({ symbol }) {
       symbol: chartSymbol(symbol),
       interval: "D",
       timezone: "Asia/Kolkata",
-      theme: "dark",
+      theme: "light",
+      backgroundColor: "rgba(255, 255, 255, 1)",
+      gridColor: "rgba(0, 0, 0, 0.04)",
       style: "1",
       locale: "en",
       allow_symbol_change: false,

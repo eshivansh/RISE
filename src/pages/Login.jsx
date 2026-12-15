@@ -5,13 +5,13 @@ import "../styles/login.css";
 import AuthInfoPanel from "../components/auth/AuthInfoPanel.jsx";
 import LoginForm from "../components/auth/LoginForm.jsx";
 import SignupForm from "../components/auth/SignupForm.jsx";
+import Logo from "../components/ui/Logo.jsx";
 
 export default function Login() {
   const { user } = useAuth();
   const location = useLocation();
   const [tab, setTab] = useState("login");
 
-  // Signed in (or just logged in): go to the page the user wanted, or Welcome.
   if (user) {
     return <Navigate to={location.state?.from || "/welcome"} replace />;
   }
@@ -25,12 +25,14 @@ export default function Login() {
 
   return (
     <div className="loginPage">
-      <header className="header">
-        <Link to="/" className="logo">
-          <img src="/assets/image.png" alt="logo" />
-          <span>RISE</span>
-        </Link>
-        <Link to="/" className="backLink">Back to Home</Link>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link to="/" className="brand">
+            <Logo showName={false} />
+            <span className="brand-title">RISE</span>
+          </Link>
+          <Link to="/" className="btn btn-secondary site-header-end">Back to home</Link>
+        </div>
       </header>
 
       <main>

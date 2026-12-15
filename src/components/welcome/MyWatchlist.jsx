@@ -1,45 +1,28 @@
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useStock from "../../hooks/useStock.js";
-import { money } from "../../utils/format.js";
+import Panel from "../ui/Panel.jsx";
+import StockRow from "../ui/StockRow.jsx";
 
 function WatchlistRow({ symbol, onOpen }) {
   const stock = useStock(symbol);
-  return (
-    <button type="button" className="watchlist-row" onClick={() => onOpen(symbol)}>
-      <div className="watchlist-info">
-        <span className="watchlist-sym">{stock.symbol}</span>
-        <span className="watchlist-name">{stock.name}</span>
-      </div>
-      <div className="watchlist-prices">
-        <span className="watchlist-price">{money(stock.price)}</span>
-      </div>
-    </button>
-  );
+  return <StockRow symbol={symbol} title={symbol} subtitle={stock.name} price={stock.price} onOpen={onOpen} />;
 }
 
 export default function MyWatchlist() {
   const symbols = useSelector((state) => state.watchlist.symbols);
   const navigate = useNavigate();
-
-  function openStock(symbol) {
-    navigate("/dashboard", { state: { symbol: symbol } });
-  }
+  const open = (symbol) => navigate("/stock/" + symbol);
 
   return (
-    <div className="welcome-panel">
-      <div className="panel-header">
-        <h2 className="panel-title">My Watchlist</h2>
-      </div>
+    <Panel title="Watchlist" action={<Link to="/dashboard" className="text-link">Edit</Link>}>
       {symbols.length === 0 ? (
-        <p className="empty-message">Your watchlist is empty. Add stocks on the Dashboard.</p>
+        <p className="muted-sm">No stocks yet. Add some from the Trade page.</p>
       ) : (
-        <div className="watchlist-list">
-          {symbols.map((sym) => (
-            <WatchlistRow key={sym} symbol={sym} onOpen={openStock} />
-          ))}
-        </div>
+        <ul className="rows">
+          {symbols.map((s) => <WatchlistRow key={s} symbol={s} onOpen={open} />)}
+        </ul>
       )}
-    </div>
+    </Panel>
   );
 }

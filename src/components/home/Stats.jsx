@@ -1,11 +1,18 @@
+const stats = [
+  { value: "500K+", label: "Active traders" },
+  { value: "₹100 Cr", label: "Volume traded" },
+  { value: "99.9%", label: "Uptime" },
+];
+
 export default function Stats() {
   return (
-    <div className="numbers-section reveal">
-      <div className="numbers-inner">
-        <div className="num-box"><div className="num-val">500K+</div><div className="num-label">Active Traders</div></div>
-        <div className="num-box"><div className="num-val">₹100 Cr</div><div className="num-label">Volume Traded</div></div>
-        <div className="num-box"><div className="num-val">99.9%</div><div className="num-label">Uptime</div></div>
-      </div>
-    </div>
+    <section className="hm-stats reveal" aria-label="RISE in numbers">
+      {stats.map((s) => (
+        <div className="hm-stat" key={s.label}>
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </div>
+      ))}
+    </section>
   );
 }

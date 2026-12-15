@@ -1,7 +1,6 @@
 import { useSelector } from "react-redux";
 import { findStock } from "../data/stocks.js";
 
-// One stock with the best data we have: live price if fetched, else sample data.
 export default function useStock(symbol) {
   const quote = useSelector((state) => state.market.quotes[symbol]);
   const searchedName = useSelector((state) => state.market.names[symbol]);

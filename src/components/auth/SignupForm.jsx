@@ -8,6 +8,10 @@ import { reset } from "../../store/portfolioSlice.js";
 import { resetWatchlist } from "../../store/watchlistSlice.js";
 import { resetLesson } from "../../store/lessonSlice.js";
 import { clearChat } from "../../store/coachSlice.js";
+import { resetBot } from "../../store/botSlice.js";
+import { clearOrders } from "../../store/ordersSlice.js";
+import { resetProgress } from "../../store/progressSlice.js";
+import { resetSettings } from "../../store/settingsSlice.js";
 
 export default function SignupForm({ onSwitchTab }) {
   const { loginUser } = useAuth();
@@ -25,11 +29,14 @@ export default function SignupForm({ onSwitchTab }) {
     const found = validateSignup(form);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    // A new account starts with a fresh demo portfolio, watchlist, lesson and coach chat.
     dispatch(reset());
     dispatch(resetWatchlist());
     dispatch(resetLesson());
     dispatch(clearChat());
+    dispatch(resetBot());
+    dispatch(clearOrders());
+    dispatch(resetProgress());
+    dispatch(resetSettings());
     loginUser({ name: form.name.trim(), email: form.email.trim(), pass: form.pass });
   }
 

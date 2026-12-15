@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
 import SymbolSearch from "./SymbolSearch.jsx";
+import AppNav from "../layout/AppNav.jsx";
+import Logo from "../ui/Logo.jsx";
+import AccountMenu from "../layout/AccountMenu.jsx";
 
 export default function DashHeader({ onPick, onRiskInfo }) {
   return (
-    <header className="app-header header-blur">
-      <div className="header-container">
+    <header className="site-header">
+      <div className="site-header-inner header-container">
         <Link to="/" className="brand">
-          <img src="/assets/image.png" alt="logo" />
+          <Logo showName={false} />
           <span className="brand-title">RISE</span>
         </Link>
 
@@ -14,11 +17,11 @@ export default function DashHeader({ onPick, onRiskInfo }) {
 
         <div className="header-actions">
           <button type="button" className="risk-link" onClick={onRiskInfo}>
-            <i className="bi bi-exclamation-triangle"></i> Risk info
+            <i className="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            <span className="appnav-label">Risk info</span>
           </button>
-          <Link to="/welcome" className="header-back">
-            <i className="bi bi-grid-1x2"></i> Home
-          </Link>
+          <AppNav />
+          <AccountMenu />
         </div>
       </div>
     </header>

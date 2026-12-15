@@ -18,17 +18,14 @@ export default function StockTable({ onPick }) {
   const [page, setPage] = useState(1);
   const query = useDebounce(search).toLowerCase();
 
-  // 1. search by name or symbol
   let list = stocks.filter(
     (s) => s.name.toLowerCase().includes(query) || s.symbol.toLowerCase().includes(query)
   );
 
-  // 2. category
   if (category !== "All") {
     list = list.filter((s) => s.category === category);
   }
 
-  // 3. sort (slice() makes a copy, because sort() changes the array)
   if (sort === "high") {
     list = list.slice().sort((a, b) => b.price - a.price);
   }
@@ -42,7 +39,6 @@ export default function StockTable({ onPick }) {
     list = list.slice().sort((a, b) => a.change - b.change);
   }
 
-  // 4. one page
   let totalPages = Math.ceil(list.length / PAGE_SIZE);
   if (totalPages === 0) {
     totalPages = 1;
@@ -50,7 +46,6 @@ export default function StockTable({ onPick }) {
   const start = (page - 1) * PAGE_SIZE;
   const rows = list.slice(start, start + PAGE_SIZE);
 
-  // every filter change goes back to page 1
   function handleSearch(e) {
     setSearch(e.target.value);
     setPage(1);
@@ -113,7 +108,7 @@ export default function StockTable({ onPick }) {
                     aria-label={"Add " + s.symbol + " to watchlist"}
                     onClick={() => dispatch(addToWatchlist(s.symbol))}
                   >
-                    {watched.includes(s.symbol) ? "✓" : "+"}
+                    <i className={watched.includes(s.symbol) ? "bi bi-check2" : "bi bi-plus"} aria-hidden="true"></i>
                   </button>
                 </td>
               </tr>

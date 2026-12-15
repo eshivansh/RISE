@@ -86,7 +86,7 @@ export default function LoginForm({ onSwitchTab }) {
       </form>
 
       <div className="demo">
-        Demo login → <strong>demo@rise.com</strong> / <strong>demo1234</strong>
+        Demo login: <strong>demo@rise.com</strong> / <strong>demo1234</strong>
       </div>
 
       <SocialButtons />

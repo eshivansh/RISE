@@ -1,17 +1,21 @@
 import { features } from "../../data/homeContent.js";
 
+const LOOKS = ["is-nebula", "is-ember", "is-aurora", "is-deep", "is-aurora", "is-nebula"];
+
 export default function Features() {
   return (
-    <section className="services reveal">
-      <p className="section-label">Platform Features</p>
-      <h2 className="section-heading">Everything you need to <em>grow</em></h2>
-      <div className="box-container">
-        {features.map((f) => (
-          <div className="box" key={f.title}>
-            <i className={"bi " + f.icon}></i>
+    <section className="hm-section" id="features">
+      <div className="hm-section-head reveal">
+        <p className="hm-eyebrow">Platform features</p>
+        <h2 className="hm-h2">Everything you need to grow</h2>
+      </div>
+      <div className="hm-features">
+        {features.map((f, i) => (
+          <article className="hm-feature reveal" key={f.title}>
+            <span className={"hm-feature-icon galaxy " + LOOKS[i % LOOKS.length]}><i className={"bi " + f.icon} aria-hidden="true"></i></span>
             <h3>{f.title}</h3>
             <p>{f.text}</p>
-          </div>
+          </article>
         ))}
       </div>
     </section>

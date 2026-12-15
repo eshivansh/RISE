@@ -1,7 +1,5 @@
 import { money } from "../utils/format.js";
 
-// Short lessons the coach shows right after a trade. Written here, so no API call is needed.
-
 export function tipAfterBuy(symbol, qty, price, cashBefore) {
   const cost = qty * price;
   const share = (cost / cashBefore) * 100;

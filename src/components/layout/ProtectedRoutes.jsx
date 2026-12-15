@@ -1,10 +1,31 @@
-
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/useAuth.js";
+import { checkIn } from "../../store/progressSlice.js";
+import BotRunner from "../bot/BotRunner.jsx";
+import Onboarding from "./Onboarding.jsx";
 
 export default function ProtectedRoutes() {
-  const { user } = useAuth();
+  const { user, tourOpen } = useAuth();
   const location = useLocation();
+  const dispatch = useDispatch();
 
-  return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  useEffect(function () {
+    if (user) {
+      dispatch(checkIn());
+    }
+  }, [user, dispatch]);
+
+  if (!user) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+
+  return (
+    <>
+      <BotRunner />
+      <Outlet />
+      {tourOpen && <Onboarding />}
+    </>
+  );
 }

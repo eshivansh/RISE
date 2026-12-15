@@ -6,7 +6,6 @@ const portfolioSlice = createSlice({
   name: "portfolio",
   initialState: { cash: START_CASH, holdings: {} },
   reducers: {
-    // Redux Toolkit lets us "change" state directly; it makes a new copy for us.
     buy(state, action) {
       const { symbol, qty, price } = action.payload;
       const cost = qty * price;

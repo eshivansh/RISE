@@ -8,7 +8,6 @@ export default function usePortfolio() {
 
   const symbols = Object.keys(holdings);
 
-  // Value each position at the live price if we have one, else the sample or buy price.
   let invested = 0;
   for (const symbol of symbols) {
     let price = holdings[symbol].avg;

@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-// The four steps of today's lesson. Each one ticks when the learner really does it.
 export const lessonSteps = [
   { id: "pick", label: "Pick a stock" },
   { id: "term", label: "Learn a term" },

@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { CONFIG } from "../config.js";
-import { fetchQuote } from "../api/marketApi.js";
-import { setQuote } from "../store/marketSlice.js";
+import { loadQuote } from "../store/marketSlice.js";
 import { completeStep } from "../store/lessonSlice.js";
 import RiskModal from "../components/dashboard/RiskModal.jsx";
 import DashHeader from "../components/dashboard/DashHeader.jsx";
@@ -12,10 +11,17 @@ import Watchlist from "../components/dashboard/Watchlist.jsx";
 import TradeCard from "../components/dashboard/TradeCard.jsx";
 import Portfolio from "../components/dashboard/Portfolio.jsx";
 import StockTable from "../components/dashboard/StockTable.jsx";
+import OrderHistory from "../components/dashboard/OrderHistory.jsx";
+import Tabs from "../components/ui/Tabs.jsx";
 import CoachPanel from "../components/dashboard/CoachPanel.jsx";
 import "../styles/dashboardpage.css";
 
-// Tabs in the bottom bar on phones.
+const lowerTabs = [
+  { id: "portfolio", label: "Portfolio" },
+  { id: "orders", label: "Orders" },
+  { id: "explore", label: "Explore stocks" },
+];
+
 const mobileTabs = [
   { id: "trade", label: "Trade", icon: "bi-graph-up-arrow" },
   { id: "coach", label: "Coach", icon: "bi-mortarboard" },
@@ -29,28 +35,21 @@ export default function Dashboard() {
   const messageCount = useSelector((state) => state.coach.messages.length);
 
   const [picked, setPicked] = useState(location.state?.symbol || "AAPL");
-  const [showRisk, setShowRisk] = useState(localStorage.getItem("rise_risk_accepted") !== "true");
+  const riskAccepted = useSelector((state) => state.settings.riskAcceptedOn !== "");
+  const [showRisk, setShowRisk] = useState(!riskAccepted);
   const [lowerTab, setLowerTab] = useState("portfolio");
   const [mobileTab, setMobileTab] = useState("trade");
   const [seenMessages, setSeenMessages] = useState(messageCount);
 
-  // Live price for the selected stock now and every minute.
-  // Only one stock is refreshed to stay inside the free API limit.
   useEffect(function () {
     let retryTimer = null;
 
-    // The free API refuses two requests within about a second (e.g. right after a search),
-    // so an empty answer is tried once more shortly after.
     function refresh(canRetry) {
-      fetchQuote(picked)
-        .then(function (quote) {
-          if (quote) {
-            dispatch(setQuote({ symbol: picked, price: quote.price, change: quote.change }));
-          } else if (canRetry) {
-            retryTimer = setTimeout(() => refresh(false), 1500);
-          }
-        })
-        .catch(function () {});
+      dispatch(loadQuote(picked)).then(function (result) {
+        if (!result.payload && canRetry) {
+          retryTimer = setTimeout(() => refresh(false), 1500);
+        }
+      });
     }
 
     refresh(true);
@@ -70,15 +69,17 @@ export default function Dashboard() {
 
   function openMobileTab(id) {
     setMobileTab(id);
-    if (id === "portfolio" || id === "explore") {
-      setLowerTab(id);
+    if (id === "portfolio") {
+      setLowerTab(lowerTab === "orders" ? "orders" : "portfolio");
+    }
+    if (id === "explore") {
+      setLowerTab("explore");
     }
     if (id === "coach") {
       setSeenMessages(messageCount);
     }
   }
 
-  // On phones, only the section of the active bottom tab is shown.
   function mobileClass(base, ids) {
     return ids.includes(mobileTab) ? base + " is-mobile-active" : base;
   }
@@ -87,7 +88,7 @@ export default function Dashboard() {
 
   return (
     <div className="app-shell dash-page">
-      {showRisk && <RiskModal onAccept={() => setShowRisk(false)} />}
+      {showRisk && <RiskModal onClose={() => setShowRisk(false)} />}
 
       <DashHeader onPick={pickStock} onRiskInfo={() => setShowRisk(true)} />
 
@@ -102,33 +103,17 @@ export default function Dashboard() {
           </div>
 
           <div className={mobileClass("dash-trade", ["trade"])}>
-            {/* key: a new stock gives a fresh card, so quantity and note reset */}
             <TradeCard key={picked} symbol={picked} />
           </div>
 
           <section className={mobileClass("dash-tabs", ["portfolio", "explore"])}>
-            <div className="tab-list" role="tablist" aria-label="Portfolio and stocks">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={lowerTab === "portfolio"}
-                className={lowerTab === "portfolio" ? "tab is-active" : "tab"}
-                onClick={() => setLowerTab("portfolio")}
-              >
-                Your portfolio
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={lowerTab === "explore"}
-                className={lowerTab === "explore" ? "tab is-active" : "tab"}
-                onClick={() => setLowerTab("explore")}
-              >
-                Explore stocks
-              </button>
+            <div className="dash-tabs-head">
+              <Tabs tabs={lowerTabs} value={lowerTab} onChange={setLowerTab} label="Portfolio, orders and stocks" />
             </div>
             <div role="tabpanel">
-              {lowerTab === "portfolio" ? <Portfolio onPick={pickStock} /> : <StockTable onPick={pickStock} />}
+              {lowerTab === "portfolio" && <Portfolio onPick={pickStock} />}
+              {lowerTab === "orders" && <OrderHistory onPick={pickStock} />}
+              {lowerTab === "explore" && <StockTable onPick={pickStock} />}
             </div>
           </section>
         </div>

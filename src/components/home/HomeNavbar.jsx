@@ -1,21 +1,25 @@
 import { Link } from "react-router-dom";
+import Logo from "../ui/Logo.jsx";
 
 export default function HomeNavbar() {
   return (
-    <header className="header-blur">
-      <section className="flex">
+    <header className="site-header">
+      <div className="site-header-inner">
         <Link to="/" className="brand">
-          <img src="/assets/image.png" alt="logo" />
+          <Logo showName={false} />
           <span className="brand-title">RISE</span>
         </Link>
-        <nav className="nav">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#graphs">Markets</a>
+        <nav className="hm-nav-links" aria-label="Page sections">
+          <a href="/#features">Features</a>
+          <a href="/#players">How it works</a>
+          <a href="/#graphs">Markets</a>
+          <a href="/#reviews">Reviews</a>
         </nav>
-        <Link to="/login" className="btn-cta">Get started</Link>
-      </section>
+        <div className="hm-nav-actions">
+          <Link to="/login" className="btn btn-secondary hm-hide-sm">Log in</Link>
+          <Link to="/login" className="btn btn-primary">Get started</Link>
+        </div>
+      </div>
     </header>
   );
 }

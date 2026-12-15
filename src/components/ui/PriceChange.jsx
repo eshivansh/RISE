@@ -1,5 +1,6 @@
 import { percent } from "../../utils/format.js";
 
-export default function PriceChange({ value }) {
-  return <span className={value < 0 ? "dn" : "up"}>{percent(value)}</span>;
+export default function PriceChange({ value, chip }) {
+  const tone = value < 0 ? "dn" : "up";
+  return <span className={chip ? "chip is-" + tone : tone}>{percent(value)}</span>;
 }

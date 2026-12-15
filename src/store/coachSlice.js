@@ -10,7 +10,6 @@ const startPlan = {
   stop: "Step out if the idea is invalidated",
 };
 
-// Sends a question to the coach with the learner's plan (and stock, if given) as context.
 export const askCoachAbout = createAsyncThunk("coach/ask", async function (arg, { getState }) {
   const state = getState();
   const plan = state.coach.plan;
@@ -48,7 +47,6 @@ const coachSlice = createSlice({
   name: "coach",
   initialState: { messages: [], loading: false, plan: startPlan },
   reducers: {
-    // Messages written by the app itself, e.g. a tip after a trade.
     addTip(state, action) {
       state.messages.push({ role: "tip", text: action.payload });
     },

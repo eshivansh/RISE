@@ -1,43 +1,42 @@
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { stocks } from "../../data/stocks.js";
-import { money } from "../../utils/format.js";
-import PriceChange from "../ui/PriceChange.jsx";
+import Panel from "../ui/Panel.jsx";
+import Tabs from "../ui/Tabs.jsx";
+import StockRow from "../ui/StockRow.jsx";
+
+const TABS = [
+  { id: "gainers", label: "Top gainers" },
+  { id: "losers", label: "Top losers" },
+  { id: "all", label: "All" },
+];
 
 export default function MarketMovers() {
   const navigate = useNavigate();
+  const [tab, setTab] = useState("gainers");
 
-  // Router state tells the Dashboard which stock to open.
-  function openStock(symbol) {
-    navigate("/dashboard", { state: { symbol: symbol } });
-  }
+  const rows = useMemo(() => {
+    if (tab === "gainers") return stocks.filter((s) => s.change >= 0).sort((a, b) => b.change - a.change).slice(0, 6);
+    if (tab === "losers") return stocks.filter((s) => s.change < 0).sort((a, b) => a.change - b.change).slice(0, 6);
+    return stocks;
+  }, [tab]);
 
   return (
-    <div className="welcome-panel">
-      <div className="panel-header">
-        <h2 className="panel-title">Market Movers</h2>
-        <button type="button" className="btn-open-trading" onClick={() => navigate("/dashboard")}>
-          Open Trading
-        </button>
-      </div>
-      <div className="movers-list">
-        {stocks.map((s) => (
-          <button
-            type="button"
-            className="mover-row"
+    <Panel title="Market movers" action={<Tabs tabs={TABS} value={tab} onChange={setTab} label="Market movers" />}>
+      <p className="muted-sm">Sample prices for practice, not live quotes.</p>
+      <ul className="rows">
+        {rows.map((s) => (
+          <StockRow
             key={s.symbol}
-            onClick={() => openStock(s.symbol)}
-          >
-            <div className="mover-info">
-              <span className="mover-sym">{s.symbol}</span>
-              <span className="mover-name">{s.name}</span>
-            </div>
-            <div className="mover-prices">
-              <span className="mover-price">{money(s.price)}</span>
-              <PriceChange value={s.change} />
-            </div>
-          </button>
+            symbol={s.symbol}
+            title={s.name}
+            subtitle={s.symbol + " · " + s.exchange}
+            price={s.price}
+            change={s.change}
+            onOpen={(symbol) => navigate("/stock/" + symbol)}
+          />
         ))}
-      </div>
-    </div>
+      </ul>
+    </Panel>
   );
 }

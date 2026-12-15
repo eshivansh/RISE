@@ -51,10 +51,10 @@ export default function Portfolio({ onPick }) {
           <thead>
             <tr>
               <th>Symbol</th>
-              <th>Qty</th>
+              <th>Shares</th>
               <th>Avg price <TermHelp term="average price" /></th>
               <th>Price</th>
-              <th>P/L</th>
+              <th>Profit</th>
             </tr>
           </thead>
           <tbody>

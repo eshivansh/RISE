@@ -1,0 +1,363 @@
+.card {
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--ring);
+}
+
+.card.is-link {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card.is-link:hover {
+    box-shadow: var(--ring-strong);
+    transform: translateY(-2px);
+}
+
+.panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.panel-head h3 {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.muted-sm {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.text-link {
+    color: var(--focus);
+    font-size: 14px;
+}
+
+.pill {
+    margin-left: auto;
+    padding: 3px 10px;
+    border-radius: var(--pill);
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.pill.is-on {
+    background: var(--gain-soft);
+    color: var(--gain);
+}
+
+.chip {
+    padding: 1px 8px;
+    border-radius: var(--pill);
+    font-size: 12px;
+}
+
+.chip.is-up { background: var(--gain-soft); color: var(--gain); }
+.chip.is-dn { background: var(--loss-soft); color: var(--loss); }
+
+.tabs {
+    display: flex;
+    gap: 2px;
+    width: fit-content;
+    padding: 3px;
+    border-radius: var(--pill);
+    background: var(--surface2);
+}
+
+.tab {
+    padding: 5px 12px;
+    border: 0;
+    border-radius: var(--pill);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tab.is-active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--ring);
+}
+
+.progress {
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--pill);
+    background: var(--surface2);
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--grad-rise);
+    transition: width 0.3s ease;
+}
+
+.progress.is-coach span { background: var(--grad-coach); }
+
+.player-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.player-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.player-card-value {
+    font-size: 30px;
+    letter-spacing: -0.02em;
+}
+
+.stock-logo {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--surface2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stock-logo.is-lg {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+.rows {
+    list-style: none;
+}
+
+.rows li + li {
+    border-top: 1px solid var(--line);
+}
+
+.stock-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 6px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.stock-row:hover {
+    background: var(--surface2);
+}
+
+.stock-row-name {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.stock-row-name strong {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stock-row-name span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stock-row-price {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+}
+
+.stock-row-price strong {
+    font-weight: 500;
+}
+
+.tour {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    max-width: 420px;
+    text-align: center;
+}
+
+.tour h2 {
+    order: 1;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.tour .orb { order: 0; }
+.tour p { order: 2; color: var(--muted); line-height: 1.55; }
+.tour-dots { order: 3; display: flex; gap: 6px; }
+
+.tour-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line);
+}
+
+.tour-dots .is-active { width: 18px; border-radius: var(--pill); background: var(--text); }
+
+.tour-actions {
+    order: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+
+.checklist {
+    list-style: none;
+    display: grid;
+    gap: 4px;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.check-row:hover { background: var(--surface2); }
+.check-row i { color: var(--faint); }
+.check-row.is-done i { color: var(--gain); }
+.check-row.is-done span:first-of-type { color: var(--muted); text-decoration: line-through; }
+
+.check-xp {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.page-stack {
+    display: grid;
+    gap: 20px;
+}
+
+.page-title {
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.grid-2,
+.grid-3 {
+    display: grid;
+    align-items: start;
+    gap: 16px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.stat-tile {
+    display: grid;
+    gap: 6px;
+}
+
+.stat-tile > span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-tile strong {
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.stat-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+}
+
+.stat-list dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-list dd {
+    font-size: 20px;
+}
+
+.stock-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.stock-price {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.stock-price strong {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.stock-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.stock-chart-card {
+    padding: 12px;
+}
+
+.stock-chart-card .stock-chart {
+    height: 440px !important;
+}
+
+.trade-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 10px 0;
+}
+
+@media (max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .stock-price { justify-items: start; margin-left: 0; }
+    .stock-chart-card .stock-chart { height: 320px !important; }
+}

@@ -1,4 +1,3 @@
-// Demo prices for the practice account, not live market data.
 export const stocks = [
   { symbol: "AAPL", name: "Apple Inc.", price: 189.42, change: 1.24, exchange: "NASDAQ", category: "Tech" },
   { symbol: "GOOGL", name: "Alphabet Inc.", price: 174.15, change: 0.87, exchange: "NASDAQ", category: "Tech" },

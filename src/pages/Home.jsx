@@ -4,6 +4,7 @@ import HomeNavbar from "../components/home/HomeNavbar.jsx";
 import Hero from "../components/home/Hero.jsx";
 import Ticker from "../components/home/Ticker.jsx";
 import Features from "../components/home/Features.jsx";
+import Players from "../components/home/Players.jsx";
 import About from "../components/home/About.jsx";
 import Reviews from "../components/home/Reviews.jsx";
 import Stats from "../components/home/Stats.jsx";
@@ -31,15 +32,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="home-page">
+    <div className="hm-page">
       <HomeNavbar />
       <Hero />
       <Ticker />
+      <Players />
       <Features />
       <About />
-      <Reviews />
       <Stats />
       <MarketCharts />
+      <Reviews />
       <CtaBanner />
       <HomeFooter />
     </div>

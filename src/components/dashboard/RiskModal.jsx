@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { acceptRisk } from "../../store/settingsSlice.js";
 import Modal from "../ui/Modal.jsx";
 
 const risks = [
@@ -10,27 +12,39 @@ const risks = [
   "Talk to a licensed financial adviser before investing real money.",
 ];
 
-export default function RiskModal({ onAccept }) {
-  const [agreed, setAgreed] = useState(false);
+export default function RiskModal({ onClose }) {
+  const dispatch = useDispatch();
+  const acceptedOn = useSelector((state) => state.settings.riskAcceptedOn);
+  const alreadyAccepted = acceptedOn !== "";
+  const [agreed, setAgreed] = useState(alreadyAccepted);
 
   function handleContinue() {
-    localStorage.setItem("rise_risk_accepted", "true");
-    onAccept();
+    if (!alreadyAccepted) {
+      dispatch(acceptRisk());
+    }
+    onClose();
   }
 
-  // Escape also closes the notice, but only after the box is ticked.
   useEffect(function () {
     function onKey(e) {
-      if (e.key === "Escape" && agreed) {
-        localStorage.setItem("rise_risk_accepted", "true");
-        onAccept();
+      if (e.key !== "Escape" || !agreed) {
+        return;
       }
+      if (!alreadyAccepted) {
+        dispatch(acceptRisk());
+      }
+      onClose();
     }
     document.addEventListener("keydown", onKey);
     return function () {
       document.removeEventListener("keydown", onKey);
     };
-  }, [agreed, onAccept]);
+  }, [agreed, alreadyAccepted, dispatch, onClose]);
+
+  let acceptedText = "";
+  if (alreadyAccepted) {
+    acceptedText = new Date(acceptedOn).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
+  }
 
   return (
     <Modal title="Before you start trading">
@@ -40,13 +54,21 @@ export default function RiskModal({ onAccept }) {
         ))}
       </ul>
 
-      <label className="risk-check">
-        <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
-        I understand this is a demo and not financial advice.
+      <label className={alreadyAccepted ? "risk-check is-done" : "risk-check"}>
+        <input
+          type="checkbox"
+          checked={agreed}
+          disabled={alreadyAccepted}
+          onChange={(e) => setAgreed(e.target.checked)}
+        />
+        <span>
+          I understand this is a demo and not financial advice.
+          {alreadyAccepted && <span className="risk-date">Accepted on {acceptedText}.</span>}
+        </span>
       </label>
 
       <button type="button" className="btn-continue" disabled={!agreed} onClick={handleContinue}>
-        Continue
+        {alreadyAccepted ? "Close" : "Continue"}
       </button>
     </Modal>
   );

@@ -13,7 +13,7 @@ export default function TradingViewWidget({ symbol }) {
       symbol: symbol,
       width: "100%",
       height: "100%",
-      colorTheme: "dark",
+      colorTheme: "light",
       isTransparent: true,
       dateRange: "1M",
     });

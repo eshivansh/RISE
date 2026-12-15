@@ -23,7 +23,6 @@ export default function CoachPanel({ symbol }) {
     dispatch(completeStep("ask"));
   }
 
-  // Keep the newest message in view.
   useEffect(function () {
     if (logRef.current) {
       logRef.current.scrollTop = logRef.current.scrollHeight;

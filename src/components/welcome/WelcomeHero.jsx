@@ -1,18 +1,28 @@
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/useAuth.js";
+
+function greeting(hour) {
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
 
 export default function WelcomeHero() {
   const { user } = useAuth();
-  let firstName = "Trader";
-  if (user && user.name) {
-    firstName = user.name.split(" ")[0];
-  }
+  const firstName = user && user.name ? user.name.split(" ")[0] : "Trader";
+  const now = new Date();
+  const date = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
   return (
-    <div className="welcome-hero">
-      <h1 className="welcome-title">Welcome back, {firstName}! 👋</h1>
-      <p className="welcome-subtitle">
-        Here is what is happening with your portfolio and the markets today.
-      </p>
-    </div>
+    <header className="wl-hero">
+      <div>
+        <p className="wl-date">{date}</p>
+        <h2 className="wl-title">{greeting(now.getHours())}, {firstName}</h2>
+      </div>
+      <div className="wl-hero-actions">
+        <Link to="/dashboard" className="btn btn-primary">Start trading</Link>
+        <Link to="/arena" className="btn btn-secondary">Open the Arena</Link>
+      </div>
+    </header>
   );
 }

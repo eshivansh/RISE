@@ -1,0 +1,336 @@
+.ar-page {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+}
+
+.ar-eyebrow {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ar-field {
+    display: grid;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ar-field select,
+.ar-field input {
+    min-width: 140px;
+    height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: var(--ring);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+}
+
+.ar-start {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.ar-versus {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.ar-vs {
+    color: var(--faint);
+    font-size: 18px;
+}
+
+.ar-start h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
+
+.ar-lead {
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.ar-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    margin: 8px 0;
+    list-style: none;
+    text-align: left;
+}
+
+.ar-steps li {
+    display: grid;
+    gap: 6px;
+    padding: 18px;
+}
+
+.ar-steps span:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.ar-step-num {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface2);
+    font-size: 13px;
+}
+
+.ar-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: center;
+    gap: 16px;
+}
+
+.ar-strategy {
+    max-width: 30ch;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: left;
+}
+
+.ar-error { color: var(--loss); }
+.ar-rounds { color: var(--faint); font-size: 13px; }
+
+.ar-game {
+    display: grid;
+    gap: 16px;
+}
+
+.ar-top {
+    display: grid;
+    gap: 12px;
+}
+
+.ar-price {
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
+
+.ar-date {
+    color: var(--muted);
+}
+
+.ar-players {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.ar-chart {
+    padding: 16px 16px 10px;
+}
+
+.ar-chart svg {
+    display: block;
+    width: 100%;
+    height: 220px;
+}
+
+.ar-line {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.6;
+}
+
+.ar-warmup {
+    stroke: var(--line);
+    stroke-dasharray: 4 4;
+}
+
+.ar-mark {
+    stroke-width: 2;
+}
+
+.ar-mark.is-you { fill: var(--you); stroke: var(--you); }
+.ar-mark.is-bot { fill: var(--bot); stroke: var(--bot); }
+.ar-mark.is-sell { fill: var(--surface); }
+
+.ar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dot.is-hollow {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--muted);
+}
+
+.ar-order {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px 16px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--surface2);
+}
+
+.ar-order .ar-field input {
+    width: 120px;
+    min-width: 0;
+}
+
+.ar-order-hint {
+    flex: 1;
+    min-width: 140px;
+    padding-bottom: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ar-buy { background: var(--gain); color: #ffffff; }
+.ar-sell { background: var(--loss); color: #ffffff; }
+
+.ar-note {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--ring);
+    font-size: 14px;
+}
+
+.ar-log {
+}
+
+.ar-log summary {
+    padding: 14px 16px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.ar-log ol {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 0 16px 12px;
+    list-style: none;
+}
+
+.ar-log li {
+    display: grid;
+    grid-template-columns: 96px 110px 110px 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.ar-log-date,
+.ar-log-reason {
+    color: var(--muted);
+}
+
+.ar-quit {
+    justify-self: start;
+}
+
+.ar-review {
+    display: grid;
+    gap: 20px;
+}
+
+.ar-review-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ar-review-head h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+}
+
+.ar-score {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.ar-score-cell {
+    display: grid;
+    gap: 4px;
+    padding: 18px;
+}
+
+.ar-score-cell span,
+.ar-score-cell small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.ar-score-cell strong {
+    font-size: 28px;
+    font-weight: 400;
+}
+
+.ar-score-cell.is-you { box-shadow: inset 0 0 0 2px var(--you); }
+.ar-score-cell.is-bot { box-shadow: inset 0 0 0 2px var(--bot); }
+
+.ar-lessons {
+    display: grid;
+    gap: 14px;
+    padding: 22px;
+}
+
+.ar-lessons ul {
+    display: grid;
+    gap: 10px;
+    padding-left: 20px;
+}
+
+.ar-lessons li {
+    line-height: 1.55;
+}
+
+.ar-coach-reply {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface2);
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+.ar-coach-reply.is-waiting {
+    color: var(--muted);
+}
+
+@media (max-width: 720px) {
+    .ar-page { padding: 20px 14px 48px; }
+    .ar-steps, .ar-score { grid-template-columns: 1fr; }
+    .ar-players { grid-template-columns: 1fr; }
+    .ar-versus .orb { width: 88px !important; height: 88px !important; }
+    .ar-log li { grid-template-columns: 1fr 1fr; }
+    .ar-log-date, .ar-log-reason { grid-column: 1 / -1; }
+    .ar-order .ar-actions { width: 100%; }
+    .ar-order .ar-actions .btn { flex: 1; }
+}

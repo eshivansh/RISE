@@ -1,6 +1,10 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { fetchQuote } from "../api/marketApi.js";
 
-// Live prices fetched from the market API, and names of stocks found by search.
+export const loadQuote = createAsyncThunk("market/loadQuote", async function (symbol) {
+  return fetchQuote(symbol);
+});
+
 const marketSlice = createSlice({
   name: "market",
   initialState: { quotes: {}, names: {} },
@@ -14,6 +18,13 @@ const marketSlice = createSlice({
       const { symbol, name } = action.payload;
       state.names[symbol] = name;
     },
+  },
+  extraReducers(builder) {
+    builder.addCase(loadQuote.fulfilled, function (state, action) {
+      if (action.payload) {
+        state.quotes[action.meta.arg] = action.payload;
+      }
+    });
   },
 });
 
