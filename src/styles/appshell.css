@@ -57,22 +57,6 @@
     padding: 24px var(--page-pad) 48px;
 }
 
-.appshell-todo {
-    max-width: 60ch;
-    padding: 24px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--ring);
-    color: var(--muted);
-    line-height: 1.6;
-}
-
-.appshell-todo h2 {
-    margin: 0 0 8px;
-    font-size: 16px;
-    color: var(--text);
-}
-
 @media (max-width: 900px) {
     .appnav-label {
         position: absolute;
