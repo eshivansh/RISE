@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { clearOrders } from "../../store/ordersSlice.js";
 import { money } from "../../utils/format.js";
 import Tabs from "../ui/Tabs.jsx";
@@ -13,7 +14,10 @@ const FILTERS = [
 export default function OrderHistory({ onPick }) {
   const dispatch = useDispatch();
   const orders = useSelector((state) => state.orders.list);
+  const entries = useSelector((state) => state.journal.entries);
   const [filter, setFilter] = useState("ALL");
+
+  const notedTimes = useMemo(() => new Set(entries.map((e) => e.orderTime)), [entries]);
 
   const shown = useMemo(() => (filter === "ALL" ? orders : orders.filter((o) => o.side === filter)), [orders, filter]);
   const realised = useMemo(() => orders.reduce((sum, o) => sum + (o.profit || 0), 0), [orders]);
@@ -45,6 +49,7 @@ export default function OrderHistory({ onPick }) {
               <th>Price</th>
               <th>Total</th>
               <th>Profit</th>
+              <th>Note</th>
             </tr>
           </thead>
           <tbody>
@@ -57,11 +62,16 @@ export default function OrderHistory({ onPick }) {
                 <td>{money(o.price)}</td>
                 <td>{money(o.price * o.qty)}</td>
                 <td className={o.profit == null ? "" : o.profit < 0 ? "pl-down" : "pl-up"}>{o.profit == null ? "—" : money(o.profit)}</td>
+                <td>
+                  <Link className="text-link" to={"/journal?order=" + encodeURIComponent(o.time)}>
+                    {notedTimes.has(o.time) ? "View note" : "Write note"}
+                  </Link>
+                </td>
               </tr>
             ))}
             {shown.length === 0 && (
               <tr className="empty-row">
-                <td colSpan={7}>{orders.length === 0 ? "No trades yet. Your buys and sells will be listed here." : "No orders of this kind yet."}</td>
+                <td colSpan={8}>{orders.length === 0 ? "No trades yet. Your buys and sells will be listed here." : "No orders of this kind yet."}</td>
               </tr>
             )}
           </tbody>
