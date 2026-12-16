@@ -9,6 +9,7 @@ import ordersReducer from "./ordersSlice.js";
 import progressReducer from "./progressSlice.js";
 import settingsReducer from "./settingsSlice.js";
 import arenaReducer from "./arenaSlice.js";
+import journalReducer from "./journalSlice.js";
 
 function loadSavedState() {
   const saved = localStorage.getItem("rise_store");
@@ -39,6 +40,7 @@ export const store = configureStore({
     progress: progressReducer,
     settings: settingsReducer,
     arena: arenaReducer,
+    journal: journalReducer,
   },
   preloadedState: loadSavedState(),
 });

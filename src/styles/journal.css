@@ -1,0 +1,189 @@
+.journal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.journal-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.journal-search {
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.journal-search:focus {
+    outline: none;
+    border-color: var(--focus);
+}
+
+.journal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.journal-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.journal-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.journal-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.journal-entry-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.journal-feeling {
+    padding: 2px 10px;
+    border-radius: var(--pill);
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.journal-lesson {
+    padding: 10px 12px;
+    border-left: 2px solid var(--line);
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.journal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.journal-form .fGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.journal-form .fGroup label,
+.journal-field-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.journal-form .inputWrap {
+    position: relative;
+}
+
+.journal-form .inputWrap .field-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.journal-form .inputWrap input {
+    width: 100%;
+    padding: 10px 12px 10px 36px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.journal-form .symbol-locked input {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.journal-form textarea {
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.journal-form textarea:focus,
+.journal-form .inputWrap input:focus {
+    outline: none;
+    border-color: var(--focus);
+}
+
+.journal-form .field-error {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--loss);
+}
+
+.journal-form .field-error.visible {
+    display: flex;
+}
+
+.feeling-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feeling-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--pill);
+    background: var(--surface2);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.journal-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.orders-count {
+    margin-top: 10px;
+    text-align: center;
+}
