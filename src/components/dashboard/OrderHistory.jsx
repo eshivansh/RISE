@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { clearOrders } from "../../store/ordersSlice.js";
@@ -16,11 +16,37 @@ export default function OrderHistory({ onPick }) {
   const orders = useSelector((state) => state.orders.list);
   const entries = useSelector((state) => state.journal.entries);
   const [filter, setFilter] = useState("ALL");
+  const [visibleCount, setVisibleCount] = useState(20);
+  const sentinelRef = useRef(null);
 
   const notedTimes = useMemo(() => new Set(entries.map((e) => e.orderTime)), [entries]);
 
   const shown = useMemo(() => (filter === "ALL" ? orders : orders.filter((o) => o.side === filter)), [orders, filter]);
+  const visible = useMemo(() => shown.slice(0, visibleCount), [shown, visibleCount]);
   const realised = useMemo(() => orders.reduce((sum, o) => sum + (o.profit || 0), 0), [orders]);
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || visibleCount >= shown.length) {
+      return;
+    }
+
+    const observer = new IntersectionObserver((entriesList) => {
+      if (entriesList[0] && entriesList[0].isIntersecting) {
+        setVisibleCount((prev) => prev + 20);
+      }
+    });
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+    };
+  }, [visibleCount, shown.length]);
+
+  function handleFilterChange(next) {
+    setFilter(next);
+    setVisibleCount(20);
+  }
 
   function clearAll() {
     if (window.confirm("Clear your whole trade history? Your holdings and cash stay as they are.")) {
@@ -31,7 +57,7 @@ export default function OrderHistory({ onPick }) {
   return (
     <div className="orders">
       <div className="orders-bar">
-        <Tabs tabs={FILTERS} value={filter} onChange={setFilter} label="Filter orders" />
+        <Tabs tabs={FILTERS} value={filter} onChange={handleFilterChange} label="Filter orders" />
         <span className="orders-realised">
           Realised profit <strong className={realised < 0 ? "pl-down" : "pl-up"}>{money(realised)}</strong>
         </span>
@@ -53,7 +79,7 @@ export default function OrderHistory({ onPick }) {
             </tr>
           </thead>
           <tbody>
-            {shown.map((o) => (
+            {visible.map((o) => (
               <tr key={o.time + o.symbol + o.side}>
                 <td>{new Date(o.time).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td>
                 <td><button type="button" className="symbol-link" onClick={() => onPick(o.symbol)}>{o.symbol}</button></td>
@@ -69,6 +95,7 @@ export default function OrderHistory({ onPick }) {
                 </td>
               </tr>
             ))}
+            {visible.length < shown.length && <tr ref={sentinelRef}></tr>}
             {shown.length === 0 && (
               <tr className="empty-row">
                 <td colSpan={8}>{orders.length === 0 ? "No trades yet. Your buys and sells will be listed here." : "No orders of this kind yet."}</td>
@@ -77,6 +104,11 @@ export default function OrderHistory({ onPick }) {
           </tbody>
         </table>
       </div>
+      {visible.length < shown.length && (
+        <p className="muted-sm orders-count">
+          Showing {visible.length} of {shown.length} orders
+        </p>
+      )}
     </div>
   );
 }
