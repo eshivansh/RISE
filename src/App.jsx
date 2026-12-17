@@ -10,6 +10,7 @@ const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
 const Bot = lazy(() => import("./pages/Bot.jsx"));
 const Arena = lazy(() => import("./pages/Arena.jsx"));
 const Missions = lazy(() => import("./pages/Missions.jsx"));
+const Journal = lazy(() => import("./pages/Journal.jsx"));
 const StockDetail = lazy(() => import("./pages/StockDetail.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
@@ -22,10 +23,28 @@ function PageLoading() {
   );
 }
 
+function SkipLink() {
+  function handleClick(e) {
+    e.preventDefault();
+    const main = document.querySelector("main");
+    if (!main) return;
+    main.tabIndex = -1;
+    main.focus();
+  }
+
+  return (
+    <a href="#main" className="skip-link" onClick={handleClick}>
+      Skip to main content
+    </a>
+  );
+}
+
 export default function App() {
   const location = useLocation();
   return (
-    <ErrorBoundary key={location.pathname}>
+    <>
+      <SkipLink />
+      <ErrorBoundary key={location.pathname}>
       <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -37,6 +56,7 @@ export default function App() {
             <Route path="/bot" element={<Bot />} />
             <Route path="/arena" element={<Arena />} />
             <Route path="/missions" element={<Missions />} />
+            <Route path="/journal" element={<Journal />} />
             <Route path="/stock/:symbol" element={<StockDetail />} />
           </Route>
 
@@ -44,5 +64,6 @@ export default function App() {
         </Routes>
       </Suspense>
     </ErrorBoundary>
+    </>
   );
 }

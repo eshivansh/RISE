@@ -4,6 +4,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/useAuth.js";
 import { checkIn } from "../../store/progressSlice.js";
 import BotRunner from "../bot/BotRunner.jsx";
+import AlertWatcher from "../alerts/AlertWatcher.jsx";
 import Onboarding from "./Onboarding.jsx";
 
 export default function ProtectedRoutes() {
@@ -24,6 +25,7 @@ export default function ProtectedRoutes() {
   return (
     <>
       <BotRunner />
+      <AlertWatcher />
       <Outlet />
       {tourOpen && <Onboarding />}
     </>

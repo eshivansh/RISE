@@ -14,21 +14,31 @@ import { resetProgress } from "../../store/progressSlice.js";
 import { resetSettings } from "../../store/settingsSlice.js";
 
 export default function SignupForm({ onSwitchTab }) {
-  const { loginUser } = useAuth();
+  const { signup } = useAuth();
   const dispatch = useDispatch();
 
   const [form, setForm] = useState({ name: "", email: "", pass: "", confirm: "" });
   const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const found = validateSignup(form);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
+
+    setLoading(true);
+    const error = await signup(form.name, form.email, form.pass);
+    setLoading(false);
+    if (error) {
+      setErrors({ email: error });
+      return;
+    }
+
     dispatch(reset());
     dispatch(resetWatchlist());
     dispatch(resetLesson());
@@ -37,7 +47,6 @@ export default function SignupForm({ onSwitchTab }) {
     dispatch(clearOrders());
     dispatch(resetProgress());
     dispatch(resetSettings());
-    loginUser({ name: form.name.trim(), email: form.email.trim(), pass: form.pass });
   }
 
   return (
@@ -95,8 +104,8 @@ export default function SignupForm({ onSwitchTab }) {
           placeholder="Repeat your password"
         />
 
-        <button type="submit" className="submitButton">
-          <span className="textButton">Create Account</span>
+        <button type="submit" className="submitButton" disabled={loading}>
+          <span className="textButton">{loading ? "Creating account…" : "Create Account"}</span>
         </button>
       </form>
 
