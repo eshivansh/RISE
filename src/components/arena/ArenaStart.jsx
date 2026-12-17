@@ -16,14 +16,14 @@ export default function ArenaStart() {
   const dispatch = useDispatch();
   const watchlist = useSelector((state) => state.watchlist.symbols);
   const { loading, error, rounds } = useSelector((state) => state.arena);
-  const strategy = useSelector((state) => state.bot.settings.strategy);
   const choices = watchlist.length > 0 ? watchlist : ["AAPL"];
   const [symbol, setSymbol] = useState(choices[0]);
-  const botStrategy = strategies.find((s) => s.id === strategy);
+  const [days, setDays] = useState(20);
+  const [strategy, setStrategy] = useState("kronos");
 
   function start(e) {
     e.preventDefault();
-    dispatch(startArena(symbol));
+    dispatch(startArena({ symbol, days, strategy }));
   }
 
   return (
@@ -54,13 +54,29 @@ export default function ArenaStart() {
             {choices.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
         </label>
-        <p className="ar-strategy">
-          Nova plays its <strong>{botStrategy ? botStrategy.name : strategy}</strong> strategy. Change it on Nova page.
-        </p>
+        <label className="ar-field">
+          <span>Days</span>
+          <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+            <option value={10}>10 days (quick)</option>
+            <option value={20}>20 days</option>
+            <option value={40}>40 days</option>
+            <option value={0}>All available</option>
+          </select>
+        </label>
+        <label className="ar-field">
+          <span>Nova's style</span>
+          <select value={strategy} onChange={(e) => setStrategy(e.target.value)}>
+            {strategies.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </select>
+        </label>
         <button type="submit" className="btn btn-primary" disabled={loading}>
           {loading ? "Loading prices…" : "Start round"}
         </button>
       </form>
+      <p className="ar-strategy">
+        You replay the most recent real trading days, one day at a time. Nova only trades when its style gives a signal, so
+        slow styles like "Follow the trend" often hold. "Ask Kronos" trades more often.
+      </p>
       {error && <p className="ar-error" role="alert">{error}</p>}
       {rounds > 0 && <p className="ar-rounds">Rounds played: {rounds}</p>}
     </section>

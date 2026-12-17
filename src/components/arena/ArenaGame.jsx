@@ -32,7 +32,10 @@ export default function ArenaGame({ game }) {
     <div className="ar-game">
       <div className="ar-top">
         <div>
-          <span className="ar-eyebrow">{game.symbol} · Day {played + 1} of {totalTurns}{game.isSample ? " · sample prices" : ""}</span>
+          <span className="ar-eyebrow">
+            {game.symbol} · Day {played + 1} of {totalTurns} · {game.isSample ? "sample prices" : "real prices"} from{" "}
+            {game.points[WARMUP_DAYS].date} to {game.points[game.points.length - 1].date}
+          </span>
           <h1 className="ar-price">{money(price)}</h1>
           <span className="ar-date">{point.date}</span>
         </div>
