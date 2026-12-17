@@ -59,3 +59,13 @@ describe("Kronos style", () => {
     expect(runBacktest(wave(40), kronos, 10000).trades).toHaveLength(0);
   });
 });
+
+describe("backtest period", () => {
+  it("starts trading at startAt and measures buy and hold from there", () => {
+    const points = wave(100);
+    const result = runBacktest(points, settings, 10000, 60);
+    expect(result.equity).toHaveLength(40);
+    expect(result.equity[0].date).toBe("d60");
+    expect(result.equity[0].hold).toBeCloseTo(10000);
+  });
+});

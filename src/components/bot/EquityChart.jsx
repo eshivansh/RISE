@@ -36,9 +36,16 @@ export default function EquityChart({ equity, trades }) {
 
   return (
     <figure className="bot-chart">
+      <figcaption className="bot-chart-title">
+        <strong>How {money(equity[0].bot)} would have changed</strong>
+        <span className="muted-sm">
+          The coloured line is Nova's money each day. The grey line is what you would have if you simply bought on the first day and held.
+          Dots show when Nova bought or sold. Higher is better.
+        </span>
+      </figcaption>
       <p className="bot-chart-range">
-        <span>Top line {money(high)}</span>
-        <span>Bottom line {money(low)}</span>
+        <span>Highest {money(high)}</span>
+        <span>Lowest {money(low)}</span>
       </p>
       <svg
         viewBox={"0 0 " + WIDTH + " " + HEIGHT}
@@ -63,12 +70,16 @@ export default function EquityChart({ equity, trades }) {
           </circle>
         ))}
       </svg>
-      <figcaption className="bot-chart-key">
-        <span><i className="bot-key-bot" aria-hidden="true"></i>Nova</span>
-        <span><i className="bot-key-hold" aria-hidden="true"></i>Buy and hold</span>
+      <p className="bot-chart-dates">
+        <span>{equity[0].date}</span>
+        <span>{last.date}</span>
+      </p>
+      <div className="bot-chart-key">
+        <span><i className="bot-key-bot" aria-hidden="true"></i>Nova ({money(last.bot)})</span>
+        <span><i className="bot-key-hold" aria-hidden="true"></i>Just buy and hold ({money(last.hold)})</span>
         <span><i className="bot-key-buy" aria-hidden="true"></i>Buy</span>
         <span><i className="bot-key-sell" aria-hidden="true"></i>Sell</span>
-      </figcaption>
+      </div>
     </figure>
   );
 }

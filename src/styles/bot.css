@@ -523,3 +523,18 @@
 }
 
 .bot-more[open] summary { margin-bottom: 12px; }
+
+.bot-chart-title {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.bot-chart-dates {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

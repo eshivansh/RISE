@@ -7,32 +7,42 @@ import { completeMission } from "../../store/progressSlice.js";
 import { money, percent } from "../../utils/format.js";
 import EquityChart from "./EquityChart.jsx";
 
+const PERIODS = [
+  { days: 21, label: "Last month" },
+  { days: 63, label: "Last 3 months" },
+  { days: 0, label: "All available" },
+];
+
 export default function BacktestPanel() {
   const dispatch = useDispatch();
   const symbols = useSelector((state) => state.watchlist.symbols);
   const settings = useSelector((state) => state.bot.settings);
   const [symbol, setSymbol] = useState(symbols[0] || "AAPL");
+  const [days, setDays] = useState(63);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
 
   async function handleRun() {
     setLoading(true);
     const history = await fetchDailyHistory(symbol);
-    const test = runBacktest(history.points, settings, BOT_START_CASH);
+    const points = history.points;
+    const startAt = days > 0 ? Math.max(0, points.length - days) : 0;
+    const test = runBacktest(points, settings, BOT_START_CASH, startAt);
     setResult({
       ...test,
       symbol: symbol,
+      days: days,
       settings: settings,
       isSample: history.isSample,
       note: history.error,
-      from: history.points[0].date,
-      to: history.points[history.points.length - 1].date,
+      from: points[startAt].date,
+      to: points[points.length - 1].date,
     });
     setLoading(false);
     dispatch(completeMission("backtest"));
   }
 
-  const outdated = result && (result.settings !== settings || result.symbol !== symbol);
+  const outdated = result && (result.settings !== settings || result.symbol !== symbol || result.days !== days);
 
   return (
     <section className="bot-panel" aria-labelledby="bot-test-title">
@@ -47,6 +57,14 @@ export default function BacktestPanel() {
               ))}
             </select>
           </label>
+          <label className="field">
+            <span>Period</span>
+            <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+              {PERIODS.map((p) => (
+                <option key={p.days} value={p.days}>{p.label}</option>
+              ))}
+            </select>
+          </label>
           <button type="button" className="bot-btn" onClick={handleRun} disabled={loading}>
             {loading ? "Testing…" : "Run test"}
           </button>
@@ -55,8 +73,8 @@ export default function BacktestPanel() {
 
       {!result && (
         <p className="bot-empty">
-          This test replays the last 100 trading days as if Nova had been trading then, starting with{" "}
-          {money(BOT_START_CASH)}. It shows what the strategy would have done, not what it will do next.
+          Pick a stock and a period, then press Run test. Nova replays those past days as if it had been trading then,
+          starting with {money(BOT_START_CASH)}. It shows what the style would have done, not what it will do next.
         </p>
       )}
 
@@ -110,7 +128,7 @@ export default function BacktestPanel() {
               <tbody>
                 {result.trades.length === 0 && (
                   <tr className="empty-row">
-                    <td colSpan={5}>Nova found no good moment to trade in these 100 days. Try another style or stock.</td>
+                    <td colSpan={5}>Nova's style gave no buy or sell signal in this period. Try a longer period, another style or another stock.</td>
                   </tr>
                 )}
               </tbody>

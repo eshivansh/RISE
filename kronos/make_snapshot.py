@@ -39,7 +39,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--kronos-src", required=True, help="folder of the cloned shiyu-coder/Kronos repo")
     parser.add_argument("--days", type=int, default=DAYS)
-    parser.add_argument("--samples", type=int, default=3)
+    parser.add_argument("--samples", type=int, default=1)
+    # A lower temperature keeps one-sample forecasts close to the model's most likely path.
+    parser.add_argument("--temperature", type=float, default=0.6)
     args = parser.parse_args()
 
     sys.path.insert(0, args.kronos_src)
@@ -64,7 +66,7 @@ def main():
             windows.append(window.reset_index(drop=True))
             xs.append(pd.Series(window.index))
             ys.append(future_days(window.index[-1], HORIZON))
-        preds = predictor.predict_batch(windows, xs, ys, pred_len=HORIZON, T=1.0, top_p=0.9, sample_count=args.samples, verbose=False)
+        preds = predictor.predict_batch(windows, xs, ys, pred_len=HORIZON, T=args.temperature, top_p=0.9, sample_count=args.samples, verbose=False)
 
         for s, window, x, pred in zip(symbols, windows, xs, preds):
             close = float(window["close"].iloc[-1])
@@ -75,6 +77,7 @@ def main():
 
     snapshot = {
         "model": "Kronos-small",
+        "temperature": args.temperature,
         "madeOn": str(date.today()),
         "horizonDays": HORIZON,
         "symbols": {s: {"points": points[s], "next": upcoming[s]} for s in symbols},
