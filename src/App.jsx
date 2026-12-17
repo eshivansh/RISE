@@ -23,10 +23,28 @@ function PageLoading() {
   );
 }
 
+function SkipLink() {
+  function handleClick(e) {
+    e.preventDefault();
+    const main = document.querySelector("main");
+    if (!main) return;
+    main.tabIndex = -1;
+    main.focus();
+  }
+
+  return (
+    <a href="#main" className="skip-link" onClick={handleClick}>
+      Skip to main content
+    </a>
+  );
+}
+
 export default function App() {
   const location = useLocation();
   return (
-    <ErrorBoundary key={location.pathname}>
+    <>
+      <SkipLink />
+      <ErrorBoundary key={location.pathname}>
       <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -46,5 +64,6 @@ export default function App() {
         </Routes>
       </Suspense>
     </ErrorBoundary>
+    </>
   );
 }

@@ -21,10 +21,10 @@ export default function FormField({ label, icon, name, type, value, onChange, er
           <button
             type="button"
             className="field-icon-right"
-            aria-label="Show password"
+            aria-label={show ? "Hide password" : "Show password"}
             onClick={() => setShow(!show)}
           >
-            <i className={show ? "bi bi-eye-slash" : "bi bi-eye"}></i>
+            <i className={show ? "bi bi-eye-slash" : "bi bi-eye"} aria-hidden="true"></i>
           </button>
         )}
       </div>
