@@ -52,23 +52,30 @@ function momentumRule(closes, i) {
   return hold(text + " Less than 5% either way, so Nova waits.");
 }
 
-function kronosRule(forecast) {
+function signed(n) {
+  return (n >= 0 ? "+" : "") + n.toFixed(1) + "%";
+}
+
+// Kronos leans up or down on some stocks every day, so Nova compares each forecast with that stock's usual one.
+function kronosRule(forecast, usual = 0) {
   if (forecast === null || forecast === undefined) {
     return hold("Kronos has no forecast for this stock today, so Nova waits.");
   }
-  const text = "Kronos expects " + (forecast >= 0 ? "+" : "") + forecast.toFixed(1) + "% over the next week.";
-  if (forecast >= 2) {
-    return { action: "BUY", reason: text + " A clear rise, so Nova buys." };
+  const edge = forecast - usual;
+  let text = "Kronos expects " + signed(forecast) + " over the next week";
+  text += usual ? " (it usually says " + signed(usual) + " for this stock)." : ".";
+  if (edge >= 2) {
+    return { action: "BUY", reason: text + " Clearly more hopeful than usual, so Nova buys." };
   }
-  if (forecast <= -2) {
-    return { action: "SELL", reason: text + " A clear fall, so Nova sells." };
+  if (edge <= -2) {
+    return { action: "SELL", reason: text + " Clearly more worried than usual, so Nova sells." };
   }
-  return hold(text + " Less than 2% either way, so Nova waits.");
+  return hold(text + " Close to its usual guess, so Nova waits.");
 }
 
-export function decide(strategyId, closes, i, forecast) {
+export function decide(strategyId, closes, i, forecast, usual) {
   if (strategyId === "kronos") {
-    return kronosRule(forecast);
+    return kronosRule(forecast, usual);
   }
   if (strategyId === "rsi") {
     return rsiRule(closes, i);
