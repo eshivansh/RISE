@@ -6,8 +6,8 @@ import Tabs from "../ui/Tabs.jsx";
 import StockRow from "../ui/StockRow.jsx";
 
 const TABS = [
-  { id: "gainers", label: "Top gainers" },
-  { id: "losers", label: "Top losers" },
+  { id: "gainers", label: "Going up" },
+  { id: "losers", label: "Going down" },
   { id: "all", label: "All" },
 ];
 
@@ -22,7 +22,7 @@ export default function MarketMovers() {
   }, [tab]);
 
   return (
-    <Panel title="Market movers" action={<Tabs tabs={TABS} value={tab} onChange={setTab} label="Market movers" />}>
+    <Panel title="Today's moves" action={<Tabs tabs={TABS} value={tab} onChange={setTab} label="Today's moves" />}>
       <p className="muted-sm">Sample prices for practice, not live quotes.</p>
       <ul className="rows">
         {rows.map((s) => (

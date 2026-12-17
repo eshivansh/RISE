@@ -265,6 +265,7 @@
 
 .page-stack {
     display: grid;
+    align-content: start;
     gap: 20px;
 }
 
@@ -459,4 +460,13 @@ h3:has(> .info-tip),
 strong:has(> .info-tip) {
   display: inline-flex;
   align-items: center;
+}
+
+button.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
 }

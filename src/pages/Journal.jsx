@@ -109,8 +109,8 @@ export default function Journal() {
       <main className="appshell-main page-stack">
         <header className="journal-head">
           <div>
-            <p className="muted-sm">Reflect on your decisions</p>
             <h1 className="page-title">Trading journal</h1>
+            <p className="muted-sm">Write down why you bought or sold. Reading it back later shows what works for you.</p>
           </div>
           <button type="button" className="btn btn-primary" onClick={openNew}>
             New note
@@ -129,14 +129,23 @@ export default function Journal() {
             className="journal-search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search symbol..."
+            placeholder="Search a stock, like AAPL"
             aria-label="Search symbol"
           />
         </div>
 
         {filtered.length === 0 ? (
-          <div className="card">
-            <p className="muted-sm">No notes yet. After a trade, write down why you made it.</p>
+          <div className="card journal-empty">
+            <i className="bi bi-journal-text" aria-hidden="true"></i>
+            <h2>{entries.length === 0 ? "No notes yet" : "No notes match"}</h2>
+            <p className="muted-sm">
+              {entries.length === 0
+                ? "After a trade, open My trades on the Trade page and press Write note, or start a free note now."
+                : "Try another feeling or clear the search."}
+            </p>
+            {entries.length === 0 && (
+              <button type="button" className="btn btn-primary" onClick={openNew}>Write your first note</button>
+            )}
           </div>
         ) : (
           <div className="journal-list">
