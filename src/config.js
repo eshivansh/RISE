@@ -1,3 +1,3 @@
 export const CONFIG = {
-  autoRefreshSeconds: 60,
+  autoRefreshSeconds: 300,
 };
