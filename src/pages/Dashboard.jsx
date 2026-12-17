@@ -13,13 +13,14 @@ import Portfolio from "../components/dashboard/Portfolio.jsx";
 import StockTable from "../components/dashboard/StockTable.jsx";
 import OrderHistory from "../components/dashboard/OrderHistory.jsx";
 import Tabs from "../components/ui/Tabs.jsx";
+import InfoTip from "../components/ui/InfoTip.jsx";
 import CoachPanel from "../components/dashboard/CoachPanel.jsx";
 import "../styles/dashboardpage.css";
 
 const lowerTabs = [
-  { id: "portfolio", label: "My stocks" },
-  { id: "orders", label: "My trades" },
-  { id: "explore", label: "Find a stock" },
+  { id: "portfolio", label: "My stocks", hint: "The shares you own now, what you paid and how much you are up or down." },
+  { id: "orders", label: "My trades", hint: "Every buy and sell you made, newest first. Add a note to remember why." },
+  { id: "explore", label: "Find a stock", hint: "Browse the stocks in RISE. Sort by price or by today's move, then add one to your watchlist." },
 ];
 
 const mobileTabs = [
@@ -109,6 +110,7 @@ export default function Dashboard() {
           <section className={mobileClass("dash-tabs", ["portfolio", "explore"])}>
             <div className="dash-tabs-head">
               <Tabs tabs={lowerTabs} value={lowerTab} onChange={setLowerTab} label="My stocks, my trades and stock list" />
+              <InfoTip text={lowerTabs.find((t) => t.id === lowerTab).hint} />
             </div>
             <div role="tabpanel">
               {lowerTab === "portfolio" && <Portfolio onPick={pickStock} />}

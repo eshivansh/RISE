@@ -22,7 +22,6 @@ export default function TradeCard({ symbol }) {
   const [side, setSide] = useState("BUY");
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
-  const [showChart, setShowChart] = useState(false);
 
   const owned = holdings[symbol] ? holdings[symbol].qty : 0;
   const total = stock.price * qty;
@@ -109,11 +108,7 @@ export default function TradeCard({ symbol }) {
         {note && <span className="order-note" role="alert">{note}</span>}
       </p>
 
-      <button type="button" className="btn-quiet chart-toggle" aria-expanded={showChart} onClick={() => setShowChart(!showChart)}>
-        <i className={showChart ? "bi bi-chevron-up" : "bi bi-graph-up"} aria-hidden="true"></i>
-        {showChart ? "Hide price chart" : "Show price chart"}
-      </button>
-      {showChart && <StockChart symbol={symbol} />}
+      <StockChart symbol={symbol} />
     </section>
   );
 }

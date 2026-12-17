@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { askCoachAbout, clearChat } from "../../store/coachSlice.js";
 import { completeStep } from "../../store/lessonSlice.js";
 import LearningPlan from "./LearningPlan.jsx";
+import InfoTip from "../ui/InfoTip.jsx";
 
 const chips = [
   { label: "Explain this stock", prompt: "Explain this stock in simple terms." },
@@ -46,7 +47,10 @@ export default function CoachPanel({ symbol }) {
           <i className="bi bi-mortarboard"></i>
         </div>
         <div className="coach-title">
-          <h2>Your coach</h2>
+          <h2>
+            Your coach
+            <InfoTip text="An AI that explains trading in plain words. Ask it anything. It never trades for you." />
+          </h2>
           <span>Talking about {symbol} · Plan: {plan.risk}, {plan.horizon}</span>
         </div>
         <button type="button" className="btn-quiet" aria-expanded={editingPlan} onClick={() => setEditingPlan(!editingPlan)}>
