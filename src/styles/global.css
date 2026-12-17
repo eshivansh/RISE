@@ -136,6 +136,24 @@ a {
     transition: color 0.15s ease, background-color 0.15s ease;
 }
 
+.skip-link {
+    position: fixed;
+    left: 16px;
+    top: 16px;
+    z-index: 4000;
+    padding: 10px 16px;
+    border-radius: var(--pill);
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 14px;
+    font-weight: 500;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;

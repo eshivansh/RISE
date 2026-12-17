@@ -5,6 +5,7 @@ import AppHeader from "../components/layout/AppHeader.jsx";
 import StockChart from "../components/StockChart.jsx";
 import Panel from "../components/ui/Panel.jsx";
 import PriceChange from "../components/ui/PriceChange.jsx";
+import PriceAlerts from "../components/alerts/PriceAlerts.jsx";
 import { StockLogo } from "../components/ui/StockRow.jsx";
 import useStock from "../hooks/useStock.js";
 import { loadQuote } from "../store/marketSlice.js";
@@ -72,6 +73,8 @@ export default function StockDetail() {
             <Position holding={nova} price={stock.price} empty={"Nova doesn't own " + symbol + " right now."} />
           </Panel>
         </div>
+
+        <PriceAlerts symbol={symbol} />
 
         <Panel title={"Your " + symbol + " trades"}>
           {orders.length === 0 ? (

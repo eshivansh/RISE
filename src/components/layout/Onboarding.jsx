@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/useAuth.js";
 import Modal from "../ui/Modal.jsx";
@@ -17,6 +17,18 @@ export default function Onboarding() {
   const [i, setI] = useState(0);
   const step = STEPS[i];
   const last = i === STEPS.length - 1;
+
+  useEffect(function () {
+    function onKey(e) {
+      if (e.key === "Escape") {
+        closeTour();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return function () {
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [closeTour]);
 
   function finish() {
     closeTour();

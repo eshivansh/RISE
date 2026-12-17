@@ -1,41 +1,32 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useAuth } from "../../context/useAuth.js";
 import { validateLogin } from "../../utils/validate.js";
 import FormField from "../ui/FormField.jsx";
 import SocialButtons from "./SocialButtons.jsx";
 
 export default function LoginForm({ onSwitchTab }) {
-  const { loginUser } = useAuth();
+  const { login } = useAuth();
 
   const [form, setForm] = useState({ email: "", pass: "" });
   const [errors, setErrors] = useState({});
-
-  useEffect(function () {
-    if (!localStorage.getItem("rise_user")) {
-      localStorage.setItem(
-        "rise_user",
-        JSON.stringify({ name: "Demo Trader", email: "demo@rise.com", pass: "demo1234" })
-      );
-    }
-  }, []);
+  const [loading, setLoading] = useState(false);
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const found = validateLogin(form);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
-    const saved = JSON.parse(localStorage.getItem("rise_user"));
-    if (!saved || saved.email !== form.email.trim() || saved.pass !== form.pass) {
-      setErrors({ pass: "Invalid email or password" });
-      return;
+    setLoading(true);
+    const error = await login(form.email, form.pass);
+    setLoading(false);
+    if (error) {
+      setErrors({ pass: error });
     }
-
-    loginUser(saved);
   }
 
   return (
@@ -80,8 +71,8 @@ export default function LoginForm({ onSwitchTab }) {
           </a>
         </div>
 
-        <button type="submit" className="submitButton">
-          <span className="textButton">Login to RISE</span>
+        <button type="submit" className="submitButton" disabled={loading}>
+          <span className="textButton">{loading ? "Signing in…" : "Login to RISE"}</span>
         </button>
       </form>
 
