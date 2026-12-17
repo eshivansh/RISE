@@ -50,7 +50,7 @@ export default function AccountMenu() {
             <span>{user && user.email}</span>
           </div>
           <Link to="/" role="menuitem" className="acct-item" onClick={() => setOpen(false)}>
-            <i className="bi bi-house" aria-hidden="true"></i> RISE home page
+            <i className="bi bi-box-arrow-up-left" aria-hidden="true"></i> Back to website
           </Link>
           <button type="button" role="menuitem" className="acct-item" onClick={signOut}>
             <i className="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out

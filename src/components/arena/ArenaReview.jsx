@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { quitArena, startArena } from "../../store/arenaSlice.js";
 import { completeMission } from "../../store/progressSlice.js";
 import { askCoachAbout } from "../../store/coachSlice.js";
-import { reviewArena } from "../../utils/arena.js";
+import { reviewArena, WARMUP_DAYS } from "../../utils/arena.js";
 import Orb from "../ui/Orb.jsx";
 import Panel from "../ui/Panel.jsx";
 
@@ -63,7 +63,7 @@ export default function ArenaReview({ game }) {
       </Panel>
 
       <div className="ar-actions">
-        <button type="button" className="btn btn-primary" disabled={loading} onClick={() => dispatch(startArena(game.symbol))}>Play again</button>
+        <button type="button" className="btn btn-primary" disabled={loading} onClick={() => dispatch(startArena({ symbol: game.symbol, days: game.points.length - WARMUP_DAYS, strategy: game.settings.strategy }))}>Play again</button>
         <button type="button" className="btn btn-secondary" onClick={() => dispatch(quitArena())}>Pick another stock</button>
       </div>
     </section>

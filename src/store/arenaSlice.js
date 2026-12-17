@@ -2,12 +2,14 @@ import { createAsyncThunk, createSlice, current } from "@reduxjs/toolkit";
 import { fetchDailyHistory } from "../api/historyApi.js";
 import { newArena, playTurn, skipDays, WARMUP_DAYS } from "../utils/arena.js";
 
-export const startArena = createAsyncThunk("arena/start", async function (symbol, { getState }) {
+export const startArena = createAsyncThunk("arena/start", async function ({ symbol, days, strategy }, { getState }) {
   const history = await fetchDailyHistory(symbol);
   if (history.points.length < WARMUP_DAYS + 10) {
     throw new Error("Not enough price history for " + symbol + ".");
   }
-  return newArena(symbol, history.points, getState().bot.settings, history.isSample);
+  const points = days > 0 ? history.points.slice(-(WARMUP_DAYS + days)) : history.points;
+  const settings = { ...getState().bot.settings, strategy: strategy || getState().bot.settings.strategy };
+  return newArena(symbol, points, settings, history.isSample);
 });
 
 const arenaSlice = createSlice({

@@ -15,6 +15,7 @@ export default function StrategySettings() {
   return (
     <section className="bot-panel" aria-labelledby="bot-strategy-title">
       <h2 id="bot-strategy-title">1. Pick Nova's style</h2>
+      <p className="bot-limit-help">Kronos is Nova's AI and the default. The other three are simple rules you can switch to and compare.</p>
 
       <fieldset className="bot-strategies">
         <legend className="visually-hidden">How Nova picks trades</legend>

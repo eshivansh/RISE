@@ -1,15 +1,16 @@
 import { decide, riskExit, sharesToBuy } from "./strategies.js";
 
-export function runBacktest(points, settings, startCash) {
+// Days before startAt only warm up the indicators; trading starts at startAt.
+export function runBacktest(points, settings, startCash, startAt = 0) {
   const closes = points.map((p) => p.close);
   let cash = startCash;
   let qty = 0;
   let avg = 0;
   const trades = [];
   const equity = [];
-  const holdShares = startCash / closes[0];
+  const holdShares = startCash / closes[startAt];
 
-  for (let i = 0; i < points.length; i++) {
+  for (let i = startAt; i < points.length; i++) {
     const price = closes[i];
     let decision = null;
     if (qty > 0) {

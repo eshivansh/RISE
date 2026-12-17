@@ -78,8 +78,8 @@ export default function StockTable({ onPick }) {
           <option value="none">Sort by</option>
           <option value="high">Price: High to Low</option>
           <option value="low">Price: Low to High</option>
-          <option value="gainers">Change: Top gainers</option>
-          <option value="losers">Change: Top losers</option>
+          <option value="gainers">Biggest rise today</option>
+          <option value="losers">Biggest fall today</option>
         </select>
       </div>
 

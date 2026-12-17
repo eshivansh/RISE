@@ -43,7 +43,7 @@ jobs:
           pip install -r kronos/requirements.txt
 
       - name: Make forecasts
-        run: python kronos/make_snapshot.py --kronos-src ../kronos-src --samples 1
+        run: python kronos/make_snapshot.py --kronos-src ../kronos-src
 
       - name: Commit if changed
         run: |

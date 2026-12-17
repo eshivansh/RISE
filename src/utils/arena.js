@@ -201,7 +201,8 @@ export function turnNote(turn) {
   if (!turn) return "";
   if (turn.you.note) return turn.you.note;
   if (turn.you.side === turn.bot.side) {
-    return turn.you.side === "HOLD" ? "You both held." : "You and Nova both chose to " + turn.you.side.toLowerCase() + ".";
+    const both = turn.you.side === "HOLD" ? "You both held." : "You and Nova both chose to " + turn.you.side.toLowerCase() + ".";
+    return both + " Nova's reason: " + turn.bot.reason;
   }
   const yours = turn.you.side === "HOLD" ? "held" : turn.you.side === "BUY" ? "bought" : "sold";
   const bots = turn.bot.side === "HOLD" ? "held" : turn.bot.side === "BUY" ? "bought" : "sold";

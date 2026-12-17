@@ -256,15 +256,42 @@ h3 { font-size: 17px; }
     inset: 0;
     z-index: -1;
     background: var(--noise);
-    opacity: 0.35;
-    mix-blend-mode: soft-light;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
     pointer-events: none;
 }
 
-.galaxy.is-ember  { background: linear-gradient(135deg in oklch, oklch(0.45 0.17 300), oklch(0.68 0.2 35)); }
-.galaxy.is-nebula { background: linear-gradient(135deg in oklch, oklch(0.55 0.17 258), oklch(0.6 0.2 25)); }
-.galaxy.is-aurora { background: linear-gradient(135deg in oklch, oklch(0.42 0.17 285), oklch(0.68 0.17 340)); }
-.galaxy.is-deep   { background: linear-gradient(135deg in oklch, oklch(0.18 0.04 280), oklch(0.38 0.14 265)); }
+/* Dark base with large soft colour pools, finished with grain. */
+.galaxy.is-ember {
+    background:
+        radial-gradient(60% 85% at 90% 100%, oklch(0.66 0.2 40 / 0.9), transparent 70%),
+        radial-gradient(55% 75% at 15% 0%, oklch(0.5 0.2 350 / 0.85), transparent 70%),
+        radial-gradient(40% 55% at 55% 45%, oklch(0.42 0.16 310 / 0.7), transparent 70%),
+        oklch(0.2 0.07 300);
+}
+
+.galaxy.is-nebula {
+    background:
+        radial-gradient(65% 85% at 0% 100%, oklch(0.55 0.18 255 / 0.9), transparent 70%),
+        radial-gradient(55% 75% at 100% 5%, oklch(0.6 0.2 25 / 0.8), transparent 70%),
+        radial-gradient(40% 55% at 55% 50%, oklch(0.42 0.17 300 / 0.6), transparent 70%),
+        oklch(0.19 0.07 280);
+}
+
+.galaxy.is-aurora {
+    background:
+        radial-gradient(60% 85% at 100% 100%, oklch(0.6 0.2 340 / 0.85), transparent 70%),
+        radial-gradient(60% 80% at 0% 0%, oklch(0.48 0.2 275 / 0.9), transparent 70%),
+        radial-gradient(40% 55% at 60% 35%, oklch(0.55 0.12 210 / 0.45), transparent 70%),
+        oklch(0.18 0.06 285);
+}
+
+.galaxy.is-deep {
+    background:
+        radial-gradient(70% 90% at 100% 0%, oklch(0.42 0.17 265 / 0.8), transparent 70%),
+        radial-gradient(50% 70% at 0% 100%, oklch(0.4 0.15 320 / 0.5), transparent 70%),
+        oklch(0.14 0.04 280);
+}
 
 .orb {
     --a: var(--you);

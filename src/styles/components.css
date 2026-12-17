@@ -265,6 +265,7 @@
 
 .page-stack {
     display: grid;
+    align-content: start;
     gap: 20px;
 }
 
@@ -427,12 +428,8 @@
 }
 
 .info-tip-text {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  z-index: 20;
-  width: max-content;
-  max-width: 240px;
+  position: fixed;
+  z-index: 2000;
   padding: 8px 10px;
   border-radius: 10px;
   background: var(--text);
@@ -441,22 +438,31 @@
   font-weight: 400;
   line-height: 1.45;
   text-align: left;
+  display: block;
+  overflow: visible;
   white-space: normal;
-  opacity: 0;
+  text-overflow: clip;
+  -webkit-line-clamp: none;
+  letter-spacing: normal;
+  text-transform: none;
   pointer-events: none;
-  transform: translate(-50%, 4px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transform: translateY(-100%);
 }
 
-.info-tip:hover .info-tip-text,
-.info-tip:focus-visible .info-tip-text {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
+.info-tip-text.is-below { transform: none; }
 
 h2:has(> .info-tip),
 h3:has(> .info-tip),
 strong:has(> .info-tip) {
   display: inline-flex;
   align-items: center;
+}
+
+button.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
 }

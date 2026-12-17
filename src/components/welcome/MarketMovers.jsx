@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { stocks } from "../../data/stocks.js";
+import { pricesAsOf, stocks } from "../../data/stocks.js";
 import Panel from "../ui/Panel.jsx";
 import Tabs from "../ui/Tabs.jsx";
 import StockRow from "../ui/StockRow.jsx";
 
 const TABS = [
-  { id: "gainers", label: "Top gainers" },
-  { id: "losers", label: "Top losers" },
+  { id: "gainers", label: "Going up" },
+  { id: "losers", label: "Going down" },
   { id: "all", label: "All" },
 ];
 
@@ -22,8 +22,8 @@ export default function MarketMovers() {
   }, [tab]);
 
   return (
-    <Panel title="Market movers" action={<Tabs tabs={TABS} value={tab} onChange={setTab} label="Market movers" />}>
-      <p className="muted-sm">Sample prices for practice, not live quotes.</p>
+    <Panel title="Today's moves" action={<Tabs tabs={TABS} value={tab} onChange={setTab} label="Today's moves" />}>
+      <p className="muted-sm">{pricesAsOf ? "Closing prices from " + pricesAsOf + "." : "Sample prices for practice."}</p>
       <ul className="rows">
         {rows.map((s) => (
           <StockRow

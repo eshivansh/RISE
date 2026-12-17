@@ -7,14 +7,14 @@ export const BOT_START_CASH = 10000;
 export const BOT_CHECK_SECONDS = 20;
 
 export const strategies = [
+  { id: "kronos", name: "Ask Kronos (AI)", short: "Kronos, an AI model trained on years of market prices, predicts the next week. Nova buys when it expects a 2% rise and sells when it expects a 2% fall." },
   { id: "sma", name: "Follow the trend", short: "Buys when prices start rising for a while. Sells when they start falling." },
   { id: "rsi", name: "Buy the dip", short: "Buys after a sharp fall. Sells after a sharp rise." },
   { id: "momentum", name: "Ride the wave", short: "Buys after a 5% rise in two weeks. Sells after a 5% fall." },
-  { id: "kronos", name: "Ask Kronos", short: "Kronos, an AI model trained on years of market prices, predicts the next week. Nova buys when it expects a 2% rise and sells when it expects a 2% fall." },
 ];
 
 const startSettings = {
-  strategy: "sma",
+  strategy: "kronos",
   maxPositionPct: 20,
   stopLossPct: 5,
   takeProfitPct: 10,

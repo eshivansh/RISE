@@ -107,10 +107,11 @@
 }
 
 .ar-strategy {
-    max-width: 30ch;
+    max-width: 60ch;
+    margin: 0 auto;
     color: var(--muted);
     font-size: 14px;
-    text-align: left;
+    text-align: center;
 }
 
 .ar-error { color: var(--loss); }
