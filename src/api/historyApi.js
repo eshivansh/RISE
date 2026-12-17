@@ -37,6 +37,17 @@ export function sampleHistory(symbol, days = 100) {
   return points;
 }
 
+const USUAL_DAYS = 20;
+
+// Average of the previous 20 forecasts: what Kronos "usually" says about this stock.
+function withUsualForecast(points) {
+  return points.map((p, i) => {
+    const past = points.slice(Math.max(0, i - USUAL_DAYS), i).map((q) => q.forecast).filter((f) => typeof f === "number");
+    if (past.length < 5) return p;
+    return { ...p, usual: past.reduce((a, b) => a + b, 0) / past.length };
+  });
+}
+
 let kronos = null;
 
 export async function fetchKronos() {
@@ -52,7 +63,7 @@ export async function fetchDailyHistory(symbol) {
   const snapshot = await fetchKronos();
   const entry = snapshot && snapshot.symbols[symbol];
   if (entry && entry.points.length >= 60) {
-    return { points: entry.points, isSample: false, error: "", kronosOn: snapshot.madeOn };
+    return { points: withUsualForecast(entry.points), isSample: false, error: "", kronosOn: snapshot.madeOn };
   }
 
   const cached = readCache(symbol);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { runBacktest } from "./backtest.js";
 import { movingAverage, rsi } from "./indicators.js";
+import { decide } from "./strategies.js";
 
 const settings = { strategy: "sma", maxPositionPct: 20, stopLossPct: 5, takeProfitPct: 10, maxPositions: 3 };
 
@@ -53,6 +54,12 @@ describe("Kronos style", () => {
     ];
     const sides = runBacktest(points, kronos, 10000).trades.map((t) => t.side + "@" + t.date);
     expect(sides).toEqual(["BUY@d1", "SELL@d3"]);
+  });
+
+  it("compares the forecast with the stock's usual forecast", () => {
+    expect(decide("kronos", [], 0, -4, -6.5).action).toBe("BUY");
+    expect(decide("kronos", [], 0, -5, -4).action).toBe("HOLD");
+    expect(decide("kronos", [], 0, 0, 3).action).toBe("SELL");
   });
 
   it("waits when a day has no forecast", () => {

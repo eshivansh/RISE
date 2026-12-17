@@ -16,7 +16,7 @@ A practice trading app for complete beginners: a virtual $100,000 account, real 
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2-764ABC?style=flat-square&logo=redux&logoColor=white)
 ![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-35_tests-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-36_tests-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000?style=flat-square&logo=vercel&logoColor=white)
 
 </div>
@@ -87,7 +87,7 @@ The browser never sees a key. Responses are cached on Vercel's CDN to stay insid
 
 A GitHub Actions workflow (`.github/workflows/kronos-refresh.yml`) refreshes the file every weekday after the US market closes, so the site stays current without anyone's laptop. Details: [kronos/README.md](kronos/README.md).
 
-Nova's Kronos style buys when Kronos expects a rise of 2% or more over the next week, sells when it expects a 2% fall, and otherwise holds. Safety limits (stop loss, take profit, money per trade) always run first.
+Kronos leans up or down on some stocks almost every day, so Nova compares each forecast with that stock's usual forecast (the average of its previous 20). It buys when today's forecast is at least 2 points more hopeful than usual, sells when it is 2 points more worried, and otherwise holds. Safety limits (stop loss, take profit, money per trade) always run first.
 
 ---
 
