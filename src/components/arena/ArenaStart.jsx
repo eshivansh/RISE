@@ -75,7 +75,7 @@ export default function ArenaStart() {
       </form>
       <p className="ar-strategy">
         You replay the most recent real trading days, one day at a time. Nova only trades when its style gives a signal, so
-        slow styles like "Follow the trend" often hold. "Ask Kronos" trades more often.
+        slow rules like "Follow the trend" often hold. Kronos, Nova's AI, trades more often.
       </p>
       {error && <p className="ar-error" role="alert">{error}</p>}
       {rounds > 0 && <p className="ar-rounds">Rounds played: {rounds}</p>}

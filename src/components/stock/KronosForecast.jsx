@@ -23,8 +23,8 @@ export default function KronosForecast({ symbol }) {
     <Panel title="Kronos forecast" action={<PriceChange value={change} chip />}>
       <p className="muted-sm">
         Kronos is an AI model trained on years of stock prices. From the close on {last.date} ({money(last.close)}), it
-        expects {symbol} near {money(entry.next[entry.next.length - 1])} in {snapshot.horizonDays} trading days. Nova uses
-        this when you pick the "Ask Kronos" style. It is a guess, not a promise.
+        expects {symbol} near {money(entry.next[entry.next.length - 1])} in {snapshot.horizonDays} trading days. Nova trades on
+        this forecast unless you switch it to a simple rule. It is a guess, not a promise.
       </p>
       <ol className="kronos-days">
         {entry.next.map((price, i) => (

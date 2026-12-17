@@ -43,6 +43,7 @@ export default function BacktestPanel() {
   }
 
   const outdated = result && (result.settings !== settings || result.symbol !== symbol || result.days !== days);
+  const shown = outdated ? null : result;
 
   return (
     <section className="bot-panel" aria-labelledby="bot-test-title">
@@ -71,16 +72,15 @@ export default function BacktestPanel() {
         </div>
       </div>
 
-      {!result && (
+      {!shown && (
         <p className="bot-empty">
           Pick a stock and a period, then press Run test. Nova replays those past days as if it had been trading then,
           starting with {money(BOT_START_CASH)}. It shows what the style would have done, not what it will do next.
         </p>
       )}
 
-      {result && (
-        <div className={outdated ? "bot-result is-outdated" : "bot-result"}>
-          {outdated && <p className="bot-warning">You changed the settings or stock. Run the test again to see the new result.</p>}
+      {shown && (
+        <div className="bot-result">
 
           <p className="bot-verdict">
             From {result.from} to {result.to}, Nova turned {money(BOT_START_CASH)} into{" "}
