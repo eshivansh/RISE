@@ -1,4 +1,6 @@
-export const stocks = [
+import snapshot from "../../public/kronos.json";
+
+const base = [
   { symbol: "AAPL", name: "Apple Inc.", price: 189.42, change: 1.24, exchange: "NASDAQ", category: "Tech" },
   { symbol: "GOOGL", name: "Alphabet Inc.", price: 174.15, change: 0.87, exchange: "NASDAQ", category: "Tech" },
   { symbol: "NVDA", name: "NVIDIA Corp.", price: 924.73, change: 3.12, exchange: "NASDAQ", category: "Tech" },
@@ -13,6 +15,17 @@ export const stocks = [
   { symbol: "JPM", name: "JPMorgan Chase", price: 198.6, change: 0.95, exchange: "NYSE", category: "Finance" },
   { symbol: "V", name: "Visa Inc.", price: 276.3, change: -0.21, exchange: "NYSE", category: "Finance" },
 ];
+
+// Real closing prices from the daily Kronos snapshot; the numbers above are only a fallback.
+export const stocks = base.map((s) => {
+  const points = snapshot.symbols[s.symbol] && snapshot.symbols[s.symbol].points;
+  if (!points || points.length < 2) return s;
+  const last = points[points.length - 1].close;
+  const before = points[points.length - 2].close;
+  return { ...s, price: last, change: Number((((last - before) / before) * 100).toFixed(2)) };
+});
+
+export const pricesAsOf = snapshot.symbols.AAPL ? snapshot.symbols.AAPL.points.at(-1).date : "";
 
 export const categories = ["All", "Tech", "Retail", "Auto", "Aerospace", "Finance"];
 
