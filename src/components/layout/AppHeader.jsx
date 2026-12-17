@@ -13,7 +13,7 @@ export default function AppHeader({ title }) {
           <span className="brand-title">RISE</span>
         </Link>
 
-        <h1 className="appshell-title">{title}</h1>
+        {title && <h1 className="visually-hidden">{title}</h1>}
 
         <div className="header-actions">
           <AppNav />

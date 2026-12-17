@@ -105,7 +105,7 @@ export default function Journal() {
 
   return (
     <div className="appshell-page">
-      <AppHeader title="Journal" />
+      <AppHeader />
       <main className="appshell-main page-stack">
         <header className="journal-head">
           <div>

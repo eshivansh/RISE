@@ -22,7 +22,7 @@ export default function BotSummary() {
     }
   }
 
-  let status = "Stopped. Try a style below, then start Nova.";
+  let status = "Happy with the test? Start Nova and it will check your " + watchCount + " watchlist stocks every " + BOT_CHECK_SECONDS + " seconds.";
   if (running) {
     status = "Running " + strategy.name + ". Checks one of your " + watchCount + " watchlist stocks every " + BOT_CHECK_SECONDS + " seconds.";
   }
@@ -32,7 +32,7 @@ export default function BotSummary() {
       <div className="bot-status">
         <span className={running ? "bot-light is-on" : "bot-light"} aria-hidden="true"></span>
         <p>
-          <strong>{running ? "Nova on" : "Nova off"}</strong> {status}
+          <strong>{running ? "Nova on" : "3. Start Nova"}</strong> {status}
           {checking && <span className="bot-checking"> Checking now…</span>}
         </p>
         <div className="bot-controls">

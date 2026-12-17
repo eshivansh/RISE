@@ -42,7 +42,7 @@ export default function StockDetail() {
 
   return (
     <div className="appshell-page">
-      <AppHeader title={symbol} />
+      <AppHeader />
       <main className="appshell-main page-stack">
         <header className="stock-head">
           <StockLogo symbol={symbol} size="lg" />

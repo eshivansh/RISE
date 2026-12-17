@@ -16,14 +16,14 @@ export default function Bot() {
           <Orb kind="bot" size="64px" />
           <div>
             <h2>Nova, your AI companion</h2>
-            <p>Nova practises with its own $10,000 and tells you why it buys or sells, so you can learn from it.</p>
+            <p>Nova trades its own $10,000, never yours, and tells you why it made each move. Pick a style, test it, then let Nova trade.</p>
           </div>
         </header>
-        <BotSummary />
         <div className="bot-grid">
           <StrategySettings />
           <BacktestPanel />
         </div>
+        <BotSummary />
         <div className="bot-grid is-even">
           <BotHoldings />
           <BotLog />

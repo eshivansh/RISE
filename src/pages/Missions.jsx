@@ -18,7 +18,7 @@ export default function Missions() {
 
   return (
     <div className="appshell-page">
-      <AppHeader title="Missions" />
+      <AppHeader />
       <main className="appshell-main page-stack">
         <header>
           <p className="muted-sm">Learn a little every day</p>
