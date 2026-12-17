@@ -26,12 +26,12 @@ export default function Reviews() {
   useEffect(() => {
     const track = trackRef.current;
     const first = track && track.children[page * perView];
-    if (first) track.scrollTo({ left: first.offsetLeft - track.firstElementChild.offsetLeft, behavior: "smooth" });
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (first) track.scrollTo({ left: first.offsetLeft - track.firstElementChild.offsetLeft, behavior: still ? "auto" : "smooth" });
   }, [page, perView]);
 
   useEffect(() => {
-    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (paused || still || pages < 2) return undefined;
+    if (paused || pages < 2) return undefined;
     const id = setInterval(() => setPage((p) => (p + 1) % pages), AUTO_MS);
     return () => clearInterval(id);
   }, [paused, pages]);
