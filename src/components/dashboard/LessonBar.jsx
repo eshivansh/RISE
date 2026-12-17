@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { lessonSteps, resetLesson } from "../../store/lessonSlice.js";
 
 export default function LessonBar() {
@@ -14,9 +15,9 @@ export default function LessonBar() {
   const finished = doneCount === lessonSteps.length;
 
   return (
-    <section className="lesson-bar" aria-label="Today's lesson">
+    <section className="lesson-bar" aria-label="Your first trade">
       <div className="lesson-title">
-        <strong>{finished ? "Lesson complete" : "Today's lesson"}</strong>
+        <strong>{finished ? "First trade done" : "Your first trade"}</strong>
         <span>{doneCount} of {lessonSteps.length}</span>
       </div>
 
@@ -24,7 +25,7 @@ export default function LessonBar() {
         {lessonSteps.map((step) => (
           <li key={step.id} className={done[step.id] ? "lesson-step is-done" : "lesson-step"}>
             <i className={done[step.id] ? "bi bi-check-circle-fill" : "bi bi-circle"} aria-hidden="true"></i>
-            {step.label}
+            {step.to && !done[step.id] ? <Link to={step.to}>{step.label}</Link> : step.label}
             <span className="visually-hidden">{done[step.id] ? " (done)" : " (not done yet)"}</span>
           </li>
         ))}

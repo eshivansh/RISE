@@ -17,16 +17,16 @@ import CoachPanel from "../components/dashboard/CoachPanel.jsx";
 import "../styles/dashboardpage.css";
 
 const lowerTabs = [
-  { id: "portfolio", label: "Portfolio" },
-  { id: "orders", label: "Orders" },
-  { id: "explore", label: "Explore stocks" },
+  { id: "portfolio", label: "My stocks" },
+  { id: "orders", label: "My trades" },
+  { id: "explore", label: "Find a stock" },
 ];
 
 const mobileTabs = [
   { id: "trade", label: "Trade", icon: "bi-graph-up-arrow" },
   { id: "coach", label: "Coach", icon: "bi-mortarboard" },
-  { id: "portfolio", label: "Portfolio", icon: "bi-wallet2" },
-  { id: "explore", label: "Explore", icon: "bi-search" },
+  { id: "portfolio", label: "My stocks", icon: "bi-wallet2" },
+  { id: "explore", label: "Find", icon: "bi-search" },
 ];
 
 export default function Dashboard() {
@@ -108,7 +108,7 @@ export default function Dashboard() {
 
           <section className={mobileClass("dash-tabs", ["portfolio", "explore"])}>
             <div className="dash-tabs-head">
-              <Tabs tabs={lowerTabs} value={lowerTab} onChange={setLowerTab} label="Portfolio, orders and stocks" />
+              <Tabs tabs={lowerTabs} value={lowerTab} onChange={setLowerTab} label="My stocks, my trades and stock list" />
             </div>
             <div role="tabpanel">
               {lowerTab === "portfolio" && <Portfolio onPick={pickStock} />}

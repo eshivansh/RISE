@@ -43,7 +43,7 @@ export default function Missions() {
 
         <div className="grid-2">
           <TodayMissions />
-          <Panel title="Your first lesson" action={<span className="muted-sm">{lessonCount} of {lessonSteps.length}</span>}>
+          <Panel title="Your first trade" action={<span className="muted-sm">{lessonCount} of {lessonSteps.length}</span>}>
             <ul className="checklist">
               {lessonSteps.map((s) => (
                 <li key={s.id} className={lessonDone[s.id] ? "check-row is-done" : "check-row"}>

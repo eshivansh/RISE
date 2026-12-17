@@ -1235,3 +1235,16 @@ button.search-result:focus-visible {
         min-height: 460px;
     }
 }
+
+.chart-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.lesson-step a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

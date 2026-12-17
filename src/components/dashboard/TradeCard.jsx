@@ -22,6 +22,7 @@ export default function TradeCard({ symbol }) {
   const [side, setSide] = useState("BUY");
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState("");
+  const [showChart, setShowChart] = useState(false);
 
   const owned = holdings[symbol] ? holdings[symbol].qty : 0;
   const total = stock.price * qty;
@@ -77,8 +78,6 @@ export default function TradeCard({ symbol }) {
         </div>
       </div>
 
-      <StockChart symbol={symbol} />
-
       <div className="order-panel">
         <div className="side-switch" role="radiogroup" aria-label="Order side">
           <button type="button" role="radio" aria-checked={side === "BUY"} className={side === "BUY" ? "is-buy is-active" : "is-buy"} onClick={() => setSide("BUY")}>Buy</button>
@@ -109,6 +108,12 @@ export default function TradeCard({ symbol }) {
         <TermHelp term="buying power" />
         {note && <span className="order-note" role="alert">{note}</span>}
       </p>
+
+      <button type="button" className="btn-quiet chart-toggle" aria-expanded={showChart} onClick={() => setShowChart(!showChart)}>
+        <i className={showChart ? "bi bi-chevron-up" : "bi bi-graph-up"} aria-hidden="true"></i>
+        {showChart ? "Hide price chart" : "Show price chart"}
+      </button>
+      {showChart && <StockChart symbol={symbol} />}
     </section>
   );
 }
