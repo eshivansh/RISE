@@ -10,6 +10,7 @@ export const strategies = [
   { id: "sma", name: "Follow the trend", short: "Buys when prices start rising for a while. Sells when they start falling." },
   { id: "rsi", name: "Buy the dip", short: "Buys after a sharp fall. Sells after a sharp rise." },
   { id: "momentum", name: "Ride the wave", short: "Buys after a 5% rise in two weeks. Sells after a 5% fall." },
+  { id: "kronos", name: "Ask Kronos", short: "Kronos, an AI model trained on years of market prices, predicts the next week. Nova buys when it expects a 2% rise and sells when it expects a 2% fall." },
 ];
 
 const startSettings = {
@@ -62,7 +63,7 @@ export const botTick = createAsyncThunk("bot/tick", async function (arg, { getSt
     decision = riskExit(price, holding.avg, settings);
   }
   if (!decision) {
-    decision = decide(settings.strategy, closes, last);
+    decision = decide(settings.strategy, closes, last, history.points[last].forecast);
   }
 
   let action = decision.action;

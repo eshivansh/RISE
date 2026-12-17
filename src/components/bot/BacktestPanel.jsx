@@ -37,7 +37,7 @@ export default function BacktestPanel() {
   return (
     <section className="bot-panel" aria-labelledby="bot-test-title">
       <div className="bot-panel-head">
-        <h2 id="bot-test-title">Try it on past prices</h2>
+        <h2 id="bot-test-title">2. Test it on past prices</h2>
         <div className="bot-test-form">
           <label className="field">
             <span>Stock</span>

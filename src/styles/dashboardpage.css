@@ -33,8 +33,12 @@
     position: relative;
 }
 
+.header-actions .appnav {
+    margin: 0 auto;
+}
+
 .header-actions {
-    justify-self: end;
+    flex: 1;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -587,6 +591,9 @@ button.search-result:focus-visible {
 }
 
 .dash-tabs-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     padding: 14px 20px 0;
 }
 
@@ -1066,14 +1073,8 @@ button.search-result:focus-visible {
     }
 
     .watchlist {
-        display: flex;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
         gap: 8px;
-        overflow-x: auto;
-        padding: 0 0 6px;
-    }
-
-    .watch-item {
-        flex-shrink: 0;
     }
 
     .watch-row {
@@ -1085,9 +1086,6 @@ button.search-result:focus-visible {
         display: none;
     }
 
-    .watchlist {
-        scrollbar-width: thin;
-    }
 
     .watch-row {
         padding-left: 36px;
@@ -1234,4 +1232,11 @@ button.search-result:focus-visible {
     .dash-tabs [role="tabpanel"] {
         min-height: 460px;
     }
+}
+
+
+.lesson-step a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

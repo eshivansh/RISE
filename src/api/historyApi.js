@@ -1,7 +1,5 @@
-import { CONFIG } from "../config.js";
 import { findStock } from "../data/stocks.js";
-
-const BASE_URL = "https://www.alphavantage.co/query";
+import { MARKET_URL } from "./marketApi.js";
 
 function cacheKey(symbol) {
   return "rise_history_" + symbol;
@@ -39,19 +37,34 @@ export function sampleHistory(symbol, days = 100) {
   return points;
 }
 
+let kronos = null;
+
+export async function fetchKronos() {
+  if (!kronos) {
+    kronos = fetch("/kronos.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+  }
+  return kronos;
+}
+
 export async function fetchDailyHistory(symbol) {
+  const snapshot = await fetchKronos();
+  const entry = snapshot && snapshot.symbols[symbol];
+  if (entry && entry.points.length >= 60) {
+    return { points: entry.points, isSample: false, error: "", kronosOn: snapshot.madeOn };
+  }
+
   const cached = readCache(symbol);
   if (cached) {
     return { points: cached, isSample: false, error: "" };
   }
 
-  if (!CONFIG.marketApiKey) {
-    return { points: sampleHistory(symbol), isSample: true, error: "No market key, showing sample prices." };
-  }
-
   try {
-    const url = BASE_URL + "?function=TIME_SERIES_DAILY&symbol=" + encodeURIComponent(symbol) + "&apikey=" + CONFIG.marketApiKey;
-    const res = await fetch(url);
+    const res = await fetch(MARKET_URL + "?function=TIME_SERIES_DAILY&symbol=" + encodeURIComponent(symbol));
+    if (!res.ok) {
+      return { points: sampleHistory(symbol), isSample: true, error: "Live prices are off, showing sample prices." };
+    }
     const data = await res.json();
     const series = data["Time Series (Daily)"];
     if (!series) {

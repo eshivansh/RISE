@@ -6,9 +6,23 @@ import Orb from "../ui/Orb.jsx";
 
 const STEPS = [
   { orb: "you", title: "Welcome to RISE", text: "You have $100,000 of practice money. Nothing here is real, so every mistake is a free lesson." },
+  {
+    orb: "you",
+    title: "Four words to start",
+    text: "A share is a tiny piece of a company. You buy shares hoping the price rises, and sell them later. Your portfolio is everything you own. The Learn page explains every other word.",
+  },
   { orb: "you", title: "Make your first trade", text: "Open Trade, pick a stock, choose how many shares and press Buy. Sell later to see your profit or loss." },
-  { orb: "bot", title: "Meet Nova", text: "Nova is your AI companion. It practises with its own $10,000 and tells you why it buys or sells." },
-  { orb: "coach", title: "Ask, then play", text: "Ask the coach anything on the Trade page. When you feel ready, take on Nova in the Arena." },
+  {
+    orb: "coach",
+    title: "This is your coach",
+    text: "The coach lives on the Trade page. Ask it anything in plain words, or tap a ? next to a word. It explains, it never trades.",
+  },
+  {
+    orb: "bot",
+    title: "This is Nova",
+    text: "Nova is your AI companion. It trades its own $10,000 with a style you pick and tells you why it made each move. Watch it to learn.",
+  },
+  { orb: "bot", title: "Start with the basics", text: "Next, a two-minute read of the words you will see everywhere. Then make your first trade, and later take on Nova in the Arena." },
 ];
 
 export default function Onboarding() {
@@ -32,7 +46,7 @@ export default function Onboarding() {
 
   function finish() {
     closeTour();
-    navigate("/dashboard");
+    navigate("/learn");
   }
 
   return (
@@ -46,7 +60,7 @@ export default function Onboarding() {
         <button type="button" className="btn btn-secondary" onClick={closeTour}>Skip</button>
         {i > 0 && <button type="button" className="btn btn-secondary" onClick={() => setI(i - 1)}>Back</button>}
         <button type="button" className="btn btn-primary" onClick={last ? finish : () => setI(i + 1)}>
-          {last ? "Start trading" : "Next"}
+          {last ? "Learn the basics" : "Next"}
         </button>
       </div>
     </Modal>

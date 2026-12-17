@@ -14,7 +14,7 @@ export default function StrategySettings() {
 
   return (
     <section className="bot-panel" aria-labelledby="bot-strategy-title">
-      <h2 id="bot-strategy-title">Nova's style</h2>
+      <h2 id="bot-strategy-title">1. Pick Nova's style</h2>
 
       <fieldset className="bot-strategies">
         <legend className="visually-hidden">How Nova picks trades</legend>
@@ -35,26 +35,28 @@ export default function StrategySettings() {
         ))}
       </fieldset>
 
-      <h3 className="bot-subtitle">Safety limits</h3>
-      <div className="bot-limits">
-        {limits.map((limit) => (
-          <label key={limit.key} className="bot-limit">
-            <span className="bot-limit-head">
-              <span>{limit.label}</span>
-              <output>{settings[limit.key]}{limit.unit}</output>
-            </span>
-            <input
-              type="range"
-              min={limit.min}
-              max={limit.max}
-              step={limit.step}
-              value={settings[limit.key]}
-              onChange={(e) => dispatch(updateSettings({ [limit.key]: Number(e.target.value) }))}
-            />
-            <span className="bot-limit-help">{limit.help}</span>
-          </label>
-        ))}
-      </div>
+      <details className="bot-more">
+        <summary className="bot-subtitle">Safety limits (optional)</summary>
+        <div className="bot-limits">
+          {limits.map((limit) => (
+            <label key={limit.key} className="bot-limit">
+              <span className="bot-limit-head">
+                <span>{limit.label}</span>
+                <output>{settings[limit.key]}{limit.unit}</output>
+              </span>
+              <input
+                type="range"
+                min={limit.min}
+                max={limit.max}
+                step={limit.step}
+                value={settings[limit.key]}
+                onChange={(e) => dispatch(updateSettings({ [limit.key]: Number(e.target.value) }))}
+              />
+              <span className="bot-limit-help">{limit.help}</span>
+            </label>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }

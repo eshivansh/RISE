@@ -1,10 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 export const lessonSteps = [
-  { id: "pick", label: "Pick a stock" },
-  { id: "term", label: "Learn a term" },
-  { id: "trade", label: "Place a trade" },
-  { id: "ask", label: "Ask the coach why" },
+  { id: "term", label: "Read the 5 basic words", to: "/learn" },
+  { id: "pick", label: "Pick a stock from your list" },
+  { id: "trade", label: "Choose shares and press Buy" },
+  { id: "ask", label: "Ask the coach what happened" },
 ];
 
 const lessonSlice = createSlice({

@@ -516,3 +516,10 @@
         flex: 1;
     }
 }
+
+.bot-more summary {
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.bot-more[open] summary { margin-bottom: 12px; }

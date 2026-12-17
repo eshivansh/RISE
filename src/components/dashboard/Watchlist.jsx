@@ -3,6 +3,7 @@ import useStock from "../../hooks/useStock.js";
 import { money } from "../../utils/format.js";
 import { removeFromWatchlist } from "../../store/watchlistSlice.js";
 import PriceChange from "../ui/PriceChange.jsx";
+import InfoTip from "../ui/InfoTip.jsx";
 
 function WatchRow({ symbol, active, onPick, onRemove }) {
   const stock = useStock(symbol);
@@ -43,7 +44,10 @@ export default function Watchlist({ picked, onPick }) {
 
   return (
     <section className="watchlist-panel" aria-label="Watchlist">
-      <h2 className="col-title">Watchlist</h2>
+      <h2 className="col-title">
+        Watchlist
+        <InfoTip text="Stocks you are keeping an eye on. Tap one to trade it. Nova only trades stocks on this list." />
+      </h2>
       <ul className="watchlist">
         {symbols.map((symbol) => (
           <WatchRow

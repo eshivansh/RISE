@@ -8,6 +8,7 @@ const links = [
   { to: "/arena", label: "Arena", icon: "bi-trophy" },
   { to: "/missions", label: "Missions", icon: "bi-flag" },
   { to: "/journal", label: "Journal", icon: "bi-journal-text" },
+  { to: "/learn", label: "Learn", icon: "bi-book" },
 ];
 
 export default function AppNav() {

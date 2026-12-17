@@ -77,8 +77,6 @@ export default function TradeCard({ symbol }) {
         </div>
       </div>
 
-      <StockChart symbol={symbol} />
-
       <div className="order-panel">
         <div className="side-switch" role="radiogroup" aria-label="Order side">
           <button type="button" role="radio" aria-checked={side === "BUY"} className={side === "BUY" ? "is-buy is-active" : "is-buy"} onClick={() => setSide("BUY")}>Buy</button>
@@ -109,6 +107,8 @@ export default function TradeCard({ symbol }) {
         <TermHelp term="buying power" />
         {note && <span className="order-note" role="alert">{note}</span>}
       </p>
+
+      <StockChart symbol={symbol} />
     </section>
   );
 }

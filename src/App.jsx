@@ -11,6 +11,7 @@ const Bot = lazy(() => import("./pages/Bot.jsx"));
 const Arena = lazy(() => import("./pages/Arena.jsx"));
 const Missions = lazy(() => import("./pages/Missions.jsx"));
 const Journal = lazy(() => import("./pages/Journal.jsx"));
+const Learn = lazy(() => import("./pages/Learn.jsx"));
 const StockDetail = lazy(() => import("./pages/StockDetail.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
@@ -57,6 +58,7 @@ export default function App() {
             <Route path="/arena" element={<Arena />} />
             <Route path="/missions" element={<Missions />} />
             <Route path="/journal" element={<Journal />} />
+            <Route path="/learn" element={<Learn />} />
             <Route path="/stock/:symbol" element={<StockDetail />} />
           </Route>
 

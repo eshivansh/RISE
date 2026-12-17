@@ -1,8 +1,9 @@
-import { useDispatch, useSelector } from "react-redux";
-import { lessonSteps, resetLesson } from "../../store/lessonSlice.js";
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+import { lessonSteps } from "../../store/lessonSlice.js";
+import InfoTip from "../ui/InfoTip.jsx";
 
 export default function LessonBar() {
-  const dispatch = useDispatch();
   const done = useSelector((state) => state.lesson.done);
 
   let doneCount = 0;
@@ -11,12 +12,17 @@ export default function LessonBar() {
       doneCount = doneCount + 1;
     }
   }
-  const finished = doneCount === lessonSteps.length;
+  if (doneCount === lessonSteps.length) {
+    return null;
+  }
 
   return (
-    <section className="lesson-bar" aria-label="Today's lesson">
+    <section className="lesson-bar" aria-label="Your first trade">
       <div className="lesson-title">
-        <strong>{finished ? "Lesson complete" : "Today's lesson"}</strong>
+        <strong>
+          Your first trade
+          <InfoTip text="Four small steps for your first trade. This box goes away once they are done." />
+        </strong>
         <span>{doneCount} of {lessonSteps.length}</span>
       </div>
 
@@ -24,17 +30,12 @@ export default function LessonBar() {
         {lessonSteps.map((step) => (
           <li key={step.id} className={done[step.id] ? "lesson-step is-done" : "lesson-step"}>
             <i className={done[step.id] ? "bi bi-check-circle-fill" : "bi bi-circle"} aria-hidden="true"></i>
-            {step.label}
+            {step.to && !done[step.id] ? <Link to={step.to}>{step.label}</Link> : step.label}
             <span className="visually-hidden">{done[step.id] ? " (done)" : " (not done yet)"}</span>
           </li>
         ))}
       </ol>
 
-      {finished && (
-        <button type="button" className="btn-quiet" onClick={() => dispatch(resetLesson())}>
-          Start again
-        </button>
-      )}
     </section>
   );
 }

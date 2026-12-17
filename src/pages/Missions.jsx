@@ -18,7 +18,7 @@ export default function Missions() {
 
   return (
     <div className="appshell-page">
-      <AppHeader title="Missions" />
+      <AppHeader />
       <main className="appshell-main page-stack">
         <header>
           <p className="muted-sm">Learn a little every day</p>
@@ -43,7 +43,7 @@ export default function Missions() {
 
         <div className="grid-2">
           <TodayMissions />
-          <Panel title="Your first lesson" action={<span className="muted-sm">{lessonCount} of {lessonSteps.length}</span>}>
+          <Panel title="Your first trade" action={<span className="muted-sm">{lessonCount} of {lessonSteps.length}</span>}>
             <ul className="checklist">
               {lessonSteps.map((s) => (
                 <li key={s.id} className={lessonDone[s.id] ? "check-row is-done" : "check-row"}>
