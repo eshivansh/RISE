@@ -261,10 +261,34 @@ h3 { font-size: 17px; }
     pointer-events: none;
 }
 
-.galaxy.is-ember  { background: linear-gradient(135deg in oklch, oklch(0.45 0.17 300), oklch(0.68 0.2 35)); }
-.galaxy.is-nebula { background: linear-gradient(135deg in oklch, oklch(0.55 0.17 258), oklch(0.6 0.2 25)); }
-.galaxy.is-aurora { background: linear-gradient(135deg in oklch, oklch(0.42 0.17 285), oklch(0.68 0.17 340)); }
-.galaxy.is-deep   { background: linear-gradient(135deg in oklch, oklch(0.18 0.04 280), oklch(0.38 0.14 265)); }
+/* Flowing base colour, a soft light pool top-right, and a deeper pool bottom-left where the text sits. */
+.galaxy.is-ember {
+    background:
+        radial-gradient(70% 90% at 0% 100%, oklch(0.34 0.15 300 / 0.85), transparent 70%),
+        radial-gradient(60% 80% at 100% 0%, oklch(0.9 0.09 60 / 0.6), transparent 70%),
+        linear-gradient(120deg in oklch, oklch(0.5 0.2 295), oklch(0.66 0.22 350) 55%, oklch(0.76 0.18 45));
+}
+
+.galaxy.is-nebula {
+    background:
+        radial-gradient(70% 90% at 0% 100%, oklch(0.32 0.14 275 / 0.85), transparent 70%),
+        radial-gradient(60% 80% at 100% 0%, oklch(0.9 0.07 20 / 0.55), transparent 70%),
+        linear-gradient(120deg in oklch, oklch(0.55 0.18 255), oklch(0.6 0.2 310) 50%, oklch(0.7 0.2 25));
+}
+
+.galaxy.is-aurora {
+    background:
+        radial-gradient(70% 90% at 0% 100%, oklch(0.32 0.14 285 / 0.85), transparent 70%),
+        radial-gradient(60% 80% at 100% 0%, oklch(0.9 0.06 200 / 0.5), transparent 70%),
+        linear-gradient(120deg in oklch, oklch(0.48 0.19 280), oklch(0.62 0.2 320) 55%, oklch(0.74 0.16 350));
+}
+
+.galaxy.is-deep {
+    background:
+        radial-gradient(70% 90% at 100% 0%, oklch(0.55 0.18 270 / 0.7), transparent 70%),
+        radial-gradient(60% 80% at 0% 100%, oklch(0.5 0.17 330 / 0.45), transparent 70%),
+        linear-gradient(135deg in oklch, oklch(0.16 0.04 280), oklch(0.3 0.12 270));
+}
 
 .orb {
     --a: var(--you);
