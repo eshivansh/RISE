@@ -29,7 +29,6 @@ export default function Learn() {
       <AppHeader />
       <main className="appshell-main page-stack">
         <header>
-          <p className="muted-sm">No jargon, just plain words</p>
           <h1 className="page-title">Words to know</h1>
         </header>
 
