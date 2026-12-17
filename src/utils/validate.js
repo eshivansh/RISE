@@ -20,3 +20,18 @@ export function validateSignup(form) {
   if (form.pass !== form.confirm) errors.confirm = "Passwords do not match";
   return errors;
 }
+
+export function validateAlert(form, currentPrice) {
+  const errors = {};
+  const price = Number(form.price);
+  if (form.price === "" || form.price === null || form.price === undefined || !Number.isFinite(price) || price <= 0) {
+    errors.price = "Enter a price above 0";
+    return errors;
+  }
+  if (form.direction === "above" && price <= currentPrice) {
+    errors.price = "This alert would fire straight away";
+  } else if (form.direction === "below" && price >= currentPrice) {
+    errors.price = "This alert would fire straight away";
+  }
+  return errors;
+}
