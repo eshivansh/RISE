@@ -379,3 +379,34 @@
   border-radius: 12px;
   font-variant-numeric: tabular-nums;
 }
+
+.learn-search {
+  width: min(100%, 480px);
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--surface, #fff);
+  font: inherit;
+}
+
+.learn-term {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.learn-term:first-of-type { border-top: 0; }
+.learn-term summary { cursor: pointer; font-weight: 600; }
+.learn-term p { margin: 8px 0 0; line-height: 1.55; }
+.learn-term .text-link { margin-top: 8px; }
+
+.learn-basics ol {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+
+.learn-basics li { line-height: 1.55; }
+.learn-basics li strong { display: block; }
+.learn-basics li span { color: var(--muted); }
+.learn-more { margin: 8px 0 0; font-size: 20px; }
