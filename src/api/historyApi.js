@@ -50,8 +50,9 @@ export async function fetchKronos() {
 
 export async function fetchDailyHistory(symbol) {
   const snapshot = await fetchKronos();
-  if (snapshot && snapshot.symbols[symbol]) {
-    return { points: snapshot.symbols[symbol].points, isSample: false, error: "", kronosOn: snapshot.madeOn };
+  const entry = snapshot && snapshot.symbols[symbol];
+  if (entry && entry.points.length >= 60) {
+    return { points: entry.points, isSample: false, error: "", kronosOn: snapshot.madeOn };
   }
 
   const cached = readCache(symbol);
